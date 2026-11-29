@@ -27,7 +27,7 @@ img { max-width: 100%; }
 </style>
 <script>
 window.PFM_STANDALONE = true;
-window.PFM_VERSION = "1.13.0";
+window.PFM_VERSION = "1.14.0";
 try { document.documentElement.lang = localStorage.getItem("pfm.lang") === "de" ? "de" : "en"; } catch (e) { /* stays en */ }
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
@@ -399,6 +399,71 @@ form.spkexec { display: flex; flex-direction: column; gap: 10px; border-top: 1px
 .spkh3 { font-family: var(--f-display); font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 0.03em; }
 .spknote { color: var(--faint); font-size: 13px; }
 .spkic { color: var(--accent); display: inline-flex; }
+.spkday { font-weight: 600; font-size: 15px; }
+.st-srcs { display: flex; flex-direction: column; width: 100%; }
+.st-src { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.st-src span { display: flex; flex-direction: column; gap: 2px; font-size: 17px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.st-src small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.st-src b { font-size: 17px; white-space: nowrap; }
+.st-n { color: var(--ink); }
+.spkspark { height: 48px; margin-top: 4px; }
+.spkspark svg { width: 100%; height: 48px; display: block; }
+.spkstatus { font-size: 15.5px; line-height: 1.5; color: var(--ink); white-space: pre-wrap; margin-top: 4px; }
+.spkpos > .spkexit, .spkpos > .spkpnote, .spkpos > .spkposbtn, .spkpos > .spkposform, .spkrow > .spkposbtn, .spkrow > .spkposform { grid-column: 1 / -1; }
+.spkexit { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+.spkexit .trk { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, rgba(255, 79, 69, 0.45), var(--raised) 40%, var(--raised) 60%, rgba(48, 217, 127, 0.5)); }
+.spkexit .zero, .spkexit .tp, .spkexit .lock { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--muted); }
+.spkexit .tp { background: var(--pos); }
+.spkexit .lock { background: #FFB547; }
+.spkexit .dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--bg); background: var(--ink); }
+.spkexit .dot.pos { background: var(--pos); } .spkexit .dot.neg { background: var(--neg); }
+.spkexit small { font-size: 13.5px; color: var(--muted); }
+.spkexit small.pos { color: var(--pos); font-weight: 600; } .spkexit small.neg { color: var(--neg); font-weight: 600; }
+p.spkpnote { font-size: 14px; color: var(--ink); background: var(--raised); border-radius: 10px; padding: 7px 10px; margin: 2px 0 0; }
+.spkposbtn { display: flex; justify-content: flex-end; }
+.spkposform { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; }
+.btn.spkaddbtn { width: 100%; border: 1.5px dashed var(--accent); background: rgba(255, 232, 58, 0.06); color: var(--accent); font-family: var(--f-display); font-weight: 800; font-size: 17px; letter-spacing: 0.05em; text-transform: uppercase; }
+form.spkman { display: flex; flex-direction: column; gap: 10px; }
+.spkmanh { color: var(--accent); }
+.mbtile { margin-top: -6px; }
+.mbcard { display: flex; flex-direction: column; gap: 10px; border-left: 4px solid var(--accent); }
+.mbopen { all: unset; display: flex; flex-direction: column; gap: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mbt { font-family: var(--f-display); font-weight: 800; font-size: 23px; line-height: 1.05; text-transform: uppercase; letter-spacing: 0.01em; }
+.mbcard.big .mbt { font-size: 27px; }
+.mbl { font-family: ui-serif, "New York", Georgia, serif; font-size: 16px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mbrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.mbview { gap: 16px; max-width: 680px; }
+.mbkick { color: var(--accent); }
+.mbh1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, 9vw, 44px); line-height: 0.98; text-transform: uppercase; letter-spacing: 0.01em; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.mbmeta { color: var(--muted); font-size: 14px; margin: -6px 0 0; }
+.mblead { font-family: ui-serif, "New York", Georgia, serif; font-size: 21px; line-height: 1.45; color: var(--ink); margin: 0; }
+.mbsec h2 { font-family: var(--f-display); font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: 0.02em; margin: 14px 0 8px; color: var(--ink); }
+.mbsec p, .mbdepot p { font-family: ui-serif, "New York", Georgia, serif; font-size: 18px; line-height: 1.62; color: #E6E6EA; margin: 0 0 14px; max-width: none; hyphens: auto; -webkit-hyphens: auto; }
+.mbwatch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mbwatch li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.mbwatch b { font-family: var(--f-display); font-size: 17px; color: var(--accent); }
+.mbdepot { border-left: 4px solid var(--accent); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.mbdepot p { font-size: 17px; margin: 0; }
+.mbsrc ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
+.mbsrc a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.card.mbplayer { display: flex; flex-direction: row; align-items: center; gap: 14px; }
+.mbbig { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 20px; font-weight: 800; display: grid; place-items: center; }
+.mbpl { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mbpl b { font-size: 16.5px; }
+.podbar { position: fixed; z-index: 8; left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: calc(var(--tabh) + 8px + env(safe-area-inset-bottom, 0px)); background: rgba(24, 24, 27, 0.97); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); padding: 6px; }
+body.notabs .podbar { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+body.podon:not(.notabs) .app { padding-bottom: calc(var(--tabh) + 112px + env(safe-area-inset-bottom, 0px)); }
+body.podon .fab, body.podon .toast { margin-bottom: 70px; }
+.podmain { display: flex; align-items: center; gap: 2px; }
+.podbtn { border: 0; background: none; color: var(--ink); min-width: 38px; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 700; padding: 0 4px; -webkit-tap-highlight-color: transparent; font-variant-numeric: tabular-nums; }
+.podbtn.big { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 16px; }
+.podinfo { all: unset; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 0 6px; position: relative; cursor: pointer; }
+.podinfo b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.podinfo span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.podinfo i { position: absolute; left: 6px; right: 6px; bottom: -4px; height: 2px; background: var(--accent); transform-origin: left; }
+.podmore { padding: 10px 6px 4px; display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 360px) { .podbtn { min-width: 32px; font-size: 13px; } .mbt { font-size: 21px; } }
+
 .mtile { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 16px 14px; text-align: left; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .mtile .tile-t { font-size: 21px; }
 .mtile .tile-v { font-size: 18px; }
@@ -598,6 +663,8 @@ tfoot td { font-weight: 700; border-top: 2px solid var(--line); border-bottom: 0
 .quote { margin: auto 0; font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: clamp(19px, 5.6vw, 30px); line-height: 1.04; max-width: 19em; letter-spacing: 0.015em; text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,0.6); animation: fadeup 0.9s 0.5s ease-out both; }
 .quote span { display: block; }
 .quote span + span { margin-top: 6px; color: var(--accent); }
+.quote small { display: block; margin-top: 12px; font-size: 0.5em; font-weight: 700; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.82); }
+.motto small { font-size: 11px; color: var(--faint); letter-spacing: 0.12em; }
 @media (orientation: landscape) and (max-height: 500px) {
   .splash-top { top: calc(4vh + env(safe-area-inset-top, 0px)); }
   .splash-wm { font-size: 17vh; }
@@ -1119,7 +1186,7 @@ body:not(.notabs) .toast { bottom: calc(var(--tabh) + 76px + env(safe-area-inset
     <span class="splash-name">Personal Finance Management</span>
   </div>
   <div class="splash-bottom" id="splashBottom">
-    <p class="quote" id="splashQuote"><span>Sometimes I feel like giving up.</span><span>Then I remember I have a lot of people to prove wrong.</span></p>
+    <p class="quote" id="splashQuote"><span>Beware of little expenses;</span><span>a small leak will sink a great ship.</span><small>Benjamin Franklin</small></p>
     <span class="splash-go" id="splashGo">Tap or swipe up</span>
   </div>
 </div>
@@ -2491,7 +2558,7 @@ function buildRecords(imp, existing, learned, today) {
       </span>
       <span></span><span class="chev" aria-hidden="true">›</span></button>`;
   }
-  const VIEW_LABEL = { hub: "Menu", cashflow: "Cash flows", cat: "Category", budgets: "Budgets", list: "Transactions", project: "Project", data: "Data & backup", import: "Import", fixed: "Fixed costs", calc: "Cash flows", balance: "Balance sheet", trash: "Recently deleted", categories: "Categories", search: "Search", tax: "Tax return", plan: "Independence plan", manage: "Settings", sync: "Sync", help: "Help", theory: "Theory & tips", spielkonto: "KI-Spielkonto" };
+  const VIEW_LABEL = { hub: "Menu", cashflow: "Cash flows", cat: "Category", budgets: "Budgets", list: "Transactions", project: "Project", data: "Data & backup", import: "Import", fixed: "Fixed costs", calc: "Cash flows", balance: "Balance sheet", trash: "Recently deleted", categories: "Categories", search: "Search", tax: "Tax return", plan: "Independence plan", manage: "Settings", sync: "Sync", help: "Help", theory: "Theory & tips", spielkonto: "KI-Spielkonto", marktbrief: "Marktbrief" };
   const backBar = () => { const prev = state.stack[state.stack.length - 2]; if (!prev) return ""; /* a tab's start screen has no back button */ return `<button class="backbtn" data-action="back"><span aria-hidden="true">‹</span>${esc(prev ? VIEW_LABEL[prev.v] || "Back" : "Menu")}</button>`; };
   let renderIds = [], scopeIds = [];
   function selToolbar(startLabel) {
@@ -3203,6 +3270,7 @@ function buildRecords(imp, existing, learned, today) {
       ${(() => { const hd = state.settings.hide || {}, t = [hd.plan ? "" : `<button class="mtile" data-action="nav" data-arg="plan"><span class="tile-t" data-de="Unab­hängig­keit">Independence</span>${pd ? `<span class="tile-v">${Math.round(pd.cov * 100)} %</span><span class="tile-s">paid by yourself</span>` : `<span class="tile-s">What you'd need to earn to pay everything yourself</span>`}</button>`, hd.tax ? "" : `<button class="mtile" data-action="nav" data-arg="tax"><span class="tile-t" data-de="Steuer­erklärung">Tax return</span>${txs.hasEmp ? `<span class="tile-v ${txs.refund >= 0 ? "pos" : "neg"}">${signed(txs.refund)}</span><span class="tile-s">estimated ${txs.refund >= 0 ? "refund" : "to pay"} ${y}${txs.R.stale ? ` (${RULES_LATEST} rules)` : ""}</span>` : txs.deductible ? `<span class="tile-v">${money(txs.deductible)}</span><span class="tile-s">deductible in ${y}</span>` : `<span class="tile-s">Collect deductible costs for ${y}</span>`}</button>`].filter(Boolean);
         return t.length ? `<div class="minitiles${t.length === 1 ? " one" : ""}">${t.join("")}</div>` : ""; })()}
       ${spkTile()}
+      ${mbTile()}
       ${recentHTML()}`;
   }
   /* This month at a glance – tapping it opens the Cash flows tab; a new report gets its own small line */
@@ -3765,6 +3833,7 @@ function buildRecords(imp, existing, learned, today) {
       ${(() => { const hd = state.settings.hide || {}, y = String(curYear()), rows = [];
         if (!hd.tax) { const tx = taxCalc(y); rows.push(navRow("nav", "tax", { text: L("Tax return", "Steuererklärung") }, tx.hasEmp ? L(`${y}: estimated ${tx.refund >= 0 ? "refund" : "back payment"} ${money(Math.abs(tx.refund))}`, `${y}: geschätzte ${tx.refund >= 0 ? "Erstattung" : "Nachzahlung"} ${money(Math.abs(tx.refund))}`) : L(`Collect deductible costs for ${y}`, `Absetzbare Kosten für ${y} sammeln`))); }
         if (!hd.plan) rows.push(navRow("nav", "plan", { text: L("Independence plan", "Unabhängigkeitsplan") }, L("What you'd need to earn to pay for everything yourself", "Was du verdienen müsstest, um alles selbst zu zahlen")));
+        if (!hd.mb && spkOn()) { const it = mbLatest(); rows.push(navRow("mb-open", it ? it.date : "", { text: L("Market brief", "Marktbrief") }, it ? `${mbDay(it.date)} · ${it.title}` : L("Every trading day: what happened for investors – to read or listen to", "Jeden Börsentag: was für Anleger passiert ist – zum Lesen oder Anhören"))); }
         if (!hd.spk) rows.push(navRow("nav", "spielkonto", { text: L("AI play account", "KI-Spielkonto") }, spkOn() ? L("Shown in PFM – data comes via sync", "In PFM – Daten kommen über den Sync") : state.settings.spielkonto.url ? L("Linked – opens in Claude", "Verknüpft – öffnet in Claude") : L("Add the link to your play account page", "Link zur Spielkonto-Seite eintragen")));
         return rows.length ? `<section class="sec" data-noi18n><div class="sechead"><h2 class="sectitle">${L("Tools", "Werkzeuge")}</h2></div>${rows.join("")}</section>` : ""; })()}
       <section class="sec"><div class="sechead"><h2 class="sectitle">Planning</h2></div>
@@ -3778,7 +3847,7 @@ function buildRecords(imp, existing, learned, today) {
         ${state.trash.length ? navRow("nav", "trash", { text: `Recently deleted (${state.trash.length})` }, "Restore what you deleted in the last 30 days") : ""}
       </section>
       <section class="sec" data-noi18n><div class="sechead"><h2 class="sectitle">${L("Areas in the app", "Bereiche in der App")}</h2></div>
-        <div class="areas">${[["tax", L("Tax return", "Steuererklärung")], ["plan", L("Independence plan", "Unabhängigkeitsplan")], ["spk", L("AI play account", "KI-Spielkonto")]].map(([k, t]) => `<label class="check"><input type="checkbox" data-area="${k}"${(state.settings.hide || {})[k] ? "" : " checked"}><span>${esc(t)}</span></label>`).join("")}
+        <div class="areas">${[["tax", L("Tax return", "Steuererklärung")], ["plan", L("Independence plan", "Unabhängigkeitsplan")], ["spk", L("AI play account", "KI-Spielkonto")], ["mb", L("Market brief", "Marktbrief")]].map(([k, t]) => `<label class="check"><input type="checkbox" data-area="${k}"${(state.settings.hide || {})[k] ? "" : " checked"}><span>${esc(t)}</span></label>`).join("")}
         <p class="hint">${esc(L("Switched-off areas disappear from Overview and More. Their data stays and comes back when you switch them on again.", "Abgewählte Bereiche verschwinden aus Übersicht und Mehr. Die Daten bleiben erhalten und sind wieder da, sobald du sie einschaltest."))}</p></div>
       </section>
       <section class="sec"><div class="sechead"><h2 class="sectitle">Help</h2></div>
@@ -3788,7 +3857,7 @@ function buildRecords(imp, existing, learned, today) {
       <section class="sec"><div class="sechead"><h2 class="sectitle">Language</h2></div>
         <div class="seg langseg" role="group" aria-label="Language" data-noi18n><button type="button" data-action="lang" data-arg="de" aria-pressed="${LANG === "de"}">Deutsch</button><button type="button" data-action="lang" data-arg="en" aria-pressed="${LANG === "en"}">English</button></div>
       </section>
-      <footer class="motto"><span>Sometimes I feel like giving up.</span><span>Then I remember I have a lot of people to prove wrong.</span></footer>`;
+      <footer class="motto"><span>Beware of little expenses;</span><span>a small leak will sink a great ship.</span><small>Benjamin Franklin</small></footer>`;
   }
 
   /* ---------- Sync view ---------- */
@@ -3897,7 +3966,7 @@ function buildRecords(imp, existing, learned, today) {
       { id: "backup", t: "Backup and sync", b: `<p><b>Backup</b>: More → <b>Save backup</b> saves one file with everything – put it into iCloud Drive. Load it under Data &amp; backup.</p><p><b>Sync iPhone &amp; iPad</b>: More → Sync. Set it up once with a private GitHub repository and a fine-grained token, then copy the setup code to the other device. Your data is encrypted with your sync password before it leaves the device.</p>` },
       { id: "gestures", t: "Gestures", b: `<ul><li>Swipe from the left edge to the right: back.</li><li>On the menu pull down: back to the start screen.</li><li>Drag a sheet down at its top edge: close it.</li><li>On the start screen tap or swipe up: to the menu.</li></ul>` },
       { id: "reports", t: "Reports and PDF", b: `<p>Under <b>Reports</b> on the menu PFM writes a report for every week, month, quarter, half-year and year. A report is finished as soon as its period is over and is marked “New”; the running period shows an interim report.</p><ol><li>Pick week, month, quarter, half-year or year at the top and open a report.</li><li><b>Short</b> shows the key figures, the most important points, the charts and how your money develops. <b>Detailed</b> adds the comparison table, every category, the biggest expenses, limits, accounts and all transactions.</li><li>Every figure is compared with the period before and the same period a year earlier. The projection continues the trend of the last 12 months.</li><li>Tap <b>Short report</b> or <b>Detailed report</b> at the bottom to create a PDF – then save it to Files, send it or print it.</li></ol><p>In <b>Cash flows</b> you can tap a day or month in the chart: PFM shows the sum and every transaction behind it.</p>` },
-      { id: "play", t: "AI play account", b: `<p>Your AI strategy for the Trade Republic play account runs in Claude. Every trading day at 7:30 a check looks at prices, trends and news, writes instructions and sends a push notification to the Claude app when you should act. With sync switched on, PFM shows the play account directly: the AI's note, every instruction with the steps in Trade Republic, your positions and target vs. actual.</p><ol><li>Tap the <b>AI play account</b> tile on the menu.</li><li>Buy or sell in Trade Republic as the card says, then tap <b>Done</b> and enter what the app shows. For leveraged products also the ISIN, the number of units and the leverage – PFM then shows your stop-loss price.</li><li>The next check takes your ticks into the depot book. Questions to the AI and “Check now” stay on the page in Claude (button at the top).</li></ol><p>PFM only reads the play-account file in your sync repository. Your own finances stay encrypted – the check can't read them.</p>` },
+      { id: "play", t: "AI play account", b: `<p>Your AI strategy for the Trade Republic play account runs in Claude. Every trading day at 7:30 a check looks at prices, trends and news, writes instructions and sends a push notification to the Claude app when you should act. With sync switched on, PFM shows the play account directly: the AI's note, every instruction with the steps in Trade Republic, your positions and target vs. actual.</p><ol><li>Tap the <b>AI play account</b> tile on the menu.</li><li>Buy or sell in Trade Republic as the card says, then tap <b>Done</b> and enter what the app shows. For leveraged products also the ISIN, the number of units and the leverage – PFM then shows your stop-loss price.</li><li>The next check takes your ticks into the depot book. Questions to the AI and “Check now” stay on the page in Claude (button at the top).</li><li>Bought or sold something without an instruction? Under Positions tap <b>Add your own purchase</b> or <b>Sold it myself</b>; new money goes in with <b>Pay in money</b>. PFM counts it right away and the next check takes it over.</li></ol><p>The <b>market brief</b> appears on the overview every trading day: what happened for investors, about 5 minutes to read – or tap <b>Listen</b> for a podcast with two voices.</p><p>PFM only reads the play-account file in your sync repository. Your own finances stay encrypted – the check can't read them.</p>` },
       { id: "lang", t: "Language", b: `<p>More → <b>Language</b> → English or Deutsch. PFM reloads in the new language; your data stays as it is.</p>` }
     ],
     de: [
@@ -3915,7 +3984,7 @@ function buildRecords(imp, existing, learned, today) {
       { id: "backup", t: "Backup und Synchronisierung", b: `<p><b>Backup</b>: Mehr → <b>Backup sichern</b> speichert alles in einer Datei – am besten in iCloud Drive. Laden unter Daten &amp; Backup.</p><p><b>iPhone &amp; iPad synchronisieren</b>: Mehr → Synchronisieren. Einmal mit einem privaten GitHub-Repository und einem Fine-grained Token einrichten, dann den Einrichtungscode auf das andere Gerät kopieren. Deine Daten werden mit deinem Sync-Passwort verschlüsselt, bevor sie das Gerät verlassen.</p>` },
       { id: "gestures", t: "Gesten", b: `<ul><li>Vom linken Rand nach rechts wischen: zurück.</li><li>Im Menü nach unten ziehen: zurück zum Startbild.</li><li>Ein Fenster oben am Rand nach unten ziehen: schließen.</li><li>Auf dem Startbild tippen oder nach oben wischen: ins Menü.</li></ul>` },
       { id: "reports", t: "Berichte und PDF", b: `<p>Unter <b>Berichte</b> im Menü schreibt PFM für jede Woche, jeden Monat, jedes Quartal, Halbjahr und Jahr einen Bericht. Ein Bericht ist fertig, sobald sein Zeitraum vorbei ist, und wird mit „Neu“ markiert; für den laufenden Zeitraum gibt es einen Zwischenstand.</p><ol><li>Oben Woche, Monat, Quartal, Halbjahr oder Jahr wählen und einen Bericht öffnen.</li><li><b>Kurz</b> zeigt die Kennzahlen, das Wichtigste, die Grafiken und wie sich dein Geld entwickelt. <b>Ausführlich</b> ergänzt die Vergleichstabelle, alle Kategorien, die größten Ausgaben, Limits, Konten und alle Buchungen.</li><li>Jede Zahl wird mit dem Zeitraum davor und dem gleichen Zeitraum im Vorjahr verglichen. Die Hochrechnung schreibt den Trend der letzten 12 Monate fort.</li><li>Unten auf <b>Kurzbericht</b> oder <b>Ausführlicher Bericht</b> tippen, um ein PDF zu erstellen – dann in „Dateien“ sichern, verschicken oder drucken.</li></ol><p>In <b>Einnahmen &amp; Ausgaben</b> kannst du im Diagramm auf einen Tag oder Monat tippen: PFM zeigt die Summe und jede Buchung dahinter.</p>` },
-      { id: "play", t: "KI-Spielkonto", b: `<p>Deine KI-Strategie für das Trade-Republic-Spielkonto läuft in Claude. Jeden Börsentag um 7:30 prüft ein Check Kurse, Trends und Nachrichten, schreibt Anweisungen und schickt eine Push-Nachricht an die Claude-App, wenn du handeln sollst. Ist der Sync eingerichtet, zeigt PFM das Spielkonto direkt: den Text der KI, jede Anweisung mit den Schritten in Trade Republic, deine Positionen und Ziel/Ist.</p><ol><li>In der Übersicht auf die Kachel <b>KI-Spielkonto</b> tippen.</li><li>In Trade Republic kaufen oder verkaufen, wie es auf der Karte steht, dann <b>Ausgeführt</b> tippen und eintragen, was die App zeigt. Bei Hebelprodukten auch ISIN, Stückzahl und Hebel – dann zeigt PFM deinen Stop-Loss-Kurs.</li><li>Der nächste Check übernimmt deine Haken ins Depotbuch. Fragen an die KI und „Jetzt neu prüfen“ gibt es auf der Seite in Claude (Knopf oben).</li></ol><p>PFM liest nur die Spielkonto-Datei in deinem Sync-Repository. Deine eigenen Finanzen bleiben verschlüsselt – der Check kann sie nicht lesen.</p>` },
+      { id: "play", t: "KI-Spielkonto", b: `<p>Deine KI-Strategie für das Trade-Republic-Spielkonto läuft in Claude. Jeden Börsentag um 7:30 prüft ein Check Kurse, Trends und Nachrichten, schreibt Anweisungen und schickt eine Push-Nachricht an die Claude-App, wenn du handeln sollst. Ist der Sync eingerichtet, zeigt PFM das Spielkonto direkt: den Text der KI, jede Anweisung mit den Schritten in Trade Republic, deine Positionen und Ziel/Ist.</p><ol><li>In der Übersicht auf die Kachel <b>KI-Spielkonto</b> tippen.</li><li>In Trade Republic kaufen oder verkaufen, wie es auf der Karte steht, dann <b>Ausgeführt</b> tippen und eintragen, was die App zeigt. Bei Hebelprodukten auch ISIN, Stückzahl und Hebel – dann zeigt PFM deinen Stop-Loss-Kurs.</li><li>Etwas ohne Anweisung gekauft oder verkauft? Unter Positionen <b>Anlage hinzufügen</b> (Art, Name, ISIN, Stück, Kurs) oder bei einer Position <b>Selbst verkauft</b>. Neues Geld fürs Spielkonto: beim Cash <b>Geld einzahlen</b>. PFM rechnet es sofort mit.</li><li>Der nächste Check übernimmt alles ins Depotbuch. Fragen an die KI und „Jetzt neu prüfen“ gibt es auf der Seite in Claude (Knopf oben).</li></ol><p>Der <b>Marktbrief</b> erscheint jeden Börsentag morgens in der Übersicht: was für Anleger passiert ist, in etwa 5 Minuten zu lesen – oder mit <b>Anhören</b> als Podcast mit zwei Stimmen. Natürlichere Stimmen lädst du unter Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch.</p><p>PFM liest nur die Spielkonto-Datei in deinem Sync-Repository. Deine eigenen Finanzen bleiben verschlüsselt – der Check kann sie nicht lesen.</p>` },
       { id: "lang", t: "Sprache", b: `<p>Mehr → <b>Sprache</b> → Deutsch oder English. PFM lädt neu in der gewählten Sprache; deine Daten bleiben unverändert.</p>` }
     ]
   };
@@ -3993,9 +4062,12 @@ function buildRecords(imp, existing, learned, today) {
   /* ---------- KI-Spielkonto: the morning check in Claude writes spielkonto.json into your sync repository.
      PFM shows it, and what you tick off goes to spielkonto-exec.json – the next check takes it into the depot book. ---------- */
   const SPK_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const SPK_FILE = "spielkonto.json", SPK_EXEC = "spielkonto-exec.json", SPK_CACHE = "pfm.spk.v1", SPK_PEND = "pfm.spk.pend.v1";
-  const spk = { data: null, remote: [], at: 0, loading: false, err: "", missing: false, openForm: null };
+  const SPK_FILE = "spielkonto.json", SPK_EXEC = "spielkonto-exec.json", SPK_CACHE = "pfm.spk.v1", SPK_PEND = "pfm.spk.pend.v1", MB_FILE = "marktbrief.json", MB_CACHE = "pfm.mb.v1";
+  const spk = { data: null, remote: [], at: 0, loading: false, err: "", missing: false, openForm: null, man: null, mt: {} };
   try { const c = JSON.parse(localStorage.getItem(SPK_CACHE) || "null"); if (c && c.pfm === "spielkonto") spk.data = c; } catch { /* ignore */ }
+  /* The daily market brief – written by the morning check into marktbrief.json next to spielkonto.json */
+  const mb = { data: null };
+  try { const c = JSON.parse(localStorage.getItem(MB_CACHE) || "null"); if (c && c.pfm === "marktbrief" && Array.isArray(c.items)) mb.data = c; } catch { /* ignore */ }
   let spkPend = []; try { spkPend = JSON.parse(localStorage.getItem(SPK_PEND) || "[]") || []; } catch { spkPend = []; }
   const spkSavePend = () => { try { localStorage.setItem(SPK_PEND, JSON.stringify(spkPend)); } catch { /* ignore */ } };
   const spkOn = () => { const c = syncCfg(); return !!(c && c.token && c.owner && c.repo); };
@@ -4022,7 +4094,7 @@ function buildRecords(imp, existing, learned, today) {
   function spkPrune() {
     if (!spk.data) return;
     const imp = spkImported(), live = new Set((spk.data.orders || []).filter((o) => o.status === "open" || o.status === "planned").map((o) => o.id)), n = spkPend.length;
-    spkPend = spkPend.filter((p) => !imp.has(p.id) && live.has(p.orderId) && Date.now() - (Date.parse(p.at) || 0) < 30 * 864e5);
+    spkPend = spkPend.filter((p) => !imp.has(p.id) && (p.type === "trade" || p.type === "deposit" || live.has(p.orderId)) && Date.now() - (Date.parse(p.at) || 0) < 30 * 864e5);
     if (spkPend.length !== n) spkSavePend();
   }
   async function spkFlush(cfg) {
@@ -4041,7 +4113,7 @@ function buildRecords(imp, existing, learned, today) {
   }
   async function spkLoad(force) {
     if (!spkOn() || spk.loading || (!force && Date.now() - spk.at < 90000)) return;
-    const cfg = syncCfg(), before = spk.data && spk.data.exportedAt, errBefore = spk.err;
+    const cfg = syncCfg(), before = spk.data && spk.data.exportedAt, errBefore = spk.err, mbBefore = mb.data && mb.data.updatedAt;
     spk.loading = true;
     if (force) scheduleRender();
     try {
@@ -4050,6 +4122,8 @@ function buildRecords(imp, existing, learned, today) {
       if (f.text) { const j = JSON.parse(f.text); if (j && j.pfm === "spielkonto") { spk.data = j; try { localStorage.setItem(SPK_CACHE, f.text); } catch { /* ignore */ } } }
       const e = await ghGetText(cfg, SPK_EXEC);
       try { spk.remote = e.text ? JSON.parse(e.text).items || [] : []; } catch { spk.remote = []; }
+      const m = await ghGetText(cfg, MB_FILE).catch(() => null);
+      if (m && m.text) { try { const j = JSON.parse(m.text); if (j && j.pfm === "marktbrief" && Array.isArray(j.items)) { mb.data = j; try { localStorage.setItem(MB_CACHE, JSON.stringify({ ...j, items: j.items.slice(0, 7) })); } catch { /* ignore */ } } } catch { /* ignore */ } }
       spkPrune();
       spk.err = "";
       await spkFlush(cfg);
@@ -4058,10 +4132,10 @@ function buildRecords(imp, existing, learned, today) {
     } finally {
       spk.loading = false; spk.at = Date.now();
       const top = state.stack[state.stack.length - 1];
-      if (top && (top.v === "spielkonto" || top.v === "hub") && (force || (spk.data && spk.data.exportedAt) !== before || spk.err !== errBefore)) scheduleRender();
+      if (top && (top.v === "spielkonto" || top.v === "hub" || top.v === "marktbrief") && (force || (spk.data && spk.data.exportedAt) !== before || spk.err !== errBefore || (mb.data && mb.data.updatedAt) !== mbBefore)) scheduleRender();
     }
   }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { const top = state.stack[state.stack.length - 1]; if (top && (top.v === "spielkonto" || top.v === "hub")) spkLoad(false); } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { const top = state.stack[state.stack.length - 1]; if (top && (top.v === "spielkonto" || top.v === "hub" || top.v === "marktbrief")) spkLoad(false); } });
 
   /* --- the depot book as PFM sees it: the export plus your ticks that the check hasn't taken over yet --- */
   const spkNum = (raw) => {
@@ -4080,6 +4154,7 @@ function buildRecords(imp, existing, learned, today) {
   const sSigned = (c) => (c > 0 ? "+" : c < 0 ? "−" : "") + sEur.format(Math.abs(c || 0) / 100);
   const sUnit = (c) => new Intl.NumberFormat(LOC, { style: "currency", currency: "EUR", minimumFractionDigits: c < 100 ? 3 : 2, maximumFractionDigits: c < 100 ? 3 : 2 }).format(c / 100);
   const sFmt = (v) => (typeof v === "number" ? sN2.format(v) : String(v ?? ""));
+  const sPct = (v) => `${v > 0.05 ? "+" : v < -0.05 ? "−" : ""}${sN2.format(Math.abs(Math.round(v * 10) / 10))}\u00A0%`;
   const sDay = (d) => { try { const x = new Date(String(d).slice(0, 10) + "T12:00:00"); return x.toLocaleDateString(LOC, x.getFullYear() === new Date().getFullYear() ? { weekday: "short", day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "numeric" }); } catch { return String(d); } };
   const sWhen = (iso) => { try { return new Date(iso).toLocaleString(LOC, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const S_LEV = { ko: "Knock-out", faktor: "Faktor-Zertifikat", os: "Optionsschein" }, S_NAV = { ko: "Knock-out", faktor: "Faktor", os: "Optionsschein" };
@@ -4087,18 +4162,47 @@ function buildRecords(imp, existing, learned, today) {
   const sDir = (o) => (o.kind === "os" ? (o.direction === "put" || o.direction === "short" ? "Put" : "Call") : o.direction === "short" || o.direction === "put" ? "Short" : "Long");
   const sSpan = (r) => (!r ? "" : r.max == null || r.min === r.max ? sFmt(r.min) : r.min == null ? `bis ${sFmt(r.max)}` : `${sFmt(r.min)}–${sFmt(r.max)}`);
   const sStopPct = (o) => (o.stopPct != null ? o.stopPct : o.kind === "os" ? 40 : 30);
-  const sCap = () => (spk.data && spk.data.config && spk.data.config.capitalCents) || 0;
+  /* Own trades and deposits entered in PFM that the check hasn't taken over yet */
+  const spkManual = () => { const imp = spkImported(), seen = new Set(), out = []; for (const it of [...spk.remote, ...spkPend]) { if (!it || imp.has(it.id) || seen.has(it.id) || (it.type !== "trade" && it.type !== "deposit")) continue; seen.add(it.id); out.push(it); } return out; };
+  const sCapPend = () => spkManual().reduce((a, m) => a + (m.type === "deposit" ? m.amountCents || 0 : m.trade && m.trade.side === "buy" && m.trade.newMoney ? (m.trade.amountCents || 0) + (m.trade.feeCents || 0) : 0), 0);
+  const sCap = () => ((spk.data && spk.data.config && spk.data.config.capitalCents) || 0) + (spk.data ? sCapPend() : 0);
   const sPrice = (k) => (spk.data && spk.data.quotes && spk.data.quotes.prices && spk.data.quotes.prices[k]) || null;
+  const sPrev = (k) => (spk.data && spk.data.quotes && spk.data.quotes.prevPrices && spk.data.quotes.prevPrices[k]) || null;
+  const S_CRYPTO = { bitcoin: "btc", btc: "btc", ethereum: "eth", ether: "eth", eth: "eth", solana: "sol", sol: "sol", xrp: "xrp", ripple: "xrp", cardano: "ada", ada: "ada", dogecoin: "doge", doge: "doge", polkadot: "dot", dot: "dot", chainlink: "link", link: "link", avalanche: "avax", avax: "avax", litecoin: "ltc", ltc: "ltc" };
+  const sSlug = (v) => String(v || "").trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32) || "anlage";
+  /* Same rule as tools/spielkonto-import.mjs: an own trade joins an existing position when ISIN or name match */
+  function spkKeyFor(t) {
+    const d = spk.data || {}, orders = d.orders || [], cfg = d.config || {}, T = cfg.targets || [], A = cfg.assets || {};
+    if (t.key && (orders.some((o) => o.key === t.key) || T.some((x) => x.key === t.key) || A[t.key])) return t.key;
+    if (t.isin) {
+      const tg = T.find((x) => x.isin === t.isin); if (tg) return tg.key;
+      const o = orders.filter((x) => x.status === "done" && ((x.executed && x.executed.isin) === t.isin || x.isin === t.isin)).pop(); if (o) return o.key;
+      const a = Object.entries(A).find(([, v]) => v && v.isin === t.isin); if (a) return a[0];
+    }
+    if (t.kind === "crypto") { const c = S_CRYPTO[sSlug(t.name).replace(/-/g, "")] || S_CRYPTO[sSlug(t.name).split("-")[0]]; if (c) return c; }
+    const byName = orders.filter((x) => x.status === "done" && sSlug(x.name) === sSlug(t.name)).pop(); if (byName) return byName.key;
+    if (S_LEV[t.kind]) return t.isin ? `lev-${t.isin}` : `lev-${sSlug(t.name)}`;
+    return t.isin ? `own-${t.isin.toLowerCase()}` : `own-${sSlug(t.name)}`;
+  }
+  const sExt = (key) => { const cfg = (spk.data && spk.data.config) || {}; return (cfg.external || []).includes(key) || spkManual().some((m) => m.trade && m.trade.side === "buy" && m.trade.managed === false && spkKeyFor(m.trade) === key); };
   const sAmount = (o) => (o.amountCents != null ? o.amountCents : o.pct != null && sCap() ? Math.round(sCap() * o.pct / 100) : null);
   function spkOrders() {
     const d = spk.data; if (!d) return [];
     const imp = spkImported(), acts = new Map();
     for (const it of [...spk.remote, ...spkPend]) if (it && !imp.has(it.id)) acts.set(it.orderId, it);
-    return (d.orders || []).map((o) => {
+    const list = (d.orders || []).map((o) => {
       const a = acts.get(o.id);
       if (!a || (o.status !== "open" && o.status !== "planned")) return o;
       return a.status === "skipped" ? { ...o, status: "skipped", local: true } : { ...o, status: "done", executed: a.executed, local: true };
     });
+    for (const m of spkManual()) {
+      if (m.type !== "trade" || !m.trade) continue;
+      const t = m.trade, ex = { date: t.date, amountCents: t.amountCents || 0, feeCents: t.feeCents || 0 };
+      for (const k of ["qty", "priceCents", "isin", "lev", "ko"]) if (t[k] != null && t[k] !== "") ex[k] = t[k];
+      list.push({ id: "local-" + m.id, side: t.side, key: spkKeyFor(t), name: t.name, kind: t.kind, isin: t.isin, status: "done", executed: ex, manual: true, local: true,
+        sellAll: t.side === "sell" && t.sellAll !== false, direction: t.direction, underlying: t.underlying, stopPct: S_LEV[t.kind] && t.side === "buy" ? (t.kind === "os" ? 35 : 25) : undefined, external: t.managed === false });
+    }
+    return list;
   }
   function spkBook(orders) {
     const pos = {}; let cash = sCap();
@@ -4112,7 +4216,7 @@ function buildRecords(imp, existing, learned, today) {
       const qty = x.qty != null ? x.qty : price ? amt / price : null;
       if (x.qty == null) p.estQty = true;
       if (o.side === "buy") {
-        cash -= amt + fee; p.cost += amt; if (qty != null) p.qty += qty;
+        cash -= amt + fee; p.cost += amt; if (qty != null) p.qty += qty; if (!p.kind) p.kind = o.kind; if (o.isin && !p.isin) p.isin = o.isin;
         if (lev) Object.assign(p, { lev: true, kind: o.kind, direction: o.direction, levVal: x.lev != null ? x.lev : p.levVal, ko: x.ko != null ? x.ko : p.ko, stopPct: sStopPct(o), maxHoldUntil: o.maxHoldUntil || p.maxHoldUntil });
       } else {
         cash += amt - fee;
@@ -4127,10 +4231,13 @@ function buildRecords(imp, existing, learned, today) {
       const pr = sPrice(p.key), value = pr && p.qty ? Math.round(p.qty * pr) : Math.round(p.cost);
       const set = p.stopSet != null ? p.stopSet : stops[p.key];
       const stop = p.lev ? (set != null ? set : p.qty && !p.estQty ? (p.cost / p.qty) * (1 - p.stopPct / 100) : null) : null;
-      return { ...p, value, pl: value - Math.round(p.cost), known: !!(pr && p.qty), stop, stopMoved: set != null };
+      const prev = sPrev(p.key), dayPl = prev && pr && p.qty ? Math.round(p.qty * (pr - prev)) : null;
+      const peaks = (spk.data && spk.data.state && spk.data.state.peaks) || {};
+      return { ...p, value, pl: value - Math.round(p.cost), known: !!(pr && p.qty), stop, stopMoved: set != null, ext: sExt(p.key), dayPl, dayPct: prev && pr ? (pr / prev - 1) * 100 : null, peak: typeof peaks[p.key] === "number" ? peaks[p.key] : null };
     });
-    const invested = list.reduce((a, p) => a + p.value, 0);
-    return { list, cash: Math.round(cash), total: Math.round(cash + invested), levValue: list.filter((p) => p.lev).reduce((a, p) => a + p.value, 0) };
+    const invested = list.reduce((a, p) => a + p.value, 0), withDay = list.filter((p) => p.dayPl != null);
+    return { list, cash: Math.round(cash), total: Math.round(cash + invested), levValue: list.filter((p) => p.lev).reduce((a, p) => a + p.value, 0), extValue: list.filter((p) => p.ext).reduce((a, p) => a + p.value, 0),
+      dayPl: withDay.length ? withDay.reduce((a, p) => a + p.dayPl, 0) : null };
   }
   function spkCriteria(o) {
     const c = [];
@@ -4242,8 +4349,8 @@ function buildRecords(imp, existing, learned, today) {
     if (on) setTimeout(() => spkLoad(false), 0);
     let sub;
     if (on && spk.data) {
-      const n = spkOrders().filter((o) => o.status === "open").length;
-      sub = (n ? `${n} ${n === 1 ? L("instruction open", "Anweisung offen") : L("instructions open", "Anweisungen offen")}` : L("Nothing to do right now", "Gerade nichts zu tun")) + ` · ${L("as of", "Stand")} ${sWhen(spk.data.exportedAt)}`;
+      const os = spkOrders(), n = os.filter((o) => o.status === "open").length, bk = spkBook(os);
+      sub = (sCap() ? `${sMoney(bk.total)}${bk.dayPl != null ? ` (${bk.dayPl >= 0 ? "+" : "−"}${sMoney(Math.abs(bk.dayPl))})` : ""} · ` : "") + (n ? `${n} ${n === 1 ? L("instruction open", "Anweisung offen") : L("instructions open", "Anweisungen offen")}` : L("Nothing to do right now", "Gerade nichts zu tun")) + ` · ${L("as of", "Stand")} ${sWhen(spk.data.exportedAt)}`;
     } else if (on) sub = L("What to buy or sell in Trade Republic today", "Was du heute in Trade Republic kaufen oder verkaufen sollst");
     else sub = url ? L("What to buy or sell in Trade Republic today · opens in Claude", "Was du heute in Trade Republic kaufen oder verkaufen sollst · öffnet in Claude") : L("Add the link once – then the AI tells you what to do", "Einmal den Link eintragen – dann sagt dir die KI, was zu tun ist");
     if (!url && !spk.data) return ""; /* not set up yet – reachable under More only */
@@ -4269,7 +4376,7 @@ function buildRecords(imp, existing, learned, today) {
     if (on) setTimeout(() => spkLoad(false), 0);
     const head = `${backBar()}<h1 class="vtitle">${L("AI play account", "KI-Spielkonto")}</h1>`;
     if (!on) return `${head}<div data-noi18n class="view" style="gap:22px">
-      <p class="hint">${L("Your AI strategy for the Trade Republic play account runs in Claude. Every trading day at 7:30 it checks prices, trends and news and sends a push notification when you should buy or sell.", "Deine KI-Strategie für das Trade-Republic-Spielkonto läuft in Claude. Jeden Börsentag um 7:30 prüft sie Kurse, Trends und Nachrichten und schickt dir eine Push-Nachricht, wenn du kaufen oder verkaufen sollst.")}</p>
+      <p class="hint">${L("Your AI strategy for the Trade Republic play account runs in Claude. Every trading day at 7:30 it checks prices, trends and news and sends a push notification when you should buy or sell.", "Deine KI-Strategie für das Trade-Republic-Spielkonto läuft in Claude. Jeden Börsentag um 7:30 und 18:12 prüft sie Kurse, Trends und Nachrichten und schickt dir eine Push-Nachricht, wenn du kaufen oder verkaufen sollst – morgens dazu den Marktbrief.")}</p>
       <p class="hint">${L("Set up sync (More → Sync) and PFM shows the play account right here – with the instructions, your positions and the AI's note.", "Richte den Sync ein (Mehr → Sync), dann zeigt PFM das Spielkonto direkt hier – mit den Anweisungen, deinen Positionen und dem Text der KI.")}</p>
       ${url ? `<a class="btn primary" style="text-align:center;text-decoration:none" href="${esc(url)}" target="_blank" rel="noopener">${L("Open play account in Claude ›", "Spielkonto in Claude öffnen ›")}</a>` : ""}
       ${spkSetupHTML(url, true)}</div>`;
@@ -4282,46 +4389,320 @@ function buildRecords(imp, existing, learned, today) {
     const orders = spkOrders(), book = spkBook(orders), cap = sCap(), cfg = d.config || {};
     const open = orders.filter((o) => o.status === "open").sort((a, b) => (a.prio || 9) - (b.prio || 9) || String(a.created || "").localeCompare(String(b.created || "")));
     const planned = orders.filter((o) => o.status === "planned");
-    const pending = orders.filter((o) => o.local).length;
+    const pending = orders.filter((o) => o.local).length + spkManual().filter((m) => m.type === "deposit").length;
     const r = cfg.regime && cfg.regime.status;
     const res = book.total - cap, pct = cap ? res / cap * 100 : 0;
     const ki = `<section class="card spkki"><div class="split"><span class="label spkkil">${L("The AI says", "Die KI sagt")}</span><span class="hint">${L("as of", "Stand")} ${esc(sWhen(d.exportedAt))}</span></div>
       <p class="spkkitext">${esc(d.briefing || (open.length ? L("Your instructions are below.", "Deine Anweisungen stehen unten.") : L("Nothing to do right now.", "Gerade nichts zu tun.")))}</p>
       <div class="btnrow">${claude ? `<a class="btn primary" style="text-decoration:none" href="${esc(claude)}" target="_blank" rel="noopener">${L("Ask or check again in Claude ›", "Fragen oder neu prüfen in Claude ›")}</a>` : ""}<button class="btn" data-action="spk-refresh"${spk.loading ? " disabled" : ""}>${L("Refresh", "Aktualisieren")}</button></div>
       ${status}
-      ${pending ? `<p class="hint">${pending === 1 ? L("1 tick is waiting for the next check.", "1 Haken wartet auf den nächsten Check.") : L(`${pending} ticks are waiting for the next check.`, `${pending} Haken warten auf den nächsten Check.`)}</p>` : ""}</section>`;
+      ${pending ? `<p class="hint">${pending === 1 ? L("1 entry is waiting for the next check.", "1 Eintrag wartet auf den nächsten Check.") : L(`${pending} entries are waiting for the next check.`, `${pending} Einträge warten auf den nächsten Check.`)}</p>` : ""}</section>`;
+    /* Today: value, change since the last check, the AI's status note and the curve of the daily checks */
+    const pts = (d.log || []).filter((l) => l.valueCents).slice().sort((a, b) => String(a.id || a.date).localeCompare(String(b.id || b.date))).slice(-30).map((l) => l.valueCents);
+    const dayTxt = book.dayPl != null ? `<span class="spkday ${book.dayPl >= 0 ? "pos" : "neg"}">${book.dayPl >= 0 ? "▲" : "▼"} ${esc(sSigned(book.dayPl))} ${L("since the previous check", "seit dem letzten Check")}${d.quotes && d.quotes.prevAsOf ? ` (${esc(sWhen(d.quotes.prevAsOf))})` : ""}</span>` : "";
     const hero = cap ? `<section class="spkhero"><div class="split"><span class="label">${L("Depot value", "Depotwert")}</span><span class="spkpill" data-r="${esc(r || "none")}"><i></i>${esc(S_REGIME[r] || L("No check yet", "Noch kein Check"))}</span></div>
       <div class="spkval">${esc(sMoney(book.total))}</div>
-      <p class="hint"><span class="${res >= 0 ? "pos" : "neg"}">${res >= 0 ? "▲" : "▼"} ${esc(sSigned(res))} (${esc(sFmt(Math.round(pct * 10) / 10))} %)</span> · ${L("paid in", "eingezahlt")} ${esc(sEur0.format(cap / 100))} · Cash ${esc(sEur0.format(book.cash / 100))}</p></section>` : `<p class="hint">${L("Enter the start capital on the Claude page – then the amounts appear in euros.", "Trag das Startkapital auf der Claude-Seite ein – dann stehen hier die Beträge in Euro.")}</p>`;
-    const todo = open.length ? open.map((o) => spkCard(o, book)).join("") : `<div class="empty"><strong>${L("Nothing to do", "Nichts zu tun")}</strong><span>${L("The next check runs on the next trading day at 7:30 and sends a push when something is due.", "Der nächste Check läuft am nächsten Börsentag um 7:30 und meldet sich per Push, wenn etwas ansteht.")}</span></div>`;
+      ${dayTxt}
+      <p class="hint"><span class="${res >= 0 ? "pos" : "neg"}">${res >= 0 ? "▲" : "▼"} ${esc(sSigned(res))} (${esc(sPct(pct))})</span> ${L("since the start", "seit dem Start")} · ${L("paid in", "eingezahlt")} ${esc(sEur0.format(cap / 100))} · Cash ${esc(sEur0.format(book.cash / 100))}</p>
+      ${pts.length > 2 ? `<div class="spkspark">${spkSpark(pts, res >= 0 ? "var(--pos)" : "var(--neg)")}</div>` : ""}
+      ${d.status ? `<p class="spkstatus">${esc(d.status)}</p>` : ""}</section>` : `<p class="hint">${L("Enter the start capital on the Claude page – then the amounts appear in euros.", "Trag das Startkapital auf der Claude-Seite ein – dann stehen hier die Beträge in Euro.")}</p>`;
+    const todo = open.length ? open.map((o) => spkCard(o, book)).join("") : `<div class="empty"><strong>${L("Nothing to do", "Nichts zu tun")}</strong><span>${L("The next check runs on the next trading day and sends a push when something is due.", "Der nächste Check läuft am nächsten Börsentag und meldet sich per Push, wenn etwas ansteht.")}</span></div>`;
     const plannedHTML = planned.length ? `<section class="card"><span class="label">${L("Planned – the check releases them", "Geplant – der Check gibt sie frei")}</span><div class="spkrows">${planned.map((o) => `<div class="spkrow"><span class="t1">${sVerb(o)}: ${esc(o.name)}</span><span class="v">${o.pct != null ? esc(sFmt(o.pct)) + " %" : sAmount(o) != null ? esc(sMoney(sAmount(o))) : ""}</span><span class="t2">${esc(o.due || "")}</span></div>`).join("")}</div></section>` : "";
+    const A = cfg.assets || {}, notes = (d.quotes && d.quotes.notes) || {};
     const posHTML = book.list.length ? book.list.sort((x, y) => y.value - x.value).map((p) => {
-      const t = (cfg.targets || []).find((x) => x.key === p.key), bucket = p.lev ? "Hebel" : t && t.bucket, pc = p.cost ? p.pl / p.cost * 100 : 0;
+      const t = (cfg.targets || []).find((x) => x.key === p.key), bucket = p.ext ? L("Own", "Eigene") : p.lev ? "Hebel" : (t && t.bucket) || (A[p.key] && A[p.key].bucket), pc = p.cost ? p.pl / p.cost * 100 : 0;
       const levInfo = p.lev ? ` · ${S_LEV[p.kind]} ${sDir(p)}${p.levVal ? " · Hebel " + sFmt(p.levVal) : ""}${p.ko ? " · KO " + sFmt(p.ko) : ""}${p.maxHoldUntil ? " · spätestens raus am " + sDay(p.maxHoldUntil) : ""}` : "";
-      const stop = p.lev ? `<span class="spkstop">${p.stop != null ? `Stop-Loss in der App: ${esc(sUnit(p.stop))}${p.stopMoved ? " (nachgezogen)" : ` (Kaufkurs − ${p.stopPct} %)`}` : `Stop-Loss in der App: Kaufkurs − ${p.stopPct} %`}</span>` : "";
-      return `<div class="spkrow"><span class="t1">${esc(p.name)}${bucket ? `<span class="tag">${esc(bucket)}</span>` : ""}</span><span class="v">${esc(sMoney(p.value))}<small class="${p.pl >= 0 ? "pos" : "neg"}">${esc(sSigned(p.pl))} · ${esc(sFmt(Math.round(pc * 10) / 10))} %</small></span>
-        <span class="t2">${p.qty ? `${p.estQty ? "≈ " : ""}${esc(sN.format(p.qty))} Stück · ` : ""}Einstand ${esc(sMoney(Math.round(p.cost)))}${p.known ? "" : " · noch ohne aktuellen Kurs"}${esc(levInfo)}${stop}</span></div>`;
-    }).join("") + `<div class="spkrow"><span class="t1">Cash</span><span class="v">${esc(sMoney(book.cash))}</span><span class="t2">${L("Earns interest on the clearing account", "Verzinst auf dem Verrechnungskonto")}</span></div>` : `<p class="hint">${L("Nothing bought yet. Positions appear once you tick an instruction off.", "Noch nichts gekauft. Positionen erscheinen, sobald du eine Anweisung als ausgeführt markierst.")}</p>`;
-    const T = cfg.targets || [], tot = book.total || cap || 1, ist = {};
-    book.list.forEach((p) => { ist[p.key] = p.value; });
+      const stop = p.lev && !p.ext ? `<span class="spkstop">${p.stop != null ? `Stop-Loss in der App: ${esc(sUnit(p.stop))}${p.stopMoved ? " (nachgezogen)" : ` (Kaufkurs − ${p.stopPct} %)`}` : `Stop-Loss in der App: Kaufkurs − ${p.stopPct} %`}</span>` : "";
+      const day = p.dayPct != null ? `<span class="${p.dayPct >= 0 ? "pos" : "neg"}">${L("Today", "Heute")} ${p.dayPct >= 0 ? "+" : "−"}${esc(sFmt(Math.abs(Math.round(p.dayPct * 10) / 10)))} %</span> · ` : "";
+      return `<div class="spkrow spkpos"><span class="t1">${esc(p.name)}${bucket ? `<span class="tag">${esc(bucket)}</span>` : ""}</span><span class="v">${esc(sMoney(p.value))}<small class="${p.pl >= 0 ? "pos" : "neg"}">${esc(sSigned(p.pl))} · ${esc(sPct(pc))}</small></span>
+        <span class="t2">${day}${p.qty ? `${p.estQty ? "≈ " : ""}${esc(sN.format(p.qty))} Stück · ` : ""}Einstand ${esc(sMoney(Math.round(p.cost)))}${p.known ? "" : " · noch ohne aktuellen Kurs"}${p.ext ? " · außerhalb der Regeln" : ""}${esc(levInfo)}${stop}</span>
+        ${p.ext ? "" : spkExitBar(p, pc, cfg)}
+        ${notes[p.key] ? `<p class="spkpnote">${esc(notes[p.key])}</p>` : ""}
+        ${spk.man && spk.man.mode === "sell" && spk.man.key === p.key ? `<div class="spkposform">${spkManForm(book)}</div>` : `<div class="spkposbtn"><button class="btn spksmall" data-action="spk-sold" data-arg="${esc(p.key)}">${L("Sold it myself", "Selbst verkauft")}</button></div>`}</div>`;
+    }).join("") : `<p class="hint">${L("Nothing bought yet. Positions appear once you tick an instruction off or add your own purchase.", "Noch nichts gekauft. Positionen erscheinen, sobald du eine Anweisung abhakst oder einen eigenen Kauf einträgst.")}</p>`;
+    const cashRow = `<div class="spkrow"><span class="t1">Cash</span><span class="v">${esc(sMoney(book.cash))}</span><span class="t2">${L("Earns interest on the clearing account", "Verzinst auf dem Verrechnungskonto")}</span>
+      ${spk.man && spk.man.mode === "deposit" ? `<div class="spkposform">${spkManForm(book)}</div>` : `<div class="spkposbtn"><button class="btn spksmall" data-action="spk-man" data-arg="deposit">${L("Pay in money", "Geld einzahlen")}</button></div>`}</div>`;
+    const addBox = spk.man && spk.man.mode === "buy" ? `<section class="card spkadd">${spkManForm(book)}</section>` : "";
+    const T = cfg.targets || [], tot = (book.total - book.extValue) || cap || 1, ist = {};
+    book.list.forEach((p) => { if (!p.ext) ist[p.key] = p.value; });
     const rows = T.map((t) => ({ n: t.short || t.name, z: t.pct, i: (ist[t.key] || 0) / tot * 100 }));
+    const others = book.list.filter((p) => !p.ext && !p.lev && !T.some((t) => t.key === p.key)).reduce((a, p) => a + p.value, 0);
+    if (others) rows.push({ n: L("Other", "Weitere"), z: 0, i: others / tot * 100 });
     if (cfg.hebelPct) rows.push({ n: "Hebel-Topf", z: cfg.hebelPct, i: book.levValue / tot * 100 });
     rows.push({ n: "Cash", z: cfg.cashPct != null ? cfg.cashPct : 10, i: book.cash / tot * 100 });
     const mx = Math.max(40, ...rows.map((x) => Math.max(x.z, x.i)));
-    const alloc = T.length ? rows.map((x) => `<div class="spkbar"><span>${esc(x.n)}</span><span class="trk"><span class="ist" style="width:${Math.max(0, Math.min(100, x.i / mx * 100)).toFixed(1)}%"></span><span class="ziel" style="left:${Math.min(100, x.z / mx * 100).toFixed(1)}%"></span></span><span class="nums">${x.i.toFixed(0)} / ${esc(sFmt(x.z))} %</span></div>`).join("") : "";
+    const alloc = T.length ? rows.map((x) => `<div class="spkbar"><span>${esc(x.n)}</span><span class="trk"><span class="ist" style="width:${Math.max(0, Math.min(100, x.i / mx * 100)).toFixed(1)}%"></span>${x.z ? `<span class="ziel" style="left:${Math.min(100, x.z / mx * 100).toFixed(1)}%"></span>` : ""}</span><span class="nums">${x.i.toFixed(0)} / ${esc(sFmt(x.z))} %</span></div>`).join("") : "";
     const log = (d.log || []).slice(0, 8).map((l) => `<div class="spkrow"><span class="t1">${esc(l.title || (l.actions ? `${l.actions} ${l.actions === 1 ? "Anweisung" : "Anweisungen"}` : "Nichts zu tun"))}</span><span class="v">${l.valueCents ? esc(sMoney(l.valueCents)) : ""}</span><span class="t2">${esc(sDay(l.date || l.id))}${S_REGIME[l.regime] ? " · " + esc(S_REGIME[l.regime]) : ""}${l.summary ? " · " + esc(l.summary) : ""}</span></div>`).join("");
+    const mbi = mbLatest();
     return `${head}<div data-noi18n class="view spkview">
       ${ki}${hero}
       <section class="sec"><div class="split"><h2 class="sech">${L("To do", "Zu tun")}</h2><span class="hint">${open.length ? `${open.length} ${L("open", "offen")}` : ""}</span></div>${todo}${plannedHTML}</section>
-      <section class="sec"><div class="split"><h2 class="sech">${L("Positions", "Positionen")}</h2><span class="hint">${d.quotes && d.quotes.asOf ? `${L("Prices", "Kurse")} ${esc(sWhen(d.quotes.asOf))}` : ""}</span></div><div class="spkrows">${posHTML}</div></section>
-      ${alloc ? `<section class="sec"><h2 class="sech">${L("Target and actual", "Ziel und Ist")}</h2><div class="spkalloc">${alloc}</div><p class="hint">${L("Bar = actual, line = target.", "Balken = Ist, Strich = Ziel.")}</p></section>` : ""}
-      ${log ? `<section class="sec"><div class="split"><h2 class="sech">${L("Daily check", "Täglicher Check")}</h2><span class="hint">${L("trading days 7:30", "werktags 7:30")}</span></div><div class="spkrows">${log}</div></section>` : ""}
-      <p class="hint">${L("Rules, manual entries and questions to the AI: on the play account page in Claude. Ticks you set there show up here after the next check.", "Regelwerk, eigene Orders und Fragen an die KI: auf der Spielkonto-Seite in Claude. Was du dort abhakst, erscheint hier nach dem nächsten Check.")}</p>
+      <section class="sec"><div class="split"><h2 class="sech">${L("Positions", "Positionen")}</h2><span class="hint">${d.quotes && d.quotes.asOf ? `${L("Prices", "Kurse")} ${esc(sWhen(d.quotes.asOf))}` : ""}</span></div>
+        ${addBox || `<button class="btn spkaddbtn" data-action="spk-man" data-arg="buy">＋ ${L("Add your own purchase", "Anlage hinzufügen")}</button>`}
+        <div class="spkrows">${posHTML}${cashRow}</div>
+        <p class="hint">${L("Bought or sold something without an instruction – like your IPO share? Enter it here; PFM counts it right away and the next check takes it over.", "Etwas ohne Anweisung gekauft oder verkauft – wie deine Aktie vom Börsengang? Trag es hier ein: PFM rechnet es sofort mit, der nächste Check übernimmt es ins Depotbuch.")}</p></section>
+      ${alloc ? `<section class="sec"><h2 class="sech">${L("Target and actual", "Ziel und Ist")}</h2><div class="spkalloc">${alloc}</div><p class="hint">${L("Bar = actual, line = target. Own positions outside the rules are not counted here.", "Balken = Ist, Strich = Ziel. Eigene Positionen außerhalb der Regeln zählen hier nicht mit.")}</p></section>` : ""}
+      ${mbi ? `<section class="sec"><h2 class="sech">${L("Market brief", "Marktbrief")}</h2>${mbCard(mbi)}</section>` : ""}
+      ${log ? `<section class="sec"><div class="split"><h2 class="sech">${L("Checks", "Checks")}</h2><span class="hint">${esc(cfg.checkTimes || L("trading days 7:30", "werktags 7:30"))}</span></div><div class="spkrows">${log}</div></section>` : ""}
+      <p class="hint">${L("Rules and questions to the AI: on the play account page in Claude.", "Regelwerk und Fragen an die KI: auf der Spielkonto-Seite in Claude.")}</p>
       ${spkSetupHTML(url, false)}
       <p class="spknote">${L("An experiment with play money, not investment advice. Leveraged products lose value fast and often completely.", "Ein Experiment mit Spielgeld, keine Anlageberatung. Hebelprodukte verlieren schnell und oft komplett an Wert.")}</p>
     </div>`;
   }
+  function spkSpark(vals, color) {
+    const lo = Math.min(...vals), hi = Math.max(...vals), W = 300, H = 48, n = vals.length;
+    const pts = vals.map((v, i) => `${(i * W / (n - 1)).toFixed(1)},${(H - 4 - ((v - lo) / ((hi - lo) || 1)) * (H - 8)).toFixed(1)}`).join(" ");
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" style="fill:none;stroke:${color};stroke-width:2;stroke-linejoin:round;stroke-linecap:round" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  /* Where a position stands between its stop and its profit targets (config.exits, set by the rules) */
+  function spkExitBar(p, pc, cfg) {
+    const ex = cfg.exits && cfg.exits[p.kind]; if (!ex || !(ex.tp > 0) || !(ex.stop < 0)) return "";
+    const hi = ex.tp2 || Math.round(ex.tp * 1.6), lo = ex.stop, span = hi - lo, at = (v) => Math.max(0, Math.min(100, (v - lo) / span * 100));
+    const lock = ex.lock && p.peak != null && p.peak >= ex.lock ? Math.round(p.peak / 2) : null;
+    const msg = pc >= hi ? L("Final target reached – the check says sell.", "Endziel erreicht – der Check sagt: verkaufen.")
+      : pc >= ex.tp ? L(`Target ${ex.tp > 0 ? "+" + ex.tp : ex.tp} % reached – take profits.`, `Ziel +${ex.tp} % erreicht – Gewinne mitnehmen.`)
+      : lock != null ? L(`Profit lock on: peak +${Math.round(p.peak)} %. Below +${lock} % the check says sell.`, `Gewinnsicherung aktiv: Höchststand +${Math.round(p.peak)} %. Fällt der Gewinn unter +${lock} %, heißt es verkaufen.`)
+      : pc <= lo ? L("Stop reached.", "Stopp erreicht.")
+      : L(`Stop ${lo} % · target +${ex.tp} %${ex.tp2 ? ` (half) · +${ex.tp2} % (rest)` : ""}`, `Stopp ${String(lo).replace("-", "−")} % · Ziel +${ex.tp} %${ex.tp2 ? ` (Hälfte) · +${ex.tp2} % (Rest)` : ` (${ex.tpLabel || "Hälfte"})`}`);
+    return `<div class="spkexit" aria-label="${esc(msg)}"><div class="trk"><span class="zero" style="left:${at(0).toFixed(1)}%"></span><span class="tp" style="left:${at(ex.tp).toFixed(1)}%"></span>${lock != null ? `<span class="lock" style="left:${at(lock).toFixed(1)}%"></span>` : ""}<span class="dot ${pc >= 0 ? "pos" : "neg"}" style="left:${at(pc).toFixed(1)}%"></span></div><small class="${pc >= ex.tp ? "pos" : lock != null && pc < lock ? "neg" : ""}">${esc(msg)}</small></div>`;
+  }
+  /* "Anlage hinzufügen": your own buys and sells, and money paid in */
+  const S_KINDS = [["stock", "Aktie"], ["etf", "ETF"], ["crypto", "Krypto"], ["ko", "Knock-out"], ["faktor", "Faktor-Zertifikat"], ["os", "Optionsschein"]];
+  function spkManForm(book) {
+    const m = spk.man || {}, t = spk.mt || {}, mode = m.mode;
+    const v = (n, d0) => esc(t[n] != null ? t[n] : d0 != null ? d0 : "");
+    const f = (name, label, d0, ph, mode2, extra) => `<div class="field"><label class="label" for="spm-${name}">${label}</label><input id="spm-${name}" name="${name}" ${mode2 === "date" ? 'type="date"' : mode2 === "text" ? 'type="text"' : `inputmode="${mode2 || "decimal"}"`} autocomplete="off" value="${v(name, d0)}" placeholder="${esc(ph || "")}"${extra || ""}></div>`;
+    const foot = (label) => `<div class="err" id="spkManErr" role="alert"></div><div class="btnrow"><button class="btn primary" type="submit">${label}</button><button class="btn" type="button" data-action="spk-mcancel">${L("Cancel", "Abbrechen")}</button></div>`;
+    if (mode === "deposit") return `<form class="spkman" data-mode="deposit" novalidate><span class="label spkmanh">${L("Pay in money", "Geld einzahlen")}</span>
+      <div class="two">${f("amt", L("Amount (€)", "Betrag (€)"), "", L("e.g. 2000", "z. B. 2.000"))}${f("date", L("Date", "Datum"), todayISO(), "", "date")}</div>
+      <p class="hint">${L("Move the money to the play account in Trade Republic first (or keep it on the same clearing account). It then counts as cash; the next check invests it by the rules.", "Das Geld liegt danach als Cash im Spielkonto. Der nächste Check investiert es nach den Regeln und schickt dir die Anweisungen.")}</p>${foot(L("Save", "Speichern"))}</form>`;
+    if (mode === "sell") {
+      const p = book.list.find((x) => x.key === m.key) || {};
+      const unit = p.qty && p.value ? (p.value / p.qty / 100) : null;
+      return `<form class="spkman" data-mode="sell" novalidate><span class="label spkmanh">${L("Sold", "Verkauft")}: ${esc(p.name || "")}</span>
+        <div class="two">${f("qty", L("Units sold", "Stück verkauft"), p.qty && !p.estQty ? String(Math.round(p.qty * 1e6) / 1e6).replace(".", DEC) : "", "z. B. 11")}${f("price", L("Price per unit (€)", "Kurs je Stück (€)"), "", unit ? sFmt(Math.round(unit * 1000) / 1000) : "")}
+        ${f("date", L("Date", "Datum"), todayISO(), "", "date")}${f("fee", L("Fee (€)", "Gebühr (€)"), "1", "")}</div>
+        <label class="check"><input type="checkbox" name="all"${t.all === false ? "" : " checked"}><span>${L("Sold everything", "Alles verkauft")}</span></label>
+        <p class="hint" id="spkManSum"></p>
+        <p class="hint">${L("Knocked out? Enter 0 as the price. The proceeds stay as cash in the play account.", "Ausgeknockt? Trag 0 als Kurs ein. Der Erlös bleibt als Cash im Spielkonto.")}</p>${foot(L("Save sale", "Verkauf speichern"))}</form>`;
+    }
+    const kind = t.kind || "stock", lev = !!S_LEV[kind];
+    const names = [...new Set((spk.data && spk.data.orders || []).map((o) => o.name).filter(Boolean))].slice(0, 40);
+    const dirOpts = kind === "os" ? [["call", "Call"], ["put", "Put"]] : [["long", "Long"], ["short", "Short"]];
+    return `<form class="spkman" data-mode="buy" novalidate><span class="label spkmanh">${L("Add your own purchase", "Anlage hinzufügen")}</span>
+      <div class="field"><label class="label" for="spm-kind">${L("Type", "Art")}</label><select id="spm-kind" name="kind">${S_KINDS.map(([k, n]) => `<option value="${k}"${k === kind ? " selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div class="field"><label class="label" for="spm-name">${L("Name", "Name")}</label><input id="spm-name" name="name" type="text" autocomplete="off" list="spmNames" value="${v("name")}" placeholder="${lev ? "z. B. Gold Turbo Short" : kind === "crypto" ? "z. B. Solana" : "z. B. Rheinmetall"}"><datalist id="spmNames">${names.map((n) => `<option value="${esc(n)}">`).join("")}</datalist></div>
+      ${kind === "crypto" ? "" : f("isin", "ISIN", "", lev ? "z. B. DE000HG1AB23" : "z. B. DE0007030033", "text", ' autocapitalize="characters" spellcheck="false" maxlength="14"')}
+      <div class="two">${f("qty", L("Units", "Stück"), "", kind === "crypto" ? "z. B. 0,35" : lev ? "z. B. 25" : "z. B. 0,5")}${f("price", L("Price per unit (€)", "Kurs je Stück (€)"), "", lev ? "z. B. 3,10" : kind === "crypto" ? "z. B. 210,00" : "z. B. 180,00")}
+      ${f("date", L("Date", "Datum"), todayISO(), "", "date")}${f("fee", L("Fee (€)", "Gebühr (€)"), "1", "")}
+      ${lev ? `${f("under", L("Underlying", "Basiswert"), "", "z. B. Gold", "text")}<div class="field"><label class="label" for="spm-dir">${L("Direction", "Richtung")}</label><select id="spm-dir" name="dir">${dirOpts.map(([k, n]) => `<option value="${k}"${(t.dir || dirOpts[0][0]) === k ? " selected" : ""}>${n}</option>`).join("")}</select></div>${f("lev", kind === "faktor" ? "Faktor" : L("Leverage", "Hebel"), "", "z. B. 5")}${kind === "ko" ? f("ko", L("Knock-out level", "KO-Schwelle"), "", "z. B. 4.654") : ""}` : ""}</div>
+      <p class="hint" id="spkManSum"></p>
+      <label class="check"><input type="checkbox" name="managed"${t.managed === false ? "" : " checked"}><span>${L("The AI manages it from now on", "Die KI managt die Position ab jetzt")}</span></label>
+      <p class="hint">${L("On: stops, profit taking and sell signals like for its own trades. Off: it only counts, like your IPO share.", "An: Stopps, Gewinnmitnahmen und Verkaufssignale wie bei ihren eigenen Trades. Aus: zählt nur mit, wie deine Anthropic-Aktie.")}</p>
+      <label class="check"><input type="checkbox" name="newmoney"${t.newmoney === true || (t.newmoney == null && book.cash < 5000) ? " checked" : ""}><span>${L("Paid with new money", "Mit neuem Geld bezahlt")}</span></label>
+      <p class="hint">${L(`On: raises the money paid in. Off: paid from the play account's cash (${sMoney(book.cash)}).`, `An: erhöht das eingezahlte Kapital. Aus: bezahlt aus dem Cash des Spielkontos (${sMoney(book.cash)}).`)}</p>
+      ${lev ? `<p class="spkrisk">${L("Set the stop-loss order in Trade Republic right after buying.", "Setz direkt nach dem Kauf die Stop-Loss-Order in Trade Republic.")}</p>` : ""}
+      ${foot(L("Add", "Hinzufügen"))}</form>`;
+  }
+  function spkManSum(form) {
+    const out = form.querySelector("#spkManSum"); if (!out) return;
+    const g = (n) => (form.elements[n] ? form.elements[n].value.trim() : ""), q = spkNum(g("qty")), pr = spkNum(g("price")), fee = g("fee") ? spkNum(g("fee")) : 0;
+    out.textContent = q != null && pr != null && q > 0 && pr >= 0 ? `= ${sMoney(Math.round(q * pr * 100))}${fee ? ` ${form.dataset.mode === "sell" ? "−" : "+"} ${sMoney(Math.round(fee * 100))} ${L("fee", "Gebühr")}` : ""}` : "";
+  }
+  function spkManSubmit(form) {
+    const err = form.querySelector(".err"), g = (n) => (form.elements[n] ? String(form.elements[n].value).trim() : ""), mode = form.dataset.mode;
+    const date = g("date"), fee = g("fee") ? spkNum(g("fee")) : 0, at = new Date().toISOString(), id = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { err.textContent = L("Choose the date.", "Wähle das Datum."); return; }
+    if (date > todayISO()) { err.textContent = L("The date can't be in the future.", "Das Datum darf nicht in der Zukunft liegen."); return; }
+    let item;
+    if (mode === "deposit") {
+      const a = spkNum(g("amt"));
+      if (a == null || a <= 0) { err.textContent = L("Enter the amount, e.g. 2000.", "Gib den Betrag ein, z. B. 2000."); return; }
+      item = { id, type: "deposit", amountCents: Math.round(a * 100), date, at, device: DEVICE };
+    } else {
+      const q = spkNum(g("qty")), pr = spkNum(g("price"));
+      if (q == null || q <= 0) { err.textContent = L("Enter the number of units, e.g. 0.5 – it's in the order confirmation.", "Trag die Stückzahl ein, z. B. 0,5 – sie steht in der Orderbestätigung."); return; }
+      if (pr == null || pr < 0 || (pr === 0 && mode === "buy")) { err.textContent = L("Enter the price per unit, e.g. 180.00.", "Trag den Kurs je Stück ein, z. B. 180,00."); return; }
+      if (fee == null || fee < 0) { err.textContent = L("The fee as a number, e.g. 1.", "Die Gebühr als Zahl, z. B. 1."); return; }
+      const trade = { side: mode === "sell" ? "sell" : "buy", date, qty: q, priceCents: Math.round(pr * 100000) / 1000, amountCents: Math.round(q * pr * 100), feeCents: Math.round(fee * 100) };
+      if (mode === "sell") {
+        const p = spkBook(spkOrders()).list.find((x) => x.key === spk.man.key); if (!p) { err.textContent = L("This position is gone – refresh.", "Die Position gibt es nicht mehr – aktualisiere."); return; }
+        if (!p.estQty && p.qty && q > p.qty * 1.0001) { err.textContent = L(`You hold ${sN.format(p.qty)} units.`, `Du hast ${sN.format(p.qty)} Stück.`); return; }
+        Object.assign(trade, { key: p.key, name: p.name, kind: p.kind || (p.lev ? "ko" : "stock"), sellAll: !!(form.elements.all && form.elements.all.checked) });
+        if (p.isin) trade.isin = p.isin;
+      } else {
+        const kind = g("kind"), name = g("name").replace(/\s+/g, " ").slice(0, 80), isin = g("isin").replace(/\s+/g, "").toUpperCase();
+        if (!name) { err.textContent = L("Enter the name, e.g. Rheinmetall.", "Trag den Namen ein, z. B. Rheinmetall."); return; }
+        if (kind !== "crypto" && !/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(isin)) { err.textContent = L("The ISIN has 12 characters, e.g. DE0007030033 – it's in Trade Republic under the product.", "Die ISIN hat 12 Zeichen, z. B. DE0007030033 – sie steht in Trade Republic beim Produkt."); return; }
+        Object.assign(trade, { kind, name, managed: !!(form.elements.managed && form.elements.managed.checked), newMoney: !!(form.elements.newmoney && form.elements.newmoney.checked) });
+        if (isin) trade.isin = isin;
+        if (S_LEV[kind]) {
+          trade.direction = g("dir") || (kind === "os" ? "call" : "long");
+          if (g("under")) trade.underlying = g("under").slice(0, 60);
+          if (g("lev")) { const lv = spkNum(g("lev")); if (lv == null || lv <= 0) { err.textContent = L("Leverage as a number, e.g. 5 – or leave it empty.", "Den Hebel als Zahl, z. B. 5 – oder leer lassen."); return; } trade.lev = lv; }
+          if (g("ko")) { const ko = spkNum(g("ko")); if (ko == null || ko <= 0) { err.textContent = L("Knock-out level as a number – or leave it empty.", "Die KO-Schwelle als Zahl – oder leer lassen."); return; } trade.ko = ko; }
+        }
+        if (!trade.newMoney && trade.amountCents + trade.feeCents > spkBook(spkOrders()).cash + 50) { err.textContent = L("That's more than the play account's cash – tick “Paid with new money”.", "Das ist mehr als das Cash im Spielkonto – setz den Haken bei „Mit neuem Geld bezahlt“."); return; }
+      }
+      item = { id, type: "trade", trade, at, device: DEVICE };
+    }
+    spkPend.push(item); spkSavePend(); spk.man = null; spk.mt = {}; render();
+    spkFlush().then(() => toast(L("Saved – PFM counts it now, the next check takes it over", "Gespeichert – PFM rechnet es schon mit, der nächste Check übernimmt es")))
+      .catch((e) => toast(e && e.code === "net" ? L("Saved on this device – sent when you're online", "Auf dem Gerät gespeichert – wird gesendet, sobald du online bist") : TR(syncErrText(e))));
+  }
+  document.addEventListener("submit", (ev) => { const f = ev.target.closest && ev.target.closest("form.spkman"); if (!f) return; ev.preventDefault(); spkManSubmit(f); });
+  document.addEventListener("input", (ev) => { const f = ev.target.closest && ev.target.closest("form.spkman"); if (!f || !ev.target.name) return; spk.mt[ev.target.name] = ev.target.type === "checkbox" ? ev.target.checked : ev.target.value; spkManSum(f); });
+  document.addEventListener("change", (ev) => { const f = ev.target.closest && ev.target.closest("form.spkman"); if (!f || !ev.target.name) return; spk.mt[ev.target.name] = ev.target.type === "checkbox" ? ev.target.checked : ev.target.value; if (ev.target.name === "kind") { render(); const k = document.querySelector("form.spkman [name=name]"); if (k) k.focus(); } });
   document.addEventListener("input", (ev) => { const f = ev.target.closest && ev.target.closest("form.spkexec"); if (f && ev.target.name) { spk.typed = spk.typed || {}; spk.typed[ev.target.name] = ev.target.value; } });
+  /* ================= Marktbrief: the daily article for investors, to read or to listen to ================= */
+  const mbItems = () => (mb.data && Array.isArray(mb.data.items) ? mb.data.items.filter((x) => x && x.date && x.title) : []);
+  const mbLatest = () => mbItems()[0] || null;
+  const mbDay = (iso, long) => { try { return isoDate(iso).toLocaleDateString(LOC, long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "short" }); } catch { return iso; } };
+  const mbFresh = (it) => it && dayDiff(it.date, todayISO()) <= 1;
+  function mbCard(it, big) {
+    const playing = pod.item && pod.item.date === it.date && pod.playing;
+    return `<div class="card mbcard${big ? " big" : ""}"><button class="mbopen" data-action="mb-open" data-arg="${esc(it.date)}"><span class="label">${L("Market brief", "Marktbrief")} · ${esc(mbDay(it.date))}${mbFresh(it) && !mbRead(it.date) ? ` <span class="repnew">${L("New", "Neu")}</span>` : ""}</span><span class="mbt">${esc(it.title)}</span>${big && it.lead ? `<span class="mbl">${esc(it.lead)}</span>` : ""}</button>
+      <div class="mbrow"><button class="btn spksmall" data-action="mb-open" data-arg="${esc(it.date)}">${L("Read", "Lesen")} · ${it.readMin || 5} Min.</button><button class="btn spksmall mbplay" data-action="pod-play" data-arg="${esc(it.date)}">${playing ? "❚❚ " + L("Pause", "Pause") : "▶ " + L("Listen", "Anhören")}${it.podcastMin ? ` · ${it.podcastMin} Min.` : ""}</button></div></div>`;
+  }
+  const MB_READ = "pfm.mb.read";
+  const mbRead = (d) => { try { return (localStorage.getItem(MB_READ) || "") >= d; } catch { return false; } };
+  function mbTile() {
+    if (!spkOn() || (state.settings.hide && state.settings.hide.mb)) return "";
+    const it = mbLatest(); if (!it) return "";
+    return `<div class="mbtile" data-noi18n>${mbCard(it, mbFresh(it))}</div>`;
+  }
+  const mbParas = (t) => String(t || "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  function viewMarktbrief(v) {
+    const items = mbItems(), it = items.find((x) => x.date === v.p) || items[0];
+    if (spkOn()) setTimeout(() => spkLoad(false), 0);
+    if (!it) return `${backBar()}<div data-noi18n class="view"><h1 class="vtitle">${L("Market brief", "Marktbrief")}</h1><div class="empty"><strong>${L("No brief yet", "Noch kein Marktbrief")}</strong><span>${L("The morning check writes one every trading day and puts it into your sync repository.", "Der Morgen-Check schreibt jeden Börsentag einen und legt ihn in dein Sync-Repository.")}</span></div></div>`;
+    try { if ((localStorage.getItem(MB_READ) || "") < it.date) localStorage.setItem(MB_READ, it.date); } catch { /* ignore */ }
+    const playing = pod.item && pod.item.date === it.date && pod.playing;
+    const others = items.filter((x) => x.date !== it.date);
+    return `${backBar()}<article data-noi18n class="view mbview">
+      <span class="label mbkick">${L("Market brief", "Marktbrief")} · ${esc(mbDay(it.date, true))}</span>
+      <h1 class="mbh1">${esc(it.title)}</h1>
+      <p class="mbmeta">${it.readMin || 5} ${L("min read", "Min. Lesezeit")} · ${(it.sources || []).length} ${L("sources", "Quellen")}</p>
+      <div class="mbplayer card"><button class="mbbig" data-action="pod-play" data-arg="${esc(it.date)}" aria-label="${playing ? L("Pause", "Pause") : L("Listen", "Anhören")}">${playing ? "❚❚" : "▶"}</button><span class="mbpl"><b>${L("Listen as a podcast", "Als Podcast anhören")}</b><span class="hint">${it.podcast && it.podcast.length ? L(`Lena and Jonas talk it through · about ${it.podcastMin || 5} min`, `Lena und Jonas sprechen es durch · etwa ${it.podcastMin || 5} Min.`) : L("Read aloud", "Vorgelesen")}</span></span></div>
+      <p class="mblead">${esc(it.lead)}</p>
+      ${(it.sections || []).map((sec) => `<section class="mbsec"><h2>${esc(sec.title)}</h2>${mbParas(sec.text).map((x) => `<p>${esc(x)}</p>`).join("")}</section>`).join("")}
+      ${it.watch && it.watch.length ? `<section class="mbsec"><h2>${L("Today on the agenda", "Heute im Blick")}</h2><ul class="mbwatch">${it.watch.map((w) => `<li>${w.time ? `<b>${esc(w.time)}</b>` : ""}<span>${esc(w.text)}</span></li>`).join("")}</ul></section>` : ""}
+      ${it.depot ? `<section class="card mbdepot"><span class="label">${L("For your play account", "Für dein Spielkonto")}</span>${mbParas(it.depot).map((x) => `<p>${esc(x)}</p>`).join("")}<button class="btn spksmall" data-action="nav" data-arg="spielkonto">${L("Open play account ›", "Zum Spielkonto ›")}</button></section>` : ""}
+      ${it.sources && it.sources.length ? `<section class="mbsec mbsrc"><h2>${L("Sources", "Quellen")}</h2><ol>${it.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join("")}</ol></section>` : ""}
+      <p class="spknote">${L("Written by the AI from the sources above – prices and facts can be delayed or incomplete. Not investment advice.", "Von der KI aus den Quellen oben geschrieben – Kurse und Fakten können verzögert oder unvollständig sein. Keine Anlageberatung.")}</p>
+      ${others.length ? `<section class="sec"><h2 class="sech">${L("Earlier", "Frühere Ausgaben")}</h2>${others.map((x) => `<button class="row" data-action="mb-open" data-arg="${esc(x.date)}"><span class="main"><span class="t1">${esc(x.title)}</span><span class="t2">${esc(mbDay(x.date))} · ${x.readMin || 5} Min.</span></span><span class="chev" aria-hidden="true">›</span></button>`).join("")}</section>` : ""}
+    </article>`;
+  }
+
+  /* --- Podcast: the browser's own German voices read the script (two hosts) or the article. Works offline once the brief is loaded. --- */
+  const POD_KEY = "pfm.pod.v1";
+  const pod = { item: null, segs: [], i: 0, playing: false, rate: 1, a: "", b: "", lock: null, t0: 0 };
+  try { const c = JSON.parse(localStorage.getItem(POD_KEY) || "{}"); pod.rate = [0.9, 1, 1.15, 1.3, 1.5].includes(c.rate) ? c.rate : 1; pod.a = c.a || ""; pod.b = c.b || ""; } catch { /* ignore */ }
+  const podSave = () => { try { localStorage.setItem(POD_KEY, JSON.stringify({ rate: pod.rate, a: pod.a, b: pod.b })); } catch { /* ignore */ } };
+  const hasTTS = () => "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const POD_F = /anna|helena|petra|marlene|vicki|katja|hedda|sandy|shelley|flo|grandma|amira|lena|marie|sara|elke|katharina/i, POD_M = /martin|markus|yannick|viktor|reed|rocko|eddy|grandpa|conrad|stefan|klaus|hans|jonas|felix|florian|ralf|bernd/i;
+  function podVoices() {
+    if (!hasTTS()) return [];
+    const score = (v) => (/premium/i.test(v.name + v.voiceURI) ? 40 : /enhanced|erweitert|neural|natural/i.test(v.name + v.voiceURI) ? 30 : 0) + (/de-DE/i.test(v.lang) ? 5 : 0) + (POD_F.test(v.name) || POD_M.test(v.name) ? 3 : 0) + (v.localService ? 1 : 0);
+    return speechSynthesis.getVoices().filter((v) => /^de/i.test(v.lang)).sort((x, y) => score(y) - score(x));
+  }
+  function podPick() {
+    const vs = podVoices(), byUri = (u) => vs.find((v) => v.voiceURI === u);
+    let A = byUri(pod.a) || vs.find((v) => POD_F.test(v.name)) || vs[0] || null;
+    let B = byUri(pod.b) || vs.find((v) => v !== A && (A && POD_F.test(A.name) ? POD_M.test(v.name) : POD_F.test(v.name))) || vs.find((v) => v !== A) || A;
+    return { A, B, all: vs };
+  }
+  /* Short pieces: Safari stops long utterances, and pausing restarts the current piece only */
+  function podChunks(text) {
+    const out = [], parts = String(text).replace(/\s+/g, " ").match(/[^.!?…]+[.!?…]+["“”»«)]*\s*|[^.!?…]+$/g) || [];
+    let cur = "";
+    for (const x of parts) { if ((cur + x).length > 230 && cur) { out.push(cur.trim()); cur = ""; } cur += x; }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function podBuild(it) {
+    const segs = [], add = (who, text, mark) => podChunks(text).forEach((t, j) => segs.push({ who, t, mark: j === 0 ? mark : null }));
+    if (it.podcast && it.podcast.length) it.podcast.forEach((x, k) => add(x.who === "B" ? "B" : "A", x.text, k === 0 ? L("Start", "Start") : null));
+    else {
+      add("A", L(`Good morning. This is your market brief for ${mbDay(it.date, true)}.`, `Guten Morgen. Hier ist dein Marktbrief für ${mbDay(it.date, true)}.`), L("Start", "Start"));
+      add("A", `${it.title}. ${it.lead}`);
+      (it.sections || []).forEach((sec, k) => add(k % 2 ? "A" : "B", `${sec.title}. ${sec.text}`, sec.title));
+      if (it.depot) add("A", `${L("For your play account", "Für dein Spielkonto")}: ${it.depot}`, L("Play account", "Spielkonto"));
+      add("B", L("That's it for today. Good luck with your trades.", "Das war's für heute. Viel Erfolg beim Handeln."));
+    }
+    return segs;
+  }
+  const podLeftMin = () => { const ch = pod.segs.slice(pod.i).reduce((a, x) => a + x.t.length, 0); return Math.max(1, Math.round(ch / 14.5 / 60 / pod.rate)); };
+  async function podLock(on) {
+    try { if (on && !pod.lock && navigator.wakeLock) { pod.lock = await navigator.wakeLock.request("screen"); pod.lock.addEventListener("release", () => { pod.lock = null; }); } else if (!on && pod.lock) { await pod.lock.release(); pod.lock = null; } } catch { pod.lock = null; }
+  }
+  function podSpeak() {
+    if (!pod.playing) return;
+    if (pod.i >= pod.segs.length) { podStop(true); return; }
+    const seg = pod.segs[pod.i], v = podPick(), u = new SpeechSynthesisUtterance(seg.t), voice = seg.who === "B" ? v.B : v.A;
+    u.lang = (voice && voice.lang) || "de-DE"; if (voice) u.voice = voice; u.rate = pod.rate; u.pitch = 1;
+    const my = ++pod.t0;
+    u.onend = () => { if (my !== pod.t0 || !pod.playing) return; pod.i++; podUI(); podSpeak(); };
+    u.onerror = (e) => { if (my !== pod.t0 || !pod.playing) return; if (e && (e.error === "interrupted" || e.error === "canceled")) return; pod.i++; podUI(); setTimeout(podSpeak, 60); };
+    speechSynthesis.speak(u);
+  }
+  function podPlay(date) {
+    if (!hasTTS()) { toast(L("This device can't read aloud.", "Dieses Gerät kann nicht vorlesen.")); return; }
+    const it = mbItems().find((x) => x.date === date) || mbLatest(); if (!it) return;
+    if (pod.item && pod.item.date === it.date) { pod.playing ? podPause() : podResume(); return; }
+    speechSynthesis.cancel();
+    pod.item = it; pod.segs = podBuild(it); pod.i = 0; pod.playing = true; pod.t0++;
+    if ("mediaSession" in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: it.title, artist: L("PFM market brief", "PFM Marktbrief") }); } catch { /* ignore */ } }
+    podLock(true); podUI(); podSpeak();
+    if (!podVoices().length) setTimeout(() => { if (!podVoices().length) toast(L("No German voice found – see the hint in the player.", "Keine deutsche Stimme gefunden – siehe Hinweis im Player.")); }, 1500);
+  }
+  function podPause() { pod.playing = false; pod.t0++; speechSynthesis.cancel(); podLock(false); podUI(); }
+  function podResume() { if (!pod.item) return; pod.playing = true; pod.t0++; speechSynthesis.cancel(); podLock(true); podUI(); setTimeout(podSpeak, 80); }
+  function podStop(done) { pod.playing = false; pod.t0++; if (hasTTS()) speechSynthesis.cancel(); podLock(false); if (done) { pod.item = null; pod.segs = []; pod.i = 0; } podUI(); }
+  function podJump(dir) {
+    if (!pod.item) return;
+    let i = pod.i + dir;
+    if (Math.abs(dir) === 1) { const marks = pod.segs.map((x, k) => (x.mark ? k : -1)).filter((k) => k >= 0); if (marks.length > 2) i = dir > 0 ? (marks.find((k) => k > pod.i) ?? pod.segs.length) : ([...marks].reverse().find((k) => k < pod.i - 1) ?? 0); else i = pod.i + dir * 3; }
+    pod.i = Math.max(0, Math.min(pod.segs.length - 1, i)); pod.t0++; speechSynthesis.cancel();
+    if (pod.playing) setTimeout(podSpeak, 80); podUI();
+  }
+  /* The mini player sits above the tab bar and survives every re-render of the page */
+  function podUI() {
+    let bar = $("podbar");
+    if (!pod.item) { if (bar) bar.hidden = true; document.body.classList.remove("podon"); syncPodButtons(); return; }
+    if (!bar) { bar = document.createElement("div"); bar.id = "podbar"; bar.className = "podbar"; bar.setAttribute("data-noi18n", ""); document.body.appendChild(bar); }
+    const v = podPick(), seg = pod.segs[Math.min(pod.i, pod.segs.length - 1)] || {}, open = !!pod.open;
+    const name = (vv) => (vv ? vv.name.replace(/\s*\(.*\)\s*$/, "") : "–");
+    bar.hidden = false; document.body.classList.add("podon");
+    bar.innerHTML = `<div class="podmain"><button class="podbtn" data-pod="prev" aria-label="${L("Back", "Zurück")}">⏮</button><button class="podbtn big" data-pod="toggle" aria-label="${pod.playing ? "Pause" : L("Play", "Abspielen")}">${pod.playing ? "❚❚" : "▶"}</button><button class="podbtn" data-pod="next" aria-label="${L("Next", "Weiter")}">⏭</button>
+      <button class="podinfo" data-pod="more"><b>${esc(pod.item.title)}</b><span>${seg.who === "B" ? "Jonas" : "Lena"} · ${Math.min(pod.i + 1, pod.segs.length)}/${pod.segs.length} · ${L("about", "noch ≈")} ${podLeftMin()} Min.</span><i style="transform:scaleX(${(pod.segs.length ? pod.i / pod.segs.length : 0).toFixed(3)})"></i></button>
+      <button class="podbtn" data-pod="rate" aria-label="${L("Speed", "Tempo")}">${String(pod.rate).replace(".", DEC)}×</button><button class="podbtn" data-pod="close" aria-label="${L("Close", "Schließen")}">✕</button></div>
+      ${open ? `<div class="podmore"><div class="two"><div class="field"><label class="label" for="podA">${L("Voice Lena", "Stimme Lena")}</label><select id="podA" data-podvoice="a">${v.all.map((x) => `<option value="${esc(x.voiceURI)}"${v.A && x.voiceURI === v.A.voiceURI ? " selected" : ""}>${esc(name(x))}</option>`).join("")}</select></div>
+        <div class="field"><label class="label" for="podB">${L("Voice Jonas", "Stimme Jonas")}</label><select id="podB" data-podvoice="b">${v.all.map((x) => `<option value="${esc(x.voiceURI)}"${v.B && x.voiceURI === v.B.voiceURI ? " selected" : ""}>${esc(name(x))}</option>`).join("")}</select></div></div>
+        <p class="hint">${L("More natural voices: iPhone Settings → Accessibility → Spoken Content → Voices → German → download e.g. “Anna (Premium)” and “Markus (Enhanced)”. The screen stays on while you listen – iOS stops reading aloud when it locks.", "Natürlichere Stimmen: iPhone-Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch → z. B. „Anna (Premium)“ und „Markus (Erweitert)“ laden. Beim Hören bleibt der Bildschirm an – iOS hört beim Sperren auf vorzulesen.")}</p></div>` : ""}`;
+    syncPodButtons();
+  }
+  function syncPodButtons() {
+    document.querySelectorAll("[data-action=pod-play]").forEach((b) => {
+      const on = pod.item && pod.item.date === b.dataset.arg && pod.playing;
+      if (b.classList.contains("mbbig")) b.textContent = on ? "❚❚" : "▶";
+      else if (b.classList.contains("mbplay")) { const it = mbItems().find((x) => x.date === b.dataset.arg); b.textContent = on ? `❚❚ ${L("Pause", "Pause")}` : `▶ ${L("Listen", "Anhören")}${it && it.podcastMin ? ` · ${it.podcastMin} Min.` : ""}`; }
+    });
+  }
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest && ev.target.closest("[data-pod]"); if (!b) return;
+    const k = b.dataset.pod;
+    if (k === "toggle") pod.playing ? podPause() : podResume();
+    else if (k === "prev") podJump(-1);
+    else if (k === "next") podJump(1);
+    else if (k === "rate") { const R = [0.9, 1, 1.15, 1.3, 1.5]; pod.rate = R[(R.indexOf(pod.rate) + 1) % R.length]; podSave(); if (pod.playing) { pod.t0++; speechSynthesis.cancel(); setTimeout(podSpeak, 60); } podUI(); }
+    else if (k === "close") { pod.open = false; podStop(true); }
+    else if (k === "more") { pod.open = !pod.open; podUI(); }
+  });
+  document.addEventListener("change", (ev) => { const t = ev.target; if (!t.dataset || !t.dataset.podvoice) return; pod[t.dataset.podvoice] = t.value; podSave(); if (pod.playing) { pod.t0++; speechSynthesis.cancel(); setTimeout(podSpeak, 60); } });
+  if (hasTTS()) { speechSynthesis.getVoices(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", () => { if (pod.item) podUI(); }); }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && pod.playing) { podLock(true); if (!speechSynthesis.speaking) { pod.t0++; podSpeak(); } } });
+
   /* ================= Reports: periods, figures, comparisons ================= */
   const REP_KINDS = ["week", "month", "quarter", "half", "year"];
   const REP_TREND_N = { week: 12, month: 12, quarter: 8, half: 6, year: 5 };
@@ -4464,6 +4845,35 @@ function buildRecords(imp, existing, learned, today) {
     return [...keys].map((cat) => ({ cat, cur: a[cat] || 0, prev: (b || {})[cat] || 0, ly: (c || {})[cat] || 0, share: total > 0 ? (a[cat] || 0) / total : 0 }))
       .filter((r) => r.cur || r.prev || r.ly).sort((x, y) => y.cur - x.cur || y.prev - x.prev);
   }
+  /* Similar transactions belong together: "LIME*RIDE 4X8Z", "PayPal *Lime" and "Lime" are all Lime */
+  const GRP_STOP = new Set("paypal pp sumup zettle izettle sq square stripe klarna adyen ec pos kartenzahlung karte visa mastercard maestro debit lastschrift sepa gutschrift überweisung ueberweisung dauerauftrag einzug online www http https com de net org eu io app gmbh ag se kg ohg ug co ltd inc llc bv sarl europe deutschland germany payment zahlung purchase kauf rechnung invoice order bestellung the und and fa firma sagt danke vielen dank mktp mkt marketplace bill billing pay".split(" "));
+  const GRP_TWO = new Set("deutsche bäckerei baeckerei cafe café restaurant bar apotheke hotel pizzeria bistro stadtwerke sparkasse volksbank kiosk tankstelle autohaus burger sushi club verein st sankt dr praxis friseur fitness studio le la il al el mein my san bad".split(" "));
+  const GRP_ALIAS = { amzn: "amazon", mcd: "mcdonalds", mcdonald: "mcdonalds", db: "deutsche bahn", bahn: "deutsche bahn", dbvertrieb: "deutsche bahn" };
+  function repGroupKey(e) {
+    const words = String(e.payee || e.note || "").toLowerCase().replace(/[a-zäöüß]*\d[a-zäöüß\d]*/g, " ").replace(/[^a-zäöüß]+/g, " ").split(" ").filter((w) => w.length > 1 && !GRP_STOP.has(w));
+    if (!words.length) return null;
+    let k = GRP_ALIAS[words[0]] || words[0];
+    if (GRP_TWO.has(words[0]) && words[1]) k = `${words[0]} ${words[1]}`;
+    return k.length >= 3 ? k : null;
+  }
+  function repGroups(list) {
+    const m = new Map();
+    for (const e of list) {
+      if (e.type === "tr" || (e.type === "ein" && isRefund(e))) continue;
+      const b = repGroupKey(e); if (!b) continue;
+      const k = `${e.type}|${b}`, g = m.get(k) || { k, brand: b, type: e.type, n: 0, sum: 0, cats: {}, notes: {} };
+      g.n++; g.sum += e.cents; g.cats[e.cat] = (g.cats[e.cat] || 0) + 1;
+      const nt = String(e.note || e.payee || "").trim(); g.notes[nt] = (g.notes[nt] || 0) + 1;
+      m.set(k, g);
+    }
+    for (const g of m.values()) {
+      g.cat = Object.entries(g.cats).sort((a, b) => b[1] - a[1])[0][0];
+      const clean = Object.entries(g.notes).filter(([nt]) => nt && !/\d|\*/.test(nt)).map(([nt, c]) => [nt.replace(/[,\s]+(gmbh|ag|se|kg|ohg|ug|ab|ltd|inc|llc|bv|co\.?|& co\.? kg)\.?\s*$/i, "").trim(), c]).filter(([nt]) => nt && nt.length <= 32).sort((a, b) => b[1] - a[1])[0];
+      g.name = clean && clean[1] * 10 >= g.n * 3 ? clean[0] : g.brand.replace(/(^|\s)\S/g, (x) => x.toUpperCase());
+      g.avg = Math.round(g.sum / g.n);
+    }
+    return m;
+  }
   function buildReport(kind, key) {
     const R = repRange(kind, key), t = todayISO(), running = t >= R.from && t <= R.to;
     const upto = running ? t : R.to, elapsed = dayDiff(R.from, upto) + 1, total = dayDiff(R.from, R.to) + 1;
@@ -4505,6 +4915,11 @@ function buildRecords(imp, existing, learned, today) {
       biggest: cur.exp.slice().sort((a, b) => b.cents - a.cents).slice(0, 10),
       cumCur: repCum(R.from, total, upto).slice(0, elapsed), cumPrev: hasPrev ? repCum(PR.from, dayDiff(PR.from, PR.to) + 1, PR.to) : null,
       uncat: cur.list.filter((e) => e.cat === UNCAT).length, avgDay: Math.round(cur.out / Math.max(1, elapsed)), avgCount, avgOut };
+    const gCur = repGroups(cur.list), gPrev = hasPrev ? repGroups(prev.list) : null;
+    const gl = [...gCur.values()].map((g) => { const pg = gPrev && gPrev.get(g.k); return { ...g, prevN: pg ? pg.n : 0, prevSum: pg ? pg.sum : 0 }; });
+    rep.grpOut = gl.filter((g) => g.type === "aus" && g.n >= 2).sort((a, b) => b.sum - a.sum);
+    rep.grpInc = gl.filter((g) => g.type === "ein").sort((a, b) => b.sum - a.sum);
+    rep.oftener = hasPrev ? rep.grpOut.filter((g) => g.n >= 3 && g.n - g.prevN >= 2 && g.n >= g.prevN * 1.5).sort((a, b) => (b.n - b.prevN) - (a.n - a.prevN) || b.sum - a.sum) : [];
     rep.notes = repNotes(rep);
     return rep;
   }
@@ -4618,6 +5033,10 @@ function buildRecords(imp, existing, learned, today) {
     const md = r.md;
     if (md && md.status === "up") G.push({ h: md.src === "net" ? L("Net worth growing", "Vermögen wächst") : L("Savings growing", "Erspartes wächst"), d: L(`On average ${signed(md.slope)} a month – at this pace about ${money(md.proj[2].v)} in 12 months.`, `Im Schnitt ${signed(md.slope)} pro Monat – bei diesem Tempo in 12 Monaten etwa ${money(md.proj[2].v)}.`) });
     else if (md && md.status === "down") W.push({ h: md.src === "net" ? L("Net worth declining", "Vermögen rückläufig") : L("Savings declining", "Erspartes rückläufig"), d: md.runway != null && md.runway <= 36 ? L(`On average ${signed(md.slope)} a month – at this pace used up in about ${md.runway} months.`, `Im Schnitt ${signed(md.slope)} pro Monat – bei diesem Tempo in etwa ${md.runway} Monaten aufgebraucht.`) : L(`On average ${signed(md.slope)} a month.`, `Im Schnitt ${signed(md.slope)} pro Monat.`) });
+    (r.oftener || []).slice(0, 3).forEach((g) => W.push({ h: L(`${g.name} more often`, `${g.name} öfter als sonst`), d: L(`${g.n}× for ${money(g.sum)} – ${g.prevN ? `${g.prevN}× ${pin}` : `not at all ${pin}`}.`, `${g.n}× für ${money(g.sum)} – ${g.prevN ? `${pin} ${g.prevN}×` : `${pin} gar nicht`}.`) }));
+    if (p) (r.grpOut || []).filter((g) => g.prevN >= 3 && g.n <= g.prevN / 2 && g.prevSum - g.sum >= 1000).slice(0, 2).forEach((g) => G.push({ h: L(`${g.name} less often`, `${g.name} seltener`), d: L(`${g.n}× for ${money(g.sum)} – ${g.prevN}× ${pin}.`, `${g.n}× für ${money(g.sum)} – ${pin} ${g.prevN}×.`) }));
+    const freq = (r.grpOut || []).slice().sort((a, b) => b.n - a.n || b.sum - a.sum)[0];
+    if (freq && freq.n >= 3) I.push({ h: L("Most frequent", "Am häufigsten"), d: L(`${freq.name}: ${freq.n}× for ${money(freq.sum)} (avg ${money(freq.avg)}).`, `${freq.name}: ${freq.n}× für ${money(freq.sum)} (Ø ${money(freq.avg)}).`) });
     if (c.fixed > 0 && c.out > 0) I.push({ h: L("Fixed costs", "Fixkosten"), d: L(`${money(c.fixed)} – ${Math.round(c.fixed / c.out * 100)} % of spending.`, `${money(c.fixed)} – ${Math.round(c.fixed / c.out * 100)} % der Ausgaben.`) });
     if (r.biggest[0]) { const b = r.biggest[0]; I.push({ h: L("Largest single expense", "Größte Einzelausgabe"), d: `${b.note || TR(b.cat)} – ${money(b.cents)}, ${dayMonFmt.format(isoDate(b.date))}.` }); }
     if (r.uncat) I.push({ h: L("Without a category", "Ohne Kategorie"), d: L(`${r.uncat} transaction${r.uncat === 1 ? "" : "s"} – sort ${r.uncat === 1 ? "it" : "them"} for a complete picture.`, `${r.uncat} Buchung${r.uncat === 1 ? "" : "en"} – zuordnen, damit das Bild vollständig ist.`) });
@@ -4805,6 +5224,8 @@ function buildRecords(imp, existing, learned, today) {
     parts.push(`<section class="sec repsec"><h2 class="sectitle">${L("Comparison", "Vergleich")}</h2>${repCompareTable(r)}</section>`);
     if (r.outRows.length) parts.push(`<section class="sec repsec"><h2 class="sectitle">${L("Spending by category", "Ausgaben nach Kategorie")}</h2>${repCatTable(r, r.outRows, c.out, false)}</section>`);
     if (r.incRows.length) parts.push(`<section class="sec repsec"><h2 class="sectitle">${L("Income by category", "Einnahmen nach Kategorie")}</h2>${repCatTable(r, r.incRows, c.inc, true)}</section>`);
+    if (r.grpInc.length) parts.push(`<section class="sec repsec"><h2 class="sectitle">${L("Income by source", "Einnahmen nach Quelle")}</h2><div class="tablewrap"><table class="reptable"><thead><tr><th>${L("From", "Von")}</th><th class="r">${L("Times", "Anzahl")}</th><th class="r">${L("Amount", "Betrag")}</th>${r.hasPrev ? `<th class="r">${esc(repPrevCol(r.kind))}</th>` : ""}</tr></thead><tbody>${r.grpInc.slice(0, 20).map((g) => `<tr><td>${esc(g.name)}<br><small class="dl0">${esc(TR(g.cat))}</small></td><td class="r">${g.n}×</td><td class="r pos"><b>${money(g.sum)}</b></td>${r.hasPrev ? `<td class="r">${money(g.prevSum)}</td>` : ""}</tr>`).join("")}</tbody></table></div></section>`);
+    if (r.grpOut.length) parts.push(`<section class="sec repsec"><h2 class="sectitle">${L("Similar transactions, added up", "Ähnliche Buchungen zusammengefasst")}</h2><div class="tablewrap"><table class="reptable"><thead><tr><th>${L("What", "Was")}</th><th class="r">${L("Times", "Anzahl")}</th><th class="r">${L("Total", "Summe")}</th><th class="r">Ø</th>${r.hasPrev ? `<th class="r">${esc(repPrevCol(r.kind))}</th>` : ""}</tr></thead><tbody>${r.grpOut.map((g) => `<tr><td><i class="dot" style="background:${colorOf(g.cat)}"></i>${esc(g.name)}<br><small class="dl0">${esc(TR(g.cat))}</small></td><td class="r"><b>${g.n}×</b></td><td class="r">${money(g.sum)}</td><td class="r">${money(g.avg)}</td>${r.hasPrev ? `<td class="r">${g.prevN}×${g.n !== g.prevN ? `<br><small class="${g.n > g.prevN ? "neg" : "pos"}">${g.n > g.prevN ? "+" : "−"}${Math.abs(g.n - g.prevN)}×</small>` : ""}</td>` : ""}</tr>`).join("")}</tbody></table></div><p class="hint">${L("Transactions whose description starts the same way count as one (e.g. every Lime ride). Fixed costs that come once a month only show up from two payments.", "Buchungen, deren Beschreibung gleich beginnt, zählen als eins (z. B. jede Fahrt mit Lime). Fixkosten, die einmal im Monat kommen, erscheinen erst ab zwei Zahlungen.")}</p></section>`);
     if (r.total > 1) parts.push(`<section class="sec repsec"><h2 class="sectitle">${L("Over the period", "Im Verlauf")}</h2><div class="rchart">${repCumSVG(r)}</div>
       <div class="legend"><span><i style="border-color:var(--neg)"></i>${L("Spending, added up", "Ausgaben aufsummiert")}</span>${r.cumPrev ? `<span><i style="border-color:var(--faint);border-top-style:dashed"></i>${esc(repPrevCol(r.kind))}</span>` : ""}</div>
       <p class="hint">${L(`On average ${money(r.avgDay)} a day.`, `Im Schnitt ${money(r.avgDay)} am Tag.`)}${r.cumPrev && r.prev.out ? " " + L(`${repPrevCol(r.kind)}: ${money(Math.round(r.prev.out / Math.max(1, dayDiff(r.prev.from, r.prev.to) + 1)))} a day.`, `${repPrevCol(r.kind)}: ${money(Math.round(r.prev.out / Math.max(1, dayDiff(r.prev.from, r.prev.to) + 1)))} am Tag.`) : ""}</p></section>`);
@@ -4939,6 +5360,32 @@ function buildRecords(imp, existing, learned, today) {
             <div class="st-cat-bar"><span style="--w:${(x.cur / mx).toFixed(3)};background:${colorOf(x.cat)}"></span></div>
             <small>${Math.round(x.share * 100)} % ${L("of spending", "der Ausgaben")}${p ? ` · <span class="${q == null || Math.abs(q) < 0.03 ? "" : q > 0 ? "neg" : "pos"}">${q == null ? (x.prev ? "" : L("new", "neu")) : pctTxt(q)}</span> ${esc(L(`vs ${repPrevCol(kind).toLowerCase()}`, `ggü. ${repPrevCol(kind)}`))}` : ""}</small></div>`;
         }).join("")}</div>${!long && r.outRows.filter((x) => x.cur > 0).length > 5 ? `<p class="st-p small rv">${L("All categories in the detailed report.", "Alle Kategorien im ausführlichen Bericht.")}</p>` : ""}`));
+    }
+    /* 4b · Income: what you earned, by category and by source */
+    if (c.inc > 0) {
+      const rows = r.incRows.filter((x) => x.cur > 0).slice(0, long ? 10 : 5), mx = rows[0] ? rows[0].cur : 1, src = r.grpInc.slice(0, long ? 8 : 4);
+      const q = p && p.inc ? (c.inc - p.inc) / p.inc : null;
+      S.push(stScene("sc-inc", stBgTint("stg-inc", "#30D97F"), `<span class="st-kick pos rv">${L("Income", "Einnahmen")}</span><h2 class="st-h rv d1">${L("What you earned.", "Was du verdient hast.")}</h2>
+        <b class="st-big pos rv d1${stSize(money(c.inc))}">${stNum(c.inc)}</b>
+        <p class="st-p rv d2">${p ? (q == null ? L(`Nothing came in ${repPrevIn(kind)}.`, `${repPrevIn(kind).replace(/^./, (x) => x.toUpperCase())} kam nichts rein.`) : L(`${pctTxt(q)} against ${repPrevTo(kind)} (${money(p.inc)}).`, `${pctTxt(q)} ${repPrevTo(kind).replace(/^zu/, "zu")} (${money(p.inc)}).`)) : ""}${ly && ly.inc ? " " + L(`Last year: ${money(ly.inc)}.`, `Vorjahr: ${money(ly.inc)}.`) : ""}</p>
+        <div class="st-cats">${rows.map((x, i) => {
+          const dq = p && x.prev ? (x.cur - x.prev) / x.prev : null;
+          return `<div class="st-cat rv" style="--d:${i * 70}ms"><div class="st-cat-top"><span><i style="background:${colorOf(x.cat)}"></i>${esc(TR(x.cat))}</span><b class="pos">${money(x.cur)}</b></div>
+            <div class="st-cat-bar"><span style="--w:${(x.cur / mx).toFixed(3)};background:var(--pos)"></span></div>
+            <small>${Math.round(x.share * 100)} % ${L("of income", "der Einnahmen")}${p ? ` · <span class="${dq == null || Math.abs(dq) < 0.03 ? "" : dq > 0 ? "pos" : "neg"}">${dq == null ? (x.prev ? "" : L("new", "neu")) : pctTxt(dq)}</span> ${esc(L(`vs ${repPrevCol(kind).toLowerCase()}`, `ggü. ${repPrevCol(kind)}`))}` : ""}</small></div>`;
+        }).join("")}</div>
+        ${src.length > 1 ? `<h3 class="st-h3 rv">${L("From whom", "Von wem")}</h3><div class="st-srcs">${src.map((g, i) => `<div class="st-src rv" style="--d:${i * 60}ms"><span>${esc(g.name)}<small>${esc(TR(g.cat))}${g.n > 1 ? ` · ${g.n}×` : ""}</small></span><b class="pos">${money(g.sum)}</b></div>`).join("")}</div>` : ""}`));
+    }
+    /* 4c · What repeats: similar transactions added up, and what you did more often */
+    if (r.grpOut.length) {
+      const list = r.grpOut.slice(0, long ? 15 : 6), mx = Math.max(1, ...list.map((g) => g.n));
+      S.push(stScene("sc-rep", stBgGrid(), `<span class="st-kick rv">${L("Added up", "Zusammengefasst")}</span><h2 class="st-h rv d1">${L("What repeats.", "Was sich wiederholt.")}</h2>
+        ${(() => { const top = list.slice().sort((a, b) => b.n - a.n)[0]; return `<p class="st-p rv d2">${L(`PFM groups similar transactions – ${top.name} counts once, with all ${top.n} payments.`, `PFM fasst ähnliche Buchungen zusammen – ${top.name} steht einmal da, mit allen ${top.n} Zahlungen.`)}</p>`; })()}
+        ${r.oftener.length ? `<div class="st-cards">${r.oftener.slice(0, long ? 5 : 2).map((g, i) => stCard({ h: L(`${g.name}: more often`, `${g.name}: öfter als sonst`), d: L(`${g.n}× this ${repKindName(kind).toLowerCase()}, ${g.prevN}× ${repPrevIn(kind)} – ${money(g.sum)} in total.`, `${g.n}× in diesem Zeitraum, ${repPrevIn(kind)} ${g.prevN}× – zusammen ${money(g.sum)}.`) }, "warn", i)).join("")}</div>` : ""}
+        <div class="st-cats">${list.map((g, i) => `<div class="st-cat rv" style="--d:${i * 60}ms"><div class="st-cat-top"><span><i style="background:${colorOf(g.cat)}"></i>${esc(g.name)}</span><b>${money(g.sum)}</b></div>
+          <div class="st-cat-bar"><span style="--w:${(g.n / mx).toFixed(3)};background:${colorOf(g.cat)}"></span></div>
+          <small><b class="st-n">${g.n}×</b> · Ø ${money(g.avg)} · ${esc(TR(g.cat))}${p ? ` · ${repPrevCol(kind)} ${g.prevN}×${g.n !== g.prevN ? ` <span class="${g.n > g.prevN ? "neg" : "pos"}">(${g.n > g.prevN ? "+" : "−"}${Math.abs(g.n - g.prevN)}×)</span>` : ""}` : ""}</small></div>`).join("")}</div>
+        ${!long && r.grpOut.length > list.length ? `<p class="st-p small rv">${L(`+ ${r.grpOut.length - list.length} more in the detailed report.`, `+ ${r.grpOut.length - list.length} weitere im ausführlichen Bericht.`)}</p>` : ""}`));
     }
     /* 5 · To watch, 6 · Went well */
     const nW = long ? 99 : 3, nG = long ? 99 : 3;
@@ -5277,7 +5724,7 @@ function buildRecords(imp, existing, learned, today) {
       y += 8;
     };
     /* Paired bars: this period (strong) and the previous one (light) */
-    const catCompare = (rows, n) => {
+    const catCompare = (rows, n, goodUp) => {
       const list = rows.filter((x) => x.cur > 0 || (p && x.prev > 0)).slice(0, n); if (!list.length) return;
       const lab = 116, valW = 70, dW = 44, bx = M + lab, bw = CW - lab - valW - dW - 6, rowH = 21;
       const max = Math.max(1, ...list.map((x) => Math.max(x.cur, p ? x.prev : 0)));
@@ -5292,7 +5739,7 @@ function buildRecords(imp, existing, learned, today) {
         D.rect(bx, yy + 3, Math.max(0.8, bw * x.cur / max), 7, { fill: barCol(x.cat) });
         if (p) D.rect(bx, yy + 11.6, Math.max(0.8, bw * x.prev / max), 2.6, { fill: T.prevBar });
         tx(M + CW - dW - 6, yy + 9.6, money(x.cur), T.fBB, 8.6, T.ink, { align: "right" });
-        if (p) { const q = x.prev ? (x.cur - x.prev) / x.prev : null; tx(M + CW, yy + 9.6, q == null ? L("new", "neu") : sgnPct(q), T.fB, 8.2, q == null || Math.abs(q) < 0.03 ? T.muted : q > 0 ? T.neg : T.pos, { align: "right" }); }
+        if (p) { const q = x.prev ? (x.cur - x.prev) / x.prev : null; tx(M + CW, yy + 9.6, q == null ? L("new", "neu") : sgnPct(q), T.fB, 8.2, q == null || Math.abs(q) < 0.03 ? T.muted : (goodUp ? q < 0 : q > 0) ? T.neg : T.pos, { align: "right" }); }
         hair(M, yy + rowH - 2.5, M + CW, T.hair, 0.4);
       });
       y += list.length * rowH + 8;
@@ -5423,15 +5870,15 @@ function buildRecords(imp, existing, learned, today) {
       y += 10;
     };
     const dCell = (cur, prev, goodUp) => { if (prev == null) return { t: "–", color: T.faint }; if (!prev) return { t: cur ? L("new", "neu") : "–", color: T.muted }; const q = (cur - prev) / Math.abs(prev); return { t: sgnPct(q), color: Math.abs(q) < 0.03 ? T.muted : (goodUp ? q > 0 : q < 0) ? T.pos : T.neg }; };
-    const twoCharts = (left, right) => {
-      const gap = 24, w = (CW - gap) / 2, h = 150;
+    const twoCharts = (left, right, h0) => {
+      const gap = 24, w = (CW - gap) / 2, h = h0 || 150;
       ensure(h + 52);
       const y0 = y;
       [[left, M], [right, M + w + gap]].forEach(([ch, x]) => { if (!ch) return; kick(x, y0 + 6, ch.t, dark ? T.muted : T.gold); ch.draw(x, y0 + 14, w, h); legend(x, y0 + h + 30, ch.legend); });
       y = y0 + h + 44;
     };
     const finePrint = () => {
-      ensure(96); y += 6; hair(M, y, M + CW); y += 14;
+      ensure(long ? 96 : 74); y += 6; hair(M, y, M + CW); y += 14;
       kick(M, y, L("Notes", "Erläuterungen")); y += 6;
       const notes = [
         L("Amounts are counted by payment date. Refunds reduce the spending of their category.", "Beträge sind nach Zahlungsdatum gezählt. Erstattungen mindern die Ausgaben ihrer Kategorie."),
@@ -5496,11 +5943,19 @@ function buildRecords(imp, existing, learned, today) {
           catCompare(r.outRows, 6);
         }
       }
+      if (!long && c.inc > 0) { h2(p ? L(`Income by category compared with ${repPrevTo(r.kind)}`, `Einnahmen nach Kategorie im Vergleich ${repPrevTo(r.kind)}`) : L("Income by category", "Einnahmen nach Kategorie"), 90, money(c.inc)); catCompare(r.incRows, 4, true); }
+      const grpTable = (list) => {
+        const cols = [{ t: L("What", "Was"), w: 0 }, { t: L("Category", "Kategorie"), w: 104 }, { t: L("Times", "Anzahl"), w: 50, r: 1 }, { t: L("Total", "Summe"), w: 70, r: 1 }, { t: "Ø", w: 58, r: 1 }];
+        if (p) cols.push({ t: pc, w: 56, r: 1 });
+        cols[0].w = CW - cols.slice(1).reduce((a, x) => a + x.w, 0);
+        table(cols, list.map((g) => { const row = [{ t: g.name, dot: catCol(g.cat) }, { t: TR(g.cat), color: T.muted }, { t: `${g.n}×`, b: 1 }, { t: money(g.sum), b: 1 }, { t: money(g.avg), color: T.soft }]; if (p) row.push({ t: `${g.prevN}×${g.n !== g.prevN ? ` (${g.n > g.prevN ? "+" : "−"}${Math.abs(g.n - g.prevN)})` : ""}`, color: g.n > g.prevN ? T.neg : g.n < g.prevN ? T.pos : T.muted }); return row; }));
+      };
+      if (!long && r.grpOut.length) { h2(L("Similar transactions, added up", "Ähnliche Buchungen zusammengefasst"), 60 + Math.min(5, r.grpOut.length) * 17); grpTable(r.grpOut.slice(0, 5)); }
       const trendCh = r.trend.length > 1 ? { t: L(`Last ${r.trend.length} ${repPeriods(r.kind)}`, `Letzte ${r.trend.length} ${repPeriods(r.kind)}`), draw: (x, yy, w, h) => trendChart(x, yy, w, h, r.trend), legend: [[L("Income", "Einnahmen"), T.inc, "bar"], [L("Spending", "Ausgaben"), T.out, "bar"], [L("Result", "Ergebnis"), T.net, "line"]] } : null;
       const cumCh = r.total > 1 && c.out > 0 ? { t: L("Over the period", "Verlauf im Zeitraum"), draw: cumChart, legend: [[L("Spending, cumulative", "Ausgaben kumuliert"), dark ? T.neg : T.acc, "line"]].concat(r.cumPrev ? [[pc, T.faint, "dash"]] : []) } : null;
       if (!long) {
         /* Short report, page 2 */
-        if (trendCh || cumCh) { h2(L("Development", "Entwicklung"), 200); twoCharts(trendCh, cumCh); }
+        if (trendCh || cumCh) { h2(L("Development", "Entwicklung"), 180); twoCharts(trendCh, cumCh, 128); }
         if (r.budgets.length) { h2(L("Budgets", "Budgets"), 50 + Math.ceil(r.budgets.length / 2) * 42, L("monthly limits, scaled to the period", "Monatslimits, auf den Zeitraum umgerechnet")); budgetBlock(true); }
         if (md && md.vals.length > 1) {
           h2(md.name, 170);
@@ -5538,6 +5993,13 @@ function buildRecords(imp, existing, learned, today) {
           cols[0].w = CW - cols.slice(1).reduce((a, x) => a + x.w, 0);
           table(cols, r.incRows.map((x) => { const row = [TR(x.cat), { t: money(x.cur), b: 1 }, { t: `${Math.round(x.share * 100)} %`, color: T.muted }]; if (p) row.push({ t: money(x.prev), color: T.soft }, dCell(x.cur, x.prev, true)); if (ly) row.push({ t: money(x.ly), color: T.soft }); return row; }));
         }
+        if (r.grpInc.length) {
+          h2(L("Income by source", "Einnahmen nach Quelle"), 60);
+          const cols = [{ t: L("From", "Von"), w: 0 }, { t: L("Category", "Kategorie"), w: 120 }, { t: L("Times", "Anzahl"), w: 56, r: 1 }, { t: L("Amount", "Betrag"), w: 84, r: 1 }];
+          if (p) cols.push({ t: pc, w: 84, r: 1 });
+          cols[0].w = CW - cols.slice(1).reduce((a, x) => a + x.w, 0);
+          table(cols, r.grpInc.slice(0, 15).map((g) => { const row = [g.name, { t: TR(g.cat), color: T.muted }, `${g.n}×`, { t: money(g.sum), b: 1, color: T.pos }]; if (p) row.push({ t: money(g.prevSum), color: T.soft }); return row; }));
+        }
         if (c.out > 0) {
           h2(L("Fixed and variable costs", "Fixe und variable Kosten"), 70);
           ensure(46);
@@ -5570,6 +6032,12 @@ function buildRecords(imp, existing, learned, today) {
           table([{ t: L("In", "In"), w: CW - 3 * 110 }, { t: L("Projection", "Hochrechnung"), w: 110, r: 1 }, { t: L("Change", "Veränderung"), w: 110, r: 1 }, { t: L("Range", "Spanne"), w: 110, r: 1 }],
             md.proj.map((x) => { const s = md.sd * Math.sqrt(x.n); return [L(`${x.n} months`, `${x.n} Monaten`), { t: money(x.v), b: 1 }, { t: signed(x.v - md.last), color: x.v - md.last >= 0 ? T.pos : T.neg }, { t: md.sd ? `${axisMoney(x.v - s)} – ${axisMoney(x.v + s)}` : "–", color: T.muted }]; }));
           para(md.src === "net" ? L("Net worth from the balance sheet at each month end.", "Vermögen aus der Bilanz am jeweiligen Monatsende.") : L("All income minus all spending since the first transaction. With accounts set up in the balance sheet, PFM uses the real net worth.", "Alle Einnahmen minus alle Ausgaben seit der ersten Buchung. Mit eingerichteten Konten in der Bilanz rechnet PFM mit dem echten Vermögen."), { size: 7.6, color: T.muted });
+        }
+        if (r.grpOut.length) {
+          sec(L("Recurring & similar", "Häufige & ähnliche Buchungen"), 140);
+          para(L("Transactions whose description starts the same way are counted together – for example every ride with the same scooter provider.", "Buchungen, deren Beschreibung gleich beginnt, sind zusammengezählt – zum Beispiel jede Fahrt beim selben E-Scooter-Anbieter."), { size: 8, color: T.muted, after: 8 });
+          if (r.oftener.length) alertsList(r.oftener.slice(0, 4).map((g) => ({ h: L(`${g.name} more often`, `${g.name} öfter als sonst`), d: L(`${g.n}× for ${money(g.sum)}, ${g.prevN}× ${repPrevIn(r.kind)}.`, `${g.n}× für ${money(g.sum)}, ${repPrevIn(r.kind)} ${g.prevN}×.`) })), L("More often than usual", "Öfter als sonst"), T.neg);
+          grpTable(r.grpOut.slice(0, 30));
         }
         /* Largest expenses */
         if (r.biggest.length) {
@@ -5653,7 +6121,7 @@ function buildRecords(imp, existing, learned, today) {
     pdfShare(bytes, name);
   }
   VIEW_LABEL.reports = L("Reports", "Berichte"); VIEW_LABEL.report = L("Report", "Bericht"); VIEW_LABEL.hub = L("Overview", "Übersicht"); VIEW_LABEL.manage = L("More", "Mehr");
-  const VIEWS = { reports: viewReports, report: viewReport, spielkonto: viewSpielkonto, help: viewHelp, theory: viewTheory, hub: viewHub, cashflow: viewHome, cat: viewCat, budgets: viewBudgets, list: viewList, project: viewProject, data: viewData, import: viewImport, fixed: viewFixed, calc: viewHome, balance: viewBalance, trash: viewTrash, categories: viewCategories, search: viewSearch, tax: viewTax, plan: viewPlan, manage: viewManage, sync: viewSync };
+  const VIEWS = { reports: viewReports, report: viewReport, spielkonto: viewSpielkonto, marktbrief: viewMarktbrief, help: viewHelp, theory: viewTheory, hub: viewHub, cashflow: viewHome, cat: viewCat, budgets: viewBudgets, list: viewList, project: viewProject, data: viewData, import: viewImport, fixed: viewFixed, calc: viewHome, balance: viewBalance, trash: viewTrash, categories: viewCategories, search: viewSearch, tax: viewTax, plan: viewPlan, manage: viewManage, sync: viewSync };
 
   function render() {
     const top = state.stack[state.stack.length - 1], root = $("view");
@@ -5810,6 +6278,11 @@ function buildRecords(imp, existing, learned, today) {
       case "rec-new": openRec(null); break;
       case "rec-edit": openRec(state.settings.recurring.find((r) => r.id === arg)); break;
       case "spk-refresh": spkLoad(true); break;
+      case "spk-man": spk.man = { mode: arg }; spk.mt = {}; render(); { const i = document.querySelector("form.spkman input, form.spkman select"); if (i && arg !== "buy") i.focus(); const f = document.querySelector("form.spkman"); if (f) f.scrollIntoView({ block: "center", behavior: "smooth" }); } break;
+      case "spk-sold": spk.man = { mode: "sell", key: arg }; spk.mt = {}; render(); { const i = document.querySelector("form.spkman [name=price]"); if (i) i.focus(); } break;
+      case "spk-mcancel": spk.man = null; spk.mt = {}; render(); break;
+      case "mb-open": go("marktbrief", arg); break;
+      case "pod-play": podPlay(arg); break;
       case "spk-exec": spk.openForm = arg; spk.typed = {}; spk.armed = null; render(); { const i = document.querySelector("form.spkexec input"); if (i) i.focus(); } break;
       case "spk-cancel": spk.openForm = null; spk.typed = {}; render(); break;
       case "spk-skip": if (spk.armed !== arg) { spk.armed = arg; render(); break; } spk.armed = null; spkTick(arg, "skipped", null); break;
