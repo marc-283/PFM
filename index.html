@@ -27,7 +27,7 @@ img { max-width: 100%; }
 </style>
 <script>
 window.PFM_STANDALONE = true;
-window.PFM_VERSION = "1.14.0";
+window.PFM_VERSION = "1.16.0";
 try { document.documentElement.lang = localStorage.getItem("pfm.lang") === "de" ? "de" : "en"; } catch (e) { /* stays en */ }
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
@@ -400,6 +400,32 @@ form.spkexec { display: flex; flex-direction: column; gap: 10px; border-top: 1px
 .spknote { color: var(--faint); font-size: 13px; }
 .spkic { color: var(--accent); display: inline-flex; }
 .spkday { font-weight: 600; font-size: 15px; }
+.srcard { display: flex; flex-direction: column; gap: 6px; text-align: left; width: 100%; border-left: 4px solid var(--accent); }
+.srbig { font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: 0.01em; }
+.srbig small { font-size: 18px; margin-left: 4px; }
+.srcard .spkspark { display: block; margin-top: 2px; }
+.sr-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; width: 100%; margin: 6px 0 4px; }
+.sr-fig { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); }
+.sr-fig b { font-family: var(--f-display); font-weight: 800; font-size: clamp(26px, 8vw, 34px); line-height: 1; }
+.sr-fig small { color: var(--muted); font-size: 13px; }
+.sr-trades { display: flex; flex-direction: column; width: 100%; }
+.sr-trade { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.sr-trades.flat .sr-trade { border-color: var(--line); }
+.sr-t1 { font-weight: 600; font-size: 16.5px; min-width: 0; overflow-wrap: anywhere; }
+.sr-t1 .tag { margin-left: 8px; }
+.sr-trade > b { font-size: 17px; white-space: nowrap; text-align: right; }
+.sr-t2, .sr-t3 { color: var(--muted); font-size: 13.5px; min-width: 0; }
+.sr-pct { font-size: 13.5px; font-weight: 700; text-align: right; white-space: nowrap; }
+.sr-t3 { grid-column: 1 / -1; }
+.sr-foot { padding: 18px var(--sx) 8px; }
+.spkrep .st-bar .miniseg button { padding: 5px 9px; }
+.rsvg .spkcap { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.rsvg .spkup { fill: var(--pos); opacity: 0.22; } .rsvg .spkdn { fill: var(--neg); opacity: 0.25; }
+.rsvg .spkpll { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.rsvg .spkdotp { fill: var(--pos); } .rsvg .spkdotn { fill: var(--neg); }
+.story .rsvg polyline.spkpll { stroke-dasharray: 1400; stroke-dashoffset: 1400; transition: stroke-dashoffset 1.8s ease 0.5s; }
+.story .rv.in .rsvg polyline.spkpll { stroke-dashoffset: 0; }
+
 .st-srcs { display: flex; flex-direction: column; width: 100%; }
 .st-src { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .st-src span { display: flex; flex-direction: column; gap: 2px; font-size: 17px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
@@ -2558,7 +2584,7 @@ function buildRecords(imp, existing, learned, today) {
       </span>
       <span></span><span class="chev" aria-hidden="true">›</span></button>`;
   }
-  const VIEW_LABEL = { hub: "Menu", cashflow: "Cash flows", cat: "Category", budgets: "Budgets", list: "Transactions", project: "Project", data: "Data & backup", import: "Import", fixed: "Fixed costs", calc: "Cash flows", balance: "Balance sheet", trash: "Recently deleted", categories: "Categories", search: "Search", tax: "Tax return", plan: "Independence plan", manage: "Settings", sync: "Sync", help: "Help", theory: "Theory & tips", spielkonto: "KI-Spielkonto", marktbrief: "Marktbrief" };
+  const VIEW_LABEL = { hub: "Menu", cashflow: "Cash flows", cat: "Category", budgets: "Budgets", list: "Transactions", project: "Project", data: "Data & backup", import: "Import", fixed: "Fixed costs", calc: "Cash flows", balance: "Balance sheet", trash: "Recently deleted", categories: "Categories", search: "Search", tax: "Tax return", plan: "Independence plan", manage: "Settings", sync: "Sync", help: "Help", theory: "Theory & tips", spielkonto: "KI-Spielkonto", marktbrief: "Marktbrief", spkrep: "Auswertung" };
   const backBar = () => { const prev = state.stack[state.stack.length - 2]; if (!prev) return ""; /* a tab's start screen has no back button */ return `<button class="backbtn" data-action="back"><span aria-hidden="true">‹</span>${esc(prev ? VIEW_LABEL[prev.v] || "Back" : "Menu")}</button>`; };
   let renderIds = [], scopeIds = [];
   function selToolbar(startLabel) {
@@ -3966,7 +3992,7 @@ function buildRecords(imp, existing, learned, today) {
       { id: "backup", t: "Backup and sync", b: `<p><b>Backup</b>: More → <b>Save backup</b> saves one file with everything – put it into iCloud Drive. Load it under Data &amp; backup.</p><p><b>Sync iPhone &amp; iPad</b>: More → Sync. Set it up once with a private GitHub repository and a fine-grained token, then copy the setup code to the other device. Your data is encrypted with your sync password before it leaves the device.</p>` },
       { id: "gestures", t: "Gestures", b: `<ul><li>Swipe from the left edge to the right: back.</li><li>On the menu pull down: back to the start screen.</li><li>Drag a sheet down at its top edge: close it.</li><li>On the start screen tap or swipe up: to the menu.</li></ul>` },
       { id: "reports", t: "Reports and PDF", b: `<p>Under <b>Reports</b> on the menu PFM writes a report for every week, month, quarter, half-year and year. A report is finished as soon as its period is over and is marked “New”; the running period shows an interim report.</p><ol><li>Pick week, month, quarter, half-year or year at the top and open a report.</li><li><b>Short</b> shows the key figures, the most important points, the charts and how your money develops. <b>Detailed</b> adds the comparison table, every category, the biggest expenses, limits, accounts and all transactions.</li><li>Every figure is compared with the period before and the same period a year earlier. The projection continues the trend of the last 12 months.</li><li>Tap <b>Short report</b> or <b>Detailed report</b> at the bottom to create a PDF – then save it to Files, send it or print it.</li></ol><p>In <b>Cash flows</b> you can tap a day or month in the chart: PFM shows the sum and every transaction behind it.</p>` },
-      { id: "play", t: "AI play account", b: `<p>Your AI strategy for the Trade Republic play account runs in Claude. Every trading day at 7:30 a check looks at prices, trends and news, writes instructions and sends a push notification to the Claude app when you should act. With sync switched on, PFM shows the play account directly: the AI's note, every instruction with the steps in Trade Republic, your positions and target vs. actual.</p><ol><li>Tap the <b>AI play account</b> tile on the menu.</li><li>Buy or sell in Trade Republic as the card says, then tap <b>Done</b> and enter what the app shows. For leveraged products also the ISIN, the number of units and the leverage – PFM then shows your stop-loss price.</li><li>The next check takes your ticks into the depot book. Questions to the AI and “Check now” stay on the page in Claude (button at the top).</li><li>Bought or sold something without an instruction? Under Positions tap <b>Add your own purchase</b> or <b>Sold it myself</b>; new money goes in with <b>Pay in money</b>. PFM counts it right away and the next check takes it over.</li></ol><p>The <b>market brief</b> appears on the overview every trading day: what happened for investors, about 5 minutes to read – or tap <b>Listen</b> for a podcast with two voices.</p><p>PFM only reads the play-account file in your sync repository. Your own finances stay encrypted – the check can't read them.</p>` },
+      { id: "play", t: "AI play account", b: `<p>Your AI strategy for the Trade Republic play account runs in Claude. Every trading day at 7:30 a check looks at prices, trends and news, writes instructions and sends a push notification to the Claude app when you should act. With sync switched on, PFM shows the play account directly: the AI's note, every instruction with the steps in Trade Republic, your positions and target vs. actual.</p><ol><li>Tap the <b>AI play account</b> tile on the menu.</li><li>Buy or sell in Trade Republic as the card says, then tap <b>Done</b> and enter what the app shows. For leveraged products also the ISIN, the number of units and the leverage – PFM then shows your stop-loss price.</li><li>The next check takes your ticks into the depot book. Questions to the AI and “Check now” stay on the page in Claude (button at the top).</li><li>Bought or sold something without an instruction? Under Positions tap <b>Add your own purchase</b> or <b>Sold it myself</b>; new money goes in with <b>Pay in money</b>. PFM counts it right away and the next check takes it over.</li></ol><p>Whether you are making money shows the <b>analysis</b> (card in the play account and under Reports): profit/loss in total, per month or week, charts over time, every closed trade with its result, hit rate and the pots compared – also as a PDF, short or detailed, light or dark.</p><p>The <b>market brief</b> appears on the overview every trading day: what happened for investors, about 5 minutes to read – or tap <b>Listen</b> for a podcast with two voices.</p><p>PFM only reads the play-account file in your sync repository. Your own finances stay encrypted – the check can't read them.</p>` },
       { id: "lang", t: "Language", b: `<p>More → <b>Language</b> → English or Deutsch. PFM reloads in the new language; your data stays as it is.</p>` }
     ],
     de: [
@@ -3984,7 +4010,7 @@ function buildRecords(imp, existing, learned, today) {
       { id: "backup", t: "Backup und Synchronisierung", b: `<p><b>Backup</b>: Mehr → <b>Backup sichern</b> speichert alles in einer Datei – am besten in iCloud Drive. Laden unter Daten &amp; Backup.</p><p><b>iPhone &amp; iPad synchronisieren</b>: Mehr → Synchronisieren. Einmal mit einem privaten GitHub-Repository und einem Fine-grained Token einrichten, dann den Einrichtungscode auf das andere Gerät kopieren. Deine Daten werden mit deinem Sync-Passwort verschlüsselt, bevor sie das Gerät verlassen.</p>` },
       { id: "gestures", t: "Gesten", b: `<ul><li>Vom linken Rand nach rechts wischen: zurück.</li><li>Im Menü nach unten ziehen: zurück zum Startbild.</li><li>Ein Fenster oben am Rand nach unten ziehen: schließen.</li><li>Auf dem Startbild tippen oder nach oben wischen: ins Menü.</li></ul>` },
       { id: "reports", t: "Berichte und PDF", b: `<p>Unter <b>Berichte</b> im Menü schreibt PFM für jede Woche, jeden Monat, jedes Quartal, Halbjahr und Jahr einen Bericht. Ein Bericht ist fertig, sobald sein Zeitraum vorbei ist, und wird mit „Neu“ markiert; für den laufenden Zeitraum gibt es einen Zwischenstand.</p><ol><li>Oben Woche, Monat, Quartal, Halbjahr oder Jahr wählen und einen Bericht öffnen.</li><li><b>Kurz</b> zeigt die Kennzahlen, das Wichtigste, die Grafiken und wie sich dein Geld entwickelt. <b>Ausführlich</b> ergänzt die Vergleichstabelle, alle Kategorien, die größten Ausgaben, Limits, Konten und alle Buchungen.</li><li>Jede Zahl wird mit dem Zeitraum davor und dem gleichen Zeitraum im Vorjahr verglichen. Die Hochrechnung schreibt den Trend der letzten 12 Monate fort.</li><li>Unten auf <b>Kurzbericht</b> oder <b>Ausführlicher Bericht</b> tippen, um ein PDF zu erstellen – dann in „Dateien“ sichern, verschicken oder drucken.</li></ol><p>In <b>Einnahmen &amp; Ausgaben</b> kannst du im Diagramm auf einen Tag oder Monat tippen: PFM zeigt die Summe und jede Buchung dahinter.</p>` },
-      { id: "play", t: "KI-Spielkonto", b: `<p>Deine KI-Strategie für das Trade-Republic-Spielkonto läuft in Claude. Jeden Börsentag um 7:30 prüft ein Check Kurse, Trends und Nachrichten, schreibt Anweisungen und schickt eine Push-Nachricht an die Claude-App, wenn du handeln sollst. Ist der Sync eingerichtet, zeigt PFM das Spielkonto direkt: den Text der KI, jede Anweisung mit den Schritten in Trade Republic, deine Positionen und Ziel/Ist.</p><ol><li>In der Übersicht auf die Kachel <b>KI-Spielkonto</b> tippen.</li><li>In Trade Republic kaufen oder verkaufen, wie es auf der Karte steht, dann <b>Ausgeführt</b> tippen und eintragen, was die App zeigt. Bei Hebelprodukten auch ISIN, Stückzahl und Hebel – dann zeigt PFM deinen Stop-Loss-Kurs.</li><li>Etwas ohne Anweisung gekauft oder verkauft? Unter Positionen <b>Anlage hinzufügen</b> (Art, Name, ISIN, Stück, Kurs) oder bei einer Position <b>Selbst verkauft</b>. Neues Geld fürs Spielkonto: beim Cash <b>Geld einzahlen</b>. PFM rechnet es sofort mit.</li><li>Der nächste Check übernimmt alles ins Depotbuch. Fragen an die KI und „Jetzt neu prüfen“ gibt es auf der Seite in Claude (Knopf oben).</li></ol><p>Der <b>Marktbrief</b> erscheint jeden Börsentag morgens in der Übersicht: was für Anleger passiert ist, in etwa 5 Minuten zu lesen – oder mit <b>Anhören</b> als Podcast mit zwei Stimmen. Natürlichere Stimmen lädst du unter Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch.</p><p>PFM liest nur die Spielkonto-Datei in deinem Sync-Repository. Deine eigenen Finanzen bleiben verschlüsselt – der Check kann sie nicht lesen.</p>` },
+      { id: "play", t: "KI-Spielkonto", b: `<p>Deine KI-Strategie für das Trade-Republic-Spielkonto läuft in Claude. Jeden Börsentag um 7:30 prüft ein Check Kurse, Trends und Nachrichten, schreibt Anweisungen und schickt eine Push-Nachricht an die Claude-App, wenn du handeln sollst. Ist der Sync eingerichtet, zeigt PFM das Spielkonto direkt: den Text der KI, jede Anweisung mit den Schritten in Trade Republic, deine Positionen und Ziel/Ist.</p><ol><li>In der Übersicht auf die Kachel <b>KI-Spielkonto</b> tippen.</li><li>In Trade Republic kaufen oder verkaufen, wie es auf der Karte steht, dann <b>Ausgeführt</b> tippen und eintragen, was die App zeigt. Bei Hebelprodukten auch ISIN, Stückzahl und Hebel – dann zeigt PFM deinen Stop-Loss-Kurs.</li><li>Etwas ohne Anweisung gekauft oder verkauft? Unter Positionen <b>Anlage hinzufügen</b> (Art, Name, ISIN, Stück, Kurs) oder bei einer Position <b>Selbst verkauft</b>. Neues Geld fürs Spielkonto: beim Cash <b>Geld einzahlen</b>. PFM rechnet es sofort mit.</li><li>Der nächste Check übernimmt alles ins Depotbuch. Fragen an die KI und „Jetzt neu prüfen“ gibt es auf der Seite in Claude (Knopf oben).</li></ol><p>Ob du im Plus bist, zeigt die <b>Auswertung</b> (Karte im Spielkonto und unter Berichte): Gewinn/Verlust gesamt, je Monat oder Woche, Charts über die Zeit, jeder abgeschlossene Trade mit Plus oder Minus, Trefferquote und die Töpfe im Vergleich – auch als PDF, kurz oder ausführlich, hell oder dunkel.</p><p>Der <b>Marktbrief</b> erscheint jeden Börsentag morgens in der Übersicht: was für Anleger passiert ist, in etwa 5 Minuten zu lesen – oder mit <b>Anhören</b> als Podcast mit zwei Stimmen. Natürlichere Stimmen lädst du unter Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch.</p><p>PFM liest nur die Spielkonto-Datei in deinem Sync-Repository. Deine eigenen Finanzen bleiben verschlüsselt – der Check kann sie nicht lesen.</p>` },
       { id: "lang", t: "Sprache", b: `<p>Mehr → <b>Sprache</b> → Deutsch oder English. PFM lädt neu in der gewählten Sprache; deine Daten bleiben unverändert.</p>` }
     ]
   };
@@ -4433,14 +4459,15 @@ function buildRecords(imp, existing, learned, today) {
     const mx = Math.max(40, ...rows.map((x) => Math.max(x.z, x.i)));
     const alloc = T.length ? rows.map((x) => `<div class="spkbar"><span>${esc(x.n)}</span><span class="trk"><span class="ist" style="width:${Math.max(0, Math.min(100, x.i / mx * 100)).toFixed(1)}%"></span>${x.z ? `<span class="ziel" style="left:${Math.min(100, x.z / mx * 100).toFixed(1)}%"></span>` : ""}</span><span class="nums">${x.i.toFixed(0)} / ${esc(sFmt(x.z))} %</span></div>`).join("") : "";
     const log = (d.log || []).slice(0, 8).map((l) => `<div class="spkrow"><span class="t1">${esc(l.title || (l.actions ? `${l.actions} ${l.actions === 1 ? "Anweisung" : "Anweisungen"}` : "Nichts zu tun"))}</span><span class="v">${l.valueCents ? esc(sMoney(l.valueCents)) : ""}</span><span class="t2">${esc(sDay(l.date || l.id))}${S_REGIME[l.regime] ? " · " + esc(S_REGIME[l.regime]) : ""}${l.summary ? " · " + esc(l.summary) : ""}</span></div>`).join("");
-    const mbi = mbLatest();
+    const mbi = mbLatest(), led = spkLedger(orders, book), recent = led.trades.slice().sort((a, b) => b.sellDate.localeCompare(a.sellDate)).slice(0, 4);
     return `${head}<div data-noi18n class="view spkview">
-      ${ki}${hero}
+      ${ki}${hero}${spkPerfCard("spk")}
       <section class="sec"><div class="split"><h2 class="sech">${L("To do", "Zu tun")}</h2><span class="hint">${open.length ? `${open.length} ${L("open", "offen")}` : ""}</span></div>${todo}${plannedHTML}</section>
       <section class="sec"><div class="split"><h2 class="sech">${L("Positions", "Positionen")}</h2><span class="hint">${d.quotes && d.quotes.asOf ? `${L("Prices", "Kurse")} ${esc(sWhen(d.quotes.asOf))}` : ""}</span></div>
         ${addBox || `<button class="btn spkaddbtn" data-action="spk-man" data-arg="buy">＋ ${L("Add your own purchase", "Anlage hinzufügen")}</button>`}
         <div class="spkrows">${posHTML}${cashRow}</div>
         <p class="hint">${L("Bought or sold something without an instruction – like your IPO share? Enter it here; PFM counts it right away and the next check takes it over.", "Etwas ohne Anweisung gekauft oder verkauft – wie deine Aktie vom Börsengang? Trag es hier ein: PFM rechnet es sofort mit, der nächste Check übernimmt es ins Depotbuch.")}</p></section>
+      ${recent.length ? `<section class="sec"><div class="split"><h2 class="sech">${L("Closed trades", "Abgeschlossene Trades")}</h2><span class="hint">${L("realised", "realisiert")} <b class="${led.realized >= 0 ? "pos" : "neg"}">${esc(signed(led.realized))}</b></span></div><div class="sr-trades flat">${recent.map(spkTradeRow).join("")}</div><button class="btn spksmall" data-action="spr-open" data-arg="all">${L("All trades and charts ›", "Alle Trades und Charts ›")}</button></section>` : ""}
       ${alloc ? `<section class="sec"><h2 class="sech">${L("Target and actual", "Ziel und Ist")}</h2><div class="spkalloc">${alloc}</div><p class="hint">${L("Bar = actual, line = target. Own positions outside the rules are not counted here.", "Balken = Ist, Strich = Ziel. Eigene Positionen außerhalb der Regeln zählen hier nicht mit.")}</p></section>` : ""}
       ${mbi ? `<section class="sec"><h2 class="sech">${L("Market brief", "Marktbrief")}</h2>${mbCard(mbi)}</section>` : ""}
       ${log ? `<section class="sec"><div class="split"><h2 class="sech">${L("Checks", "Checks")}</h2><span class="hint">${esc(cfg.checkTimes || L("trading days 7:30", "werktags 7:30"))}</span></div><div class="spkrows">${log}</div></section>` : ""}
@@ -4554,6 +4581,305 @@ function buildRecords(imp, existing, learned, today) {
   document.addEventListener("input", (ev) => { const f = ev.target.closest && ev.target.closest("form.spkman"); if (!f || !ev.target.name) return; spk.mt[ev.target.name] = ev.target.type === "checkbox" ? ev.target.checked : ev.target.value; spkManSum(f); });
   document.addEventListener("change", (ev) => { const f = ev.target.closest && ev.target.closest("form.spkman"); if (!f || !ev.target.name) return; spk.mt[ev.target.name] = ev.target.type === "checkbox" ? ev.target.checked : ev.target.value; if (ev.target.name === "kind") { render(); const k = document.querySelector("form.spkman [name=name]"); if (k) k.focus(); } });
   document.addEventListener("input", (ev) => { const f = ev.target.closest && ev.target.closest("form.spkexec"); if (f && ev.target.name) { spk.typed = spk.typed || {}; spk.typed[ev.target.name] = ev.target.value; } });
+  /* ================= KI-Spielkonto · Auswertung: am I making money, trade by trade and over time ================= */
+  const SPK_BUCKET = { ko: "Hebel", faktor: "Hebel", os: "Hebel", stock: "Aktien", etf: "ETFs", crypto: "Krypto" };
+  const spkBucket = (kind, ext) => (ext ? L("Own", "Eigene") : SPK_BUCKET[kind] || "Aktien");
+  const sDayN = (iso) => Math.round(Date.parse(`${iso}T00:00:00Z`) / 864e5);
+  /* Every buy and sell in order: each sale becomes a closed trade with its share of the cost (fees included) */
+  function spkLedger(orders, book) {
+    const pos = {}, trades = []; let fees = 0;
+    const done = orders.filter((o) => o.status === "done" && o.executed && o.side !== "adjust")
+      .sort((a, b) => String(a.executed.date || "").localeCompare(String(b.executed.date || "")) || (a.side === "buy" ? 0 : 1) - (b.side === "buy" ? 0 : 1));
+    for (const o of done) {
+      const x = o.executed, amt = x.amountCents || 0, fee = x.feeCents || 0, d = x.date || "";
+      fees += fee;
+      const lev = sIsLev(o), price = x.priceCents || (lev ? null : o.refPriceCents || sPrice(o.key)), qty = x.qty != null ? x.qty : price ? amt / price : null;
+      let p = pos[o.key];
+      if (o.side === "buy") {
+        if (!p || (p.basis <= 0.5 && p.qty <= 1e-9)) p = pos[o.key] = { key: o.key, name: o.name, kind: o.kind, qty: 0, basis: 0, since: d, fees: 0 };
+        p.basis += amt + fee; p.fees += fee; if (qty != null) p.qty += qty; if (!p.kind) p.kind = o.kind;
+        continue;
+      }
+      if (!p || p.basis <= 0.5) continue;
+      let share = 1;
+      if (!(o.sellAll || o.knockedOut || o.stopHit)) share = p.qty > 0 && qty != null ? Math.min(1, qty / p.qty) : o.sellPct ? Math.min(1, o.sellPct / 100) : 1;
+      const basis = p.basis * share, proceeds = amt - fee, pl = proceeds - basis, ext = !!o.external || sExt(o.key);
+      trades.push({ key: o.key, name: o.name || p.name, kind: p.kind || o.kind, bucket: spkBucket(p.kind || o.kind, ext), ext, buyDate: p.since, sellDate: d, days: p.since && d ? Math.max(0, sDayN(d) - sDayN(p.since)) : null,
+        basis: Math.round(basis), proceeds: Math.round(proceeds), pl: Math.round(pl), pct: basis > 0 ? pl / basis : 0, partial: share < 0.999, ko: !!o.knockedOut, stop: !!o.stopHit, manual: !!o.manual, local: !!o.local });
+      if (share >= 0.999) { p.basis = 0; p.qty = 0; } else { p.basis -= basis; p.qty -= qty != null ? qty : p.qty * share; }
+    }
+    const open = Object.values(pos).filter((p) => p.basis > 0.5).map((p) => {
+      const b = book.list.find((x) => x.key === p.key), value = b ? b.value : Math.round(p.basis), ext = b ? b.ext : sExt(p.key);
+      return { key: p.key, name: p.name, kind: p.kind, bucket: spkBucket(p.kind, ext), ext, since: p.since, basis: Math.round(p.basis), value, pl: value - Math.round(p.basis), pct: p.basis > 0 ? (value - p.basis) / p.basis : 0, known: b ? b.known : false };
+    });
+    return { trades, open, fees, realized: trades.reduce((a, t) => a + t.pl, 0), unrealized: open.reduce((a, t) => a + t.pl, 0) };
+  }
+  /* Money paid in, with dates (config.capitalLog); anything not covered there counts from the start */
+  function spkCapLog() {
+    const d = spk.data || {}, cfg = d.config || {}, cap = cfg.capitalCents || 0;
+    const log = (Array.isArray(cfg.capitalLog) ? cfg.capitalLog : []).filter((x) => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && typeof x.cents === "number").map((x) => ({ date: x.date, cents: x.cents, note: x.note || "" }));
+    const firstLog = (d.log || []).map((l) => String(l.date || l.id || "").slice(0, 10)).filter(Boolean).sort()[0];
+    const start = [cfg.startDate, firstLog, ...log.map((x) => x.date)].filter(Boolean).sort()[0] || todayISO();
+    const rest = cap - log.reduce((a, x) => a + x.cents, 0);
+    if (rest) log.push({ date: start, cents: rest, note: L("Start capital", "Startkapital") });
+    for (const m of spkManual()) {
+      if (m.type === "deposit") log.push({ date: m.date, cents: m.amountCents || 0, note: L("Deposit", "Einzahlung"), local: true });
+      else if (m.trade && m.trade.side === "buy" && m.trade.newMoney) log.push({ date: m.trade.date, cents: (m.trade.amountCents || 0) + (m.trade.feeCents || 0), note: m.trade.name, local: true });
+    }
+    return log.sort((a, b) => a.date.localeCompare(b.date));
+  }
+  const sCapAt = (log, iso) => log.reduce((a, x) => (x.date <= iso ? a + x.cents : a), 0);
+  /* Depot value at every check (log.valueCents) plus "now" */
+  function spkSeries(book) {
+    const pts = [];
+    for (const l of (spk.data && spk.data.log) || []) {
+      if (!l.valueCents) continue;
+      const id = String(l.id || l.date || ""), date = String(l.date || id).slice(0, 10), suf = id.slice(11);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      const fr = suf === "abend" ? 0.76 : /^\d{4}$/.test(suf) ? (Number(suf.slice(0, 2)) * 60 + Number(suf.slice(2))) / 1440 : 0.32;
+      pts.push({ id, date, x: sDayN(date) + fr, value: l.valueCents });
+    }
+    pts.sort((a, b) => a.x - b.x);
+    const t = todayISO(), now = new Date(), xNow = sDayN(t) + (now.getHours() * 60 + now.getMinutes()) / 1440, last = pts[pts.length - 1];
+    if (!last || last.date < t || book.total !== last.value) pts.push({ id: "now", date: t, x: last ? Math.max(xNow, last.x + 0.02) : xNow, value: book.total, now: true });
+    return pts;
+  }
+  function spkPerf(kind, key) {
+    const orders = spkOrders(), book = spkBook(orders), led = spkLedger(orders, book), cap = spkCapLog(), ser = spkSeries(book), t = todayISO();
+    const first = [cap[0] && cap[0].date, ser[0] && ser[0].date].filter(Boolean).sort()[0] || t;
+    const R = kind === "all" ? { from: first, to: t } : repRange(kind, key);
+    const before = ser.filter((x) => x.date < R.from).pop(), sv = before ? before.value : sCapAt(cap, addDays(R.from, -1));
+    const inR = ser.filter((x) => x.date >= R.from && x.date <= R.to), endP = inR[inR.length - 1];
+    /* deposits after the starting point count as money in, not as profit */
+    const depFrom = (x) => (before ? x.date > before.date : x.date >= R.from);
+    /* …and only up to the last value we have: a deposit after the last check of a period shows up in the next one */
+    const endDate = R.to >= t ? t : endP ? endP.date : before ? before.date : addDays(R.from, -1);
+    const ev = R.to >= t ? book.total : endP ? endP.value : sv, depOf = (to) => cap.filter((x) => depFrom(x) && x.date <= (to < endDate ? to : endDate)).reduce((a, x) => a + x.cents, 0), deps = depOf(endDate);
+    const pl = ev - sv - deps, base = sv + deps;
+    const pts = (before ? [before] : []).concat(inR).map((x) => { const dep = x === before ? 0 : depOf(x.date); return { ...x, cap: kind === "all" ? sCapAt(cap, x.date) : sv + dep, pl: x.value - sv - dep }; });
+    const trades = led.trades.filter((x) => x.sellDate >= R.from && x.sellDate <= R.to).sort((a, b) => b.sellDate.localeCompare(a.sellDate));
+    const wins = trades.filter((x) => x.pl > 0), losses = trades.filter((x) => x.pl <= 0), realized = trades.reduce((a, x) => a + x.pl, 0);
+    const feeR = orders.filter((o) => o.status === "done" && o.executed && o.executed.date >= R.from && o.executed.date <= R.to).reduce((a, o) => a + (o.executed.feeCents || 0), 0);
+    const all = kind === "all", buckets = {};
+    const addB = (b, f, v) => { const x = buckets[b] || (buckets[b] = { name: b, real: 0, open: 0, n: 0 }); x[f] += v; if (f === "real") x.n++; };
+    trades.forEach((x) => addB(x.bucket, "real", x.pl));
+    if (all) led.open.forEach((x) => { const bb = buckets[x.bucket] || (buckets[x.bucket] = { name: x.bucket, real: 0, open: 0, n: 0 }); bb.open += x.pl; });
+    /* P/L per month (or week) for the bars */
+    const sub = kind === "week" ? "week" : "month", bars = [];
+    let k = repKeyOf(sub, kind === "all" ? t : R.to);
+    for (let j = 0; j < 12; j++) {
+      const r2 = repRange(sub, k); if (r2.to < first) break;
+      const b2 = ser.filter((x) => x.date < r2.from).pop(), s2 = b2 ? b2.value : sCapAt(cap, addDays(r2.from, -1));
+      const in2 = ser.filter((x) => x.date >= r2.from && x.date <= r2.to), e2 = in2.length ? in2[in2.length - 1].value : s2;
+      const end2 = r2.to >= t ? t : in2.length ? in2[in2.length - 1].date : b2 ? b2.date : addDays(r2.from, -1);
+      const d2 = cap.filter((x) => (b2 ? x.date > b2.date : x.date >= r2.from) && x.date <= end2).reduce((a, x) => a + x.cents, 0);
+      bars.unshift({ key: k, label: sub === "week" ? repLabel("week", k, "short") : `${mShort(k)} ${k.slice(2, 4)}`, long: repLabel(sub, k, "long"), pl: e2 - s2 - d2, dep: d2, ev: in2.length || r2.from <= t ? (r2.to >= t ? book.total : e2) : e2, cur: kind !== "all" && k === key });
+      k = repShift(sub, k, -1);
+    }
+    return { kind, key, R, book, led, cap, ser, pts, sv, ev, deps, pl, pct: base > 0 ? pl / base : null, trades, wins, losses, realized, fees: feeR, buckets: Object.values(buckets).sort((a, b) => (b.real + b.open) - (a.real + a.open)), bars, first, all, capNow: sCap() };
+  }
+  /* Charts */
+  function spkScaleV(vals) {
+    let lo = Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 2000) { lo -= 1000; hi += 1000; }
+    const step = niceStep(hi - lo); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi <= lo) hi = lo + step;
+    return { lo, hi, step };
+  }
+  const spkXLab = (iso) => dayMonFmt.format(isoDate(iso));
+  function spkValueSVG(P) {
+    const pts = P.pts; if (pts.length < 2) return "";
+    const W = 340, H = 180, L0 = 52, R0 = 8, T0 = 10, B0 = 20, pw = W - L0 - R0, ph = H - T0 - B0;
+    const x0 = pts[0].x, x1 = pts[pts.length - 1].x, X = (x) => L0 + (x1 > x0 ? (x - x0) / (x1 - x0) : 0.5) * pw;
+    const sc = spkScaleV(pts.map((p) => p.value).concat(pts.map((p) => p.cap))), Y = (v) => T0 + ph - (v - sc.lo) / (sc.hi - sc.lo) * ph;
+    let s = repGrid(sc, Y, L0, W - R0);
+    let cp = ""; pts.forEach((p, i) => { cp += `${i ? `L${rf(X(p.x))},${rf(Y(pts[i - 1].cap))}` : `M${rf(X(p.x))},${rf(Y(p.cap))}`} L${rf(X(p.x))},${rf(Y(p.cap))} `; });
+    s += `<path class="spkcap" d="${cp}"/>`;
+    const vp = pts.map((p) => `${rf(X(p.x))},${rf(Y(p.value))}`).join(" ");
+    s += `<polygon class="ar" points="${rf(X(x0))},${rf(T0 + ph)} ${vp} ${rf(X(x1))},${rf(T0 + ph)}"/><polyline class="ml" points="${vp}"/>`;
+    const lp = pts[pts.length - 1]; s += `<circle class="md" cx="${rf(X(lp.x))}" cy="${rf(Y(lp.value))}" r="3.6"/>`;
+    const n = 4, seen = new Set(); for (let i = 0; i <= n; i++) { const xx = x0 + (x1 - x0) * i / n, d = new Date(Math.floor(xx) * 864e5), iso = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; if (seen.has(iso) || (i > 0 && i < n && x1 - x0 < 5)) continue; seen.add(iso); s += `<text x="${rf(X(xx))}" y="${H - 5}" text-anchor="${i === 0 ? "start" : i === n ? "end" : "middle"}">${esc(spkXLab(iso))}</text>`; }
+    return `<svg class="rsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Depot value and money paid in", "Depotwert und eingezahltes Geld")}">${s}</svg>`;
+  }
+  function spkPlSVG(P) {
+    const pts = P.pts; if (pts.length < 2) return "";
+    const W = 340, H = 160, L0 = 52, R0 = 8, T0 = 10, B0 = 20, pw = W - L0 - R0, ph = H - T0 - B0;
+    const x0 = pts[0].x, x1 = pts[pts.length - 1].x, X = (x) => L0 + (x1 > x0 ? (x - x0) / (x1 - x0) : 0.5) * pw;
+    const sc = repScale(pts.map((p) => p.pl)), Y = (v) => T0 + ph - (v - sc.lo) / (sc.hi - sc.lo) * ph, y0 = Y(0);
+    let s = repGrid(sc, Y, L0, W - R0);
+    const id = "spkpl" + Math.random().toString(36).slice(2, 7), line = pts.map((p) => `${rf(X(p.x))},${rf(Y(p.pl))}`).join(" ");
+    s += `<defs><clipPath id="${id}u"><rect x="0" y="0" width="${W}" height="${rf(y0)}"/></clipPath><clipPath id="${id}d"><rect x="0" y="${rf(y0)}" width="${W}" height="${rf(H - y0)}"/></clipPath></defs>`;
+    const poly = `${rf(X(x0))},${rf(y0)} ${line} ${rf(X(x1))},${rf(y0)}`;
+    s += `<polygon class="spkup" clip-path="url(#${id}u)" points="${poly}"/><polygon class="spkdn" clip-path="url(#${id}d)" points="${poly}"/><polyline class="spkpll" points="${line}"/>`;
+    const lp = pts[pts.length - 1]; s += `<circle class="${lp.pl >= 0 ? "spkdotp" : "spkdotn"}" cx="${rf(X(lp.x))}" cy="${rf(Y(lp.pl))}" r="3.6"/>`;
+    [0, pts.length - 1].forEach((i, j) => { s += `<text x="${rf(X(pts[i].x))}" y="${H - 5}" text-anchor="${j ? "end" : "start"}">${esc(spkXLab(pts[i].date))}</text>`; });
+    return `<svg class="rsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Profit and loss over time", "Gewinn und Verlust über die Zeit")}">${s}</svg>`;
+  }
+  function spkBarsSVG(bars) {
+    if (bars.length < 2) return "";
+    const W = 340, H = 170, L0 = 52, R0 = 6, T0 = 10, B0 = 20, pw = W - L0 - R0, ph = H - T0 - B0, n = bars.length, bw = pw / n;
+    const sc = repScale(bars.map((b) => b.pl)), Y = (v) => T0 + ph - (v - sc.lo) / (sc.hi - sc.lo) * ph;
+    let s = repGrid(sc, Y, L0, W - R0);
+    bars.forEach((b, i) => { const x = L0 + i * bw; if (b.cur) s += `<rect class="hl" x="${rf(x + 1)}" y="${T0}" width="${rf(bw - 2)}" height="${ph}" rx="3"/>`; s += barRect(b.pl >= 0 ? "bi" : "bo", x + bw * 0.2, bw * 0.6, Y(0), Y(b.pl)); });
+    const stride = Math.ceil(n / 6);
+    bars.forEach((b, i) => { if ((n - 1 - i) % stride === 0) s += `<text x="${rf(L0 + i * bw + bw / 2)}" y="${H - 5}" text-anchor="middle"${b.cur ? ' class="cur"' : ""}>${esc(b.label)}</text>`; });
+    return `<svg class="rsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Profit and loss per period", "Gewinn und Verlust je Zeitraum")}">${s}</svg>`;
+  }
+  const sPctTxt = (x) => (x == null ? "–" : `${x > 0.0005 ? "+" : x < -0.0005 ? "−" : "±"}${sN2.format(Math.abs(Math.round(x * 1000) / 10))} %`);
+  function spkTradeRow(t, i) {
+    const how = [t.partial ? L("partial sale", "Teilverkauf") : "", t.ko ? L("knocked out", "ausgeknockt") : "", t.stop ? "Stop-Loss" : "", t.manual ? L("entered yourself", "selbst eingetragen") : "", t.local ? L("waiting for the check", "wartet auf Check") : ""].filter(Boolean).join(" · ");
+    return `<div class="sr-trade rv" style="--d:${Math.min(i, 8) * 50}ms"><span class="sr-t1">${esc(t.name)}<span class="tag">${esc(t.bucket)}</span></span><b class="${t.pl >= 0 ? "pos" : "neg"}">${esc(signed(t.pl))}</b>
+      <span class="sr-t2">${t.buyDate ? esc(spkXLab(t.buyDate)) : "?"} → ${esc(spkXLab(t.sellDate))}${t.days != null ? ` · ${t.days} ${t.days === 1 ? L("day", "Tag") : L("days", "Tage")}` : ""}${how ? " · " + esc(how) : ""}</span><span class="sr-pct ${t.pl >= 0 ? "pos" : "neg"}">${esc(sPctTxt(t.pct))}</span>
+      <span class="sr-t3">${L("Invested", "Einsatz")} ${esc(money(t.basis))} → ${L("got back", "zurück")} ${esc(money(t.proceeds))}</span></div>`;
+  }
+  function spkOpenRow(t, i) {
+    return `<div class="sr-trade rv" style="--d:${Math.min(i, 8) * 50}ms"><span class="sr-t1">${esc(t.name)}<span class="tag">${esc(t.bucket)}</span></span><b class="${t.pl >= 0 ? "pos" : "neg"}">${esc(signed(t.pl))}</b>
+      <span class="sr-t2">${L("since", "seit")} ${esc(spkXLab(t.since))} · ${L("value now", "Wert jetzt")} ${esc(money(t.value))}${t.known ? "" : " · " + L("no price yet", "noch ohne Kurs")}</span><span class="sr-pct ${t.pl >= 0 ? "pos" : "neg"}">${esc(sPctTxt(t.pct))}</span></div>`;
+  }
+  function spkRepLabel(kind, key) { return kind === "all" ? L("Since the start", "Seit dem Start") : kind === "week" ? repLabel("week", key, "long") : repLabel("month", key, "long"); }
+  function viewSpkRep(v) {
+    const pp = String(v.p || "all"), [kind0, key0] = pp.split(":"), kind = ["month", "week"].includes(kind0) && key0 ? kind0 : "all", key = kind === "all" ? "" : key0;
+    if (!spk.data) { if (spkOn()) setTimeout(() => spkLoad(false), 0); return `${backBar()}<div data-noi18n class="view"><h1 class="vtitle">${L("Play account analysis", "Spielkonto-Auswertung")}</h1><div class="empty"><strong>${L("No play account data yet", "Noch keine Spielkonto-Daten")}</strong><span>${L("Set up sync and the play account first.", "Richte zuerst Sync und das KI-Spielkonto ein.")}</span></div></div>`; }
+    const P = spkPerf(kind, key), label = spkRepLabel(kind, key), t = todayISO(), good = P.pl >= 0;
+    const seg = `<div class="miniseg" role="group" aria-label="${L("Period", "Zeitraum")}">${[["all", L("Total", "Gesamt")], ["month", L("Month", "Monat")], ["week", L("Week", "Woche")]].map(([k, n]) => `<button type="button" data-action="spr-kind" data-arg="${k}" aria-pressed="${k === kind}">${n}</button>`).join("")}</div>`;
+    const bar = `<div class="st-bar"><span class="st-bar-t">${esc(kind === "all" ? L("Analysis", "Auswertung") : kind === "week" ? repLabel("week", key, "short") : `${mShort(key)} ${key.slice(0, 4)}`)}</span>${seg}<button type="button" class="st-pdfpill" data-action="st-pdf">PDF</button><i class="st-prog" aria-hidden="true"></i></div>`;
+    let more = "";
+    if (kind !== "all") {
+      const pk = repShift(kind, key, -1), nk = repShift(kind, key, 1), canP = repRange(kind, pk).to >= P.first, canN = repRange(kind, nk).from <= t;
+      more = `<div class="st-more"><button class="st-nav" data-action="spr-open" data-arg="${kind}:${pk}"${canP ? "" : " disabled"}><span class="label">‹ ${L("Previous", "Vorheriger")}</span><b>${esc(spkRepLabel(kind, pk))}</b></button>
+        <button class="st-nav" data-action="spr-open" data-arg="${kind}:${nk}"${canN ? "" : " disabled"}><span class="label">${L("Next", "Nächster")} ›</span><b>${esc(spkRepLabel(kind, nk))}</b></button></div>`;
+    }
+    const S = [], vals = P.pts.map((x) => x.value);
+    const verdict = P.all ? (good ? L("You're in profit.", "Du bist profitabel.") : L("Still in the red.", "Noch im Minus.")) : good ? L(`${label} is in profit.`, `${label} liegt im Plus.`) : L(`${label} is in the red.`, `${label} liegt im Minus.`);
+    /* 1 · Hero */
+    S.push(stScene(`sc-hero sr-hero ${good ? "good" : "bad"}`, vals.length > 1 ? stBgMountain(vals) : stBgRings(good ? "#30D97F" : "#FF4F45"), `
+      <span class="st-kick rv">${L("AI play account · analysis", "KI-Spielkonto · Auswertung")}</span>
+      <h1 class="st-title rv d1">${esc(label)}</h1>
+      <div class="st-figure rv d2"><span class="label">${L("Profit / loss", "Gewinn / Verlust")}</span><b class="st-big ${good ? "pos" : "neg"}${stSize(signed(P.pl))}">${stNum(P.pl, "signed")}</b></div>
+      <p class="st-sub rv d3"><span class="nw"><b class="${good ? "pos" : "neg"}">${esc(sPctTxt(P.pct))}</b></span><span class="dotsep">·</span><span class="nw">${L("Depot", "Depot")} <b>${esc(money(P.ev))}</b></span><span class="dotsep">·</span><span class="nw">${P.all ? L("paid in", "eingezahlt") : L("start", "Start")} <b>${esc(money(P.all ? P.deps : P.sv))}</b></span></p>
+      <p class="st-note rv d3">${esc(verdict)} ${P.all ? L(`Since ${dateFmt.format(isoDate(P.first))}.`, `Seit ${dateFmt.format(isoDate(P.first))}.`) : P.deps ? L(`Deposits in the period (${money(P.deps)}) are not counted as profit.`, `Einzahlungen im Zeitraum (${money(P.deps)}) zählen nicht als Gewinn.`) : ""}</p>
+      <span class="st-scroll rv d3" aria-hidden="true">${L("Scroll", "Scrollen")}<i></i></span>`));
+    /* 2 · Over time */
+    if (P.pts.length > 1) {
+      const hiP = P.pts.reduce((a, x) => (x.pl > a.pl ? x : a), P.pts[0]), loP = P.pts.reduce((a, x) => (x.pl < a.pl ? x : a), P.pts[0]);
+      S.push(stScene("sc-trend", stBgGrid(), `<span class="st-kick rv">${L("Over time", "Im Verlauf")}</span><h2 class="st-h rv d1">${L("How your account developed.", "So hat sich dein Konto entwickelt.")}</h2>
+        <div class="st-chart rv d2">${spkValueSVG(P)}</div>
+        <div class="legend rv"><span><i style="border-color:var(--accent)"></i>${L("Depot value", "Depotwert")}</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>${P.all ? L("Paid in", "Eingezahlt") : L("Start value + deposits", "Startwert + Einzahlungen")}</span></div>
+        <h3 class="st-h3 rv">${L("Profit and loss over time", "Gewinn und Verlust über die Zeit")}</h3>
+        <div class="st-chart rv">${spkPlSVG(P)}</div>
+        <p class="st-p small rv">${L(`Best point ${signed(hiP.pl)} (${spkXLab(hiP.date)}), lowest ${signed(loP.pl)} (${spkXLab(loP.date)}).`, `Bester Stand ${signed(hiP.pl)} (${spkXLab(hiP.date)}), tiefster ${signed(loP.pl)} (${spkXLab(loP.date)}).`)} ${L("Each point is one check.", "Jeder Punkt ist ein Check.")}</p>`));
+    }
+    /* 3 · Realised and open */
+    {
+      const openPl = P.all ? P.led.unrealized : null;
+      S.push(stScene("sc-split", stBgTint("stg-split", good ? "#30D97F" : "#FF4F45"), `<span class="st-kick rv">${L("Where it comes from", "Woher es kommt")}</span><h2 class="st-h rv d1">${L("Booked and still open.", "Gebucht und noch offen.")}</h2>
+        <div class="sr-figs">
+          <div class="sr-fig rv d1"><span class="label">${L("Realised", "Realisiert")}</span><b class="${P.realized >= 0 ? "pos" : "neg"}">${stNum(P.realized, "signed")}</b><small>${P.trades.length ? L(`from ${P.trades.length} sale${P.trades.length === 1 ? "" : "s"}`, `aus ${P.trades.length} ${P.trades.length === 1 ? "Verkauf" : "Verkäufen"}`) : L("no sale yet", "noch kein Verkauf")}</small></div>
+          ${openPl != null ? `<div class="sr-fig rv d2"><span class="label">${L("Open", "Offen")}</span><b class="${openPl >= 0 ? "pos" : "neg"}">${stNum(openPl, "signed")}</b><small>${L(`${P.led.open.length} position${P.led.open.length === 1 ? "" : "s"} held`, `${P.led.open.length} ${P.led.open.length === 1 ? "Position" : "Positionen"} gehalten`)}</small></div>` : ""}
+          <div class="sr-fig rv d3"><span class="label">${L("Fees", "Gebühren")}</span><b>${esc(money(P.fees))}</b><small>${L("already included above", "oben schon abgezogen")}</small></div>
+        </div>
+        <p class="st-p small rv">${L("Realised = what sales actually brought in or cost. Open = how the positions you still hold stand against what you paid. Together they make the result above.", "Realisiert = was Verkäufe wirklich eingebracht oder gekostet haben. Offen = wie die Positionen, die du noch hältst, gegenüber deinem Einsatz stehen. Zusammen ergeben sie das Ergebnis oben.")}${P.all ? "" : " " + L("For a month or week only sales in that period count as realised; the result above also includes price changes of held positions.", "Für einen Monat oder eine Woche zählen nur Verkäufe darin als realisiert; das Ergebnis oben enthält auch die Kursänderungen gehaltener Positionen.")}</p>`));
+    }
+    /* 4 · Hit rate */
+    if (P.trades.length) {
+      const n = P.trades.length, w = P.wins.length, rate = w / n, C = 540.35, avgW = w ? Math.round(P.wins.reduce((a, x) => a + x.pl, 0) / w) : 0, lN = P.losses.length, avgL = lN ? Math.round(P.losses.reduce((a, x) => a + x.pl, 0) / lN) : 0;
+      const best = P.trades.reduce((a, x) => (x.pl > a.pl ? x : a)), worst = P.trades.reduce((a, x) => (x.pl < a.pl ? x : a));
+      const sumW = P.wins.reduce((a, x) => a + x.pl, 0), sumL = -P.losses.reduce((a, x) => a + x.pl, 0);
+      S.push(stScene(`sc-result ${rate >= 0.5 ? "good" : "bad"}`, stBgRings(rate >= 0.5 ? "#30D97F" : "#FF4F45"), `
+        <div class="st-ring rv"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" class="trk"/><circle cx="100" cy="100" r="86" class="prog" transform="rotate(-90 100 100)" style="stroke-dasharray:${C};--c:${C};--off:${rf(C * (1 - rate))}"/></svg>
+          <div class="st-ring-in"><b>${stNum(Math.round(rate * 100), "int")} %</b><span>${L("hit rate", "Trefferquote")}</span></div></div>
+        <h2 class="st-h rv d1">${L(`${w} of ${n} trades in profit.`, `${w} von ${n} Trades im Plus.`)}</h2>
+        <p class="st-p rv d2">${w ? L(`Average win ${signed(avgW)}`, `Ø Gewinn ${signed(avgW)}`) : L("No winner yet", "Noch kein Gewinner")}${lN ? ` · ${L(`average loss ${signed(avgL)}`, `Ø Verlust ${signed(avgL)}`)}` : ""}.${sumL > 0 ? " " + L(`Every euro lost came back as ${sN2.format(Math.round(sumW / sumL * 100) / 100)} € won.`, `Pro verlorenem Euro kamen ${sN2.format(Math.round(sumW / sumL * 100) / 100)} € Gewinn zurück.`) : ""}</p>
+        <div class="st-cards">${stCard({ h: L(`Best: ${best.name}`, `Bester: ${best.name}`), d: `${signed(best.pl)} (${sPctTxt(best.pct)}) · ${spkXLab(best.sellDate)}` }, best.pl >= 0 ? "good" : "warn", 0)}${n > 1 ? stCard({ h: L(`Worst: ${worst.name}`, `Schlechtester: ${worst.name}`), d: `${signed(worst.pl)} (${sPctTxt(worst.pct)}) · ${spkXLab(worst.sellDate)}` }, worst.pl >= 0 ? "good" : "warn", 1) : ""}</div>`));
+    }
+    /* 5 · By pot */
+    if (P.buckets.length) {
+      const mx = Math.max(1, ...P.buckets.map((b) => Math.abs(b.real + b.open)));
+      S.push(stScene("sc-cats", stBgGrid(), `<span class="st-kick rv">${L("By pot", "Nach Topf")}</span><h2 class="st-h rv d1">${L("Where the money is made.", "Wo das Geld verdient wird.")}</h2>
+        <div class="st-cats">${P.buckets.map((b, i) => { const tot = b.real + b.open; return `<div class="st-cat rv" style="--d:${i * 70}ms"><div class="st-cat-top"><span>${esc(b.name)}</span><b class="${tot >= 0 ? "pos" : "neg"}">${esc(signed(tot))}</b></div>
+          <div class="st-cat-bar"><span style="--w:${(Math.abs(tot) / mx).toFixed(3)};background:${tot >= 0 ? "var(--pos)" : "var(--neg)"}"></span></div>
+          <small>${[b.n || b.real ? `${L("realised", "realisiert")} ${esc(signed(b.real))}` : "", P.all && b.open ? `${L("open", "offen")} ${esc(signed(b.open))}` : "", b.n ? `${b.n} ${b.n === 1 ? L("sale", "Verkauf") : L("sales", "Verkäufe")}` : ""].filter(Boolean).join(" · ")}</small></div>`; }).join("")}</div>`));
+    }
+    /* 6 · Month by month */
+    if (P.bars.filter((b) => b.pl).length > 1) {
+      const wk = kind === "week", pos = P.bars.filter((b) => b.pl > 0).length;
+      S.push(stScene("sc-trend", stBgBars(P.bars.map((b) => ({ out: Math.abs(b.pl), cur: b.cur }))), `<span class="st-kick rv">${wk ? L("Week by week", "Woche für Woche") : L("Month by month", "Monat für Monat")}</span><h2 class="st-h rv d1">${L(`${pos} of ${P.bars.length} in profit.`, `${pos} von ${P.bars.length} im Plus.`)}</h2>
+        <div class="st-chart rv d2">${spkBarsSVG(P.bars)}</div>
+        <p class="st-p small rv">${L("Change in depot value minus deposits.", "Veränderung des Depotwerts ohne Einzahlungen.")}</p>`));
+    }
+    /* 7 · Every trade */
+    if (P.trades.length || (P.all && P.led.open.length)) {
+      S.push(stScene("sc-big", stBgGrid(), `<span class="st-kick rv">${L("Trade by trade", "Trade für Trade")}</span><h2 class="st-h rv d1">${L("Closed trades.", "Abgeschlossene Trades.")}</h2>
+        ${P.trades.length ? `<div class="sr-trades">${P.trades.map(spkTradeRow).join("")}</div>` : `<p class="st-p rv">${L("No sale in this period.", "In diesem Zeitraum wurde nichts verkauft.")}</p>`}
+        ${P.all && P.led.open.length ? `<h3 class="st-h3 rv">${L("Still open", "Noch offen")}</h3><div class="sr-trades">${P.led.open.slice().sort((a, b) => b.pl - a.pl).map(spkOpenRow).join("")}</div>` : ""}`));
+    }
+    /* 8 · Worth knowing */
+    {
+      const C2 = [];
+      const lev = P.trades.filter((x) => x.bucket === "Hebel");
+      if (lev.length) { const lw = lev.filter((x) => x.pl > 0).length; C2.push([{ h: L("Leverage trades", "Hebel-Trades"), d: L(`${lw} of ${lev.length} in profit, together ${signed(lev.reduce((a, x) => a + x.pl, 0))}.`, `${lw} von ${lev.length} im Plus, zusammen ${signed(lev.reduce((a, x) => a + x.pl, 0))}.`) }, lev.reduce((a, x) => a + x.pl, 0) >= 0 ? "good" : "warn"]); }
+      const gross = P.wins.reduce((a, x) => a + x.pl, 0);
+      if (P.fees >= 300) C2.push([{ h: L("Fees", "Gebühren"), d: L(`${money(P.fees)} for ${Math.round(P.fees / 100)} orders${gross > 0 ? ` – ${Math.round(P.fees / gross * 100)} % of what the winners brought` : ""}.`, `${money(P.fees)} für ${Math.round(P.fees / 100)} Orders${gross > 0 ? ` – ${Math.round(P.fees / gross * 100)} % dessen, was die Gewinner gebracht haben` : ""}.`) }, gross > 0 && P.fees / gross > 0.2 ? "warn" : "info"]);
+      if (P.all && P.led.open.length) { const top = P.led.open.slice().sort((a, b) => b.pl - a.pl); const a = top[0], z = top[top.length - 1]; C2.push([{ h: L("Open positions", "Offene Positionen"), d: L(`Best now: ${a.name} ${signed(a.pl)}${top.length > 1 ? `, weakest: ${z.name} ${signed(z.pl)}` : ""}.`, `Am besten gerade: ${a.name} ${signed(a.pl)}${top.length > 1 ? `, am schwächsten: ${z.name} ${signed(z.pl)}` : ""}.`) }, "info"]); }
+      const quick = P.trades.filter((x) => x.days != null && x.days <= 7);
+      if (quick.length >= 2) C2.push([{ h: L("Short trades", "Kurze Trades"), d: L(`${quick.length} trades closed within a week: ${signed(quick.reduce((a, x) => a + x.pl, 0))}.`, `${quick.length} Trades innerhalb einer Woche geschlossen: ${signed(quick.reduce((a, x) => a + x.pl, 0))}.`) }, "info"]);
+      if (C2.length) S.push(stScene("sc-notes", stBgTint("stg-notes", "#FFE83A"), `<span class="st-kick rv">${L("Worth knowing", "Gut zu wissen")}</span><h2 class="st-h rv d1">${L("What stands out.", "Was auffällt.")}</h2><div class="st-cards">${C2.map(([it, tone], i) => stCard(it, tone, i)).join("")}</div>`));
+    }
+    {
+      const th = pdfTheme(), paper = (t2) => `<span class="st-paper ${t2}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
+      S.push(stScene("sc-pdf", `<div class="paperglow"></div>`, `<span class="st-kick rv">${L("Export", "Export")}</span><h2 class="st-h rv d1">${L("As a PDF.", "Als PDF.")}</h2>
+        <p class="st-p rv d2">${L("The analysis for your records or to show – short on two pages, or detailed with every check, every trade, the pots, months and deposits.", "Die Auswertung zum Ablegen oder Zeigen – kurz auf zwei Seiten oder ausführlich mit jedem Check, jedem Trade, den Töpfen, Monaten und Einzahlungen.")}</p>
+        <div class="st-themes rv d2" role="group" aria-label="Look"><button type="button" data-action="pdf-theme" data-arg="light" aria-pressed="${th === "light"}">${paper("light")}<span>${L("Light", "Hell")}</span></button><button type="button" data-action="pdf-theme" data-arg="dark" aria-pressed="${th === "dark"}">${paper("dark")}<span>${L("Dark", "Dunkel")}</span></button></div>
+        <div class="st-pdfbtns rv d3"><button class="btn primary" data-action="spr-pdf" data-arg="short">${L("Short report", "Kurzbericht")}</button><button class="btn" data-action="spr-pdf" data-arg="long">${L("Detailed report", "Ausführlicher Bericht")}</button></div>
+        <p class="st-p small rv">${L(`Covers: ${label}. Switch to month or week at the top for another period.`, `Zeitraum: ${label}. Oben auf Monat oder Woche umschalten für einen anderen Zeitraum.`)}</p>`));
+    }
+    S.push(`<p class="spknote sr-foot">${L("Values come from the checks and your entries; prices of leveraged products are partly estimated. An experiment with play money, not investment advice.", "Die Werte stammen aus den Checks und deinen Einträgen; Kurse von Hebelprodukten sind teils geschätzt. Ein Experiment mit Spielgeld, keine Anlageberatung.")}</p>`);
+    return `${backBar()}<div data-noi18n class="view repview story spkrep">${bar}${S.join("")}${more}</div>`;
+  }
+  function spkPdfData(P) {
+    const label = spkRepLabel(P.kind, P.key), n = P.trades.length, w = P.wins.length, pp = (x) => sPctTxt(x);
+    const SUM = [], warn = [], good = [];
+    SUM.push(P.all ? L(`Since the start on ${dateFmt.format(isoDate(P.first))} the play account stands at ${signed(P.pl)} (${pp(P.pct)}): ${money(P.ev)} depot value for ${money(P.deps)} paid in.`, `Seit dem Start am ${dateFmt.format(isoDate(P.first))} steht das Spielkonto bei ${signed(P.pl)} (${pp(P.pct)}): ${money(P.ev)} Depotwert bei ${money(P.deps)} eingezahlt.`)
+      : L(`${label}: ${signed(P.pl)} (${pp(P.pct)}) – from ${money(P.sv)} to ${money(P.ev)}${P.deps ? `, with ${money(P.deps)} paid in` : ""}.`, `${label}: ${signed(P.pl)} (${pp(P.pct)}) – von ${money(P.sv)} auf ${money(P.ev)}${P.deps ? `, bei ${money(P.deps)} Einzahlungen` : ""}.`));
+    SUM.push(L(`Realised ${signed(P.realized)} from ${n} sale${n === 1 ? "" : "s"}${P.all ? `, open ${signed(P.led.unrealized)} in ${P.led.open.length} positions` : ""}; fees ${money(P.fees)}.`, `Realisiert ${signed(P.realized)} aus ${n} ${n === 1 ? "Verkauf" : "Verkäufen"}${P.all ? `, offen ${signed(P.led.unrealized)} in ${P.led.open.length} Positionen` : ""}; Gebühren ${money(P.fees)}.`));
+    let best = null, worst = null;
+    if (n) {
+      best = P.trades.reduce((a, x) => (x.pl > a.pl ? x : a)); worst = P.trades.reduce((a, x) => (x.pl < a.pl ? x : a));
+      SUM.push(L(`${w} of ${n} trades ended in profit; best ${best.name} ${signed(best.pl)}, weakest ${worst.name} ${signed(worst.pl)}.`, `${w} von ${n} Trades endeten im Plus; bester ${best.name} ${signed(best.pl)}, schwächster ${worst.name} ${signed(worst.pl)}.`));
+    }
+    const bs = P.buckets.map((b) => ({ ...b, tot: b.real + b.open })), bTop = bs[0], bLow = bs[bs.length - 1];
+    if (bs.length > 1 && bTop.tot > 0 && bLow.tot < 0) SUM.push(L(`${bTop.name} brought the most (${signed(bTop.tot)}), ${bLow.name} cost the most (${signed(bLow.tot)}).`, `Am meisten brachte ${bTop.name} (${signed(bTop.tot)}), am meisten kostete ${bLow.name} (${signed(bLow.tot)}).`));
+    if (P.pl < 0) warn.push({ h: L("In the red", "Im Minus"), d: L(`${signed(P.pl)} (${pp(P.pct)}) ${P.all ? "since the start" : "in this period"}.`, `${signed(P.pl)} (${pp(P.pct)}) ${P.all ? "seit dem Start" : "im Zeitraum"}.`) });
+    else good.push({ h: L("In profit", "Im Plus"), d: L(`${signed(P.pl)} (${pp(P.pct)}) ${P.all ? "since the start" : "in this period"}.`, `${signed(P.pl)} (${pp(P.pct)}) ${P.all ? "seit dem Start" : "im Zeitraum"}.`) });
+    bs.filter((b) => b.tot < 0).slice(-2).reverse().forEach((b) => warn.push({ h: L(`${b.name} in the red`, `${b.name} im Minus`), d: L(`${signed(b.tot)}${b.n ? ` from ${b.n} sale${b.n === 1 ? "" : "s"}` : ""}.`, `${signed(b.tot)}${b.n ? ` aus ${b.n} ${b.n === 1 ? "Verkauf" : "Verkäufen"}` : ""}.`) }));
+    bs.filter((b) => b.tot > 0).slice(0, 2).forEach((b) => good.push({ h: L(`${b.name} in profit`, `${b.name} im Plus`), d: L(`${signed(b.tot)}${b.n ? ` from ${b.n} sale${b.n === 1 ? "" : "s"}` : ""}.`, `${signed(b.tot)}${b.n ? ` aus ${b.n} ${b.n === 1 ? "Verkauf" : "Verkäufen"}` : ""}.`) }));
+    if (worst && worst.pl < 0) warn.push({ h: L(`Largest loss: ${worst.name}`, `Größter Verlust: ${worst.name}`), d: L(`${signed(worst.pl)} (${pp(worst.pct)})${worst.days != null ? ` after ${worst.days} days` : ""}.`, `${signed(worst.pl)} (${pp(worst.pct)})${worst.days != null ? ` nach ${worst.days} Tagen` : ""}.`) });
+    if (best && best.pl > 0) good.push({ h: L(`Best trade: ${best.name}`, `Bester Trade: ${best.name}`), d: L(`${signed(best.pl)} (${pp(best.pct)})${best.days != null ? ` in ${best.days} days` : ""}.`, `${signed(best.pl)} (${pp(best.pct)})${best.days != null ? ` in ${best.days} Tagen` : ""}.`) });
+    if (n >= 4 && w / n < 0.4) warn.push({ h: L("Low hit rate", "Niedrige Trefferquote"), d: L(`${w} of ${n} trades in profit.`, `${w} von ${n} Trades im Plus.`) });
+    else if (n >= 2 && w / n >= 0.5) good.push({ h: L("Hit rate", "Trefferquote"), d: L(`${w} of ${n} trades in profit.`, `${w} von ${n} Trades im Plus.`) });
+    const gross = P.wins.reduce((a, x) => a + x.pl, 0);
+    if (P.fees >= 300 && gross > 0 && P.fees / gross > 0.2) warn.push({ h: L("Fees", "Gebühren"), d: L(`${money(P.fees)} – ${Math.round(P.fees / gross * 100)} % of what the winners brought.`, `${money(P.fees)} – ${Math.round(P.fees / gross * 100)} % dessen, was die Gewinner gebracht haben.`) });
+    const lastBar = P.bars[P.bars.length - 1];
+    if (P.all && lastBar && P.bars.length > 1) (lastBar.pl >= 0 ? good : warn).push({ h: L(`${lastBar.long} so far`, `${lastBar.long} bisher`), d: `${signed(lastBar.pl)}.` });
+    if (P.all && P.led.open.length && P.led.unrealized > 0) good.push({ h: L("Open positions", "Offene Positionen"), d: L(`${signed(P.led.unrealized)} on paper in ${P.led.open.length} positions.`, `${signed(P.led.unrealized)} auf dem Papier in ${P.led.open.length} Positionen.`) });
+    return { ...P, spk: true, title: L("Play account analysis", "Spielkonto-Auswertung"), label, summary: SUM, alerts: { warn, good, info: [] }, running: false };
+  }
+  function spkPdf(mode) {
+    const top = state.stack[state.stack.length - 1], [k0, key0] = String(top.p || "all").split(":"), kind = ["month", "week"].includes(k0) && key0 ? k0 : "all", key = kind === "all" ? "" : key0;
+    let bytes;
+    try { bytes = repPdfBytes(spkPdfData(spkPerf(kind, key)), mode === "long", pdfTheme()); }
+    catch (e) { console.error(e); toast(L("Couldn't create the PDF", "PDF konnte nicht erstellt werden")); return; }
+    const name = `PFM-${L("play-account-analysis", "Spielkonto-Auswertung")}-${kind === "all" ? L("total", "gesamt") : key}${mode === "long" ? L("-detailed", "-ausfuehrlich") : L("-short", "-kurz")}.pdf`;
+    pdfShare(bytes, name);
+  }
+  /* The summary card in the play account and in Reports */
+  function spkPerfCard(where) {
+    if (!spk.data || !sCap()) return "";
+    const P = spkPerf("all", ""), good = P.pl >= 0, pts = P.pts.map((x) => x.pl);
+    return `<button class="card srcard" data-action="spr-open" data-arg="all"><span class="split"><span class="label">${where === "reports" ? L("AI play account", "KI-Spielkonto") : L("Analysis", "Auswertung")}</span><span class="hint">${L("Charts and trades ›", "Charts und Trades ›")}</span></span>
+      <span class="srbig ${good ? "pos" : "neg"}">${esc(signed(P.pl))} <small>${esc(sPctTxt(P.pct))}</small></span>
+      <span class="hint">${good ? L("In profit", "Im Plus") : L("In the red", "Im Minus")} ${L("since the start", "seit dem Start")} · ${L("realised", "realisiert")} ${esc(signed(P.realized))} · ${L("open", "offen")} ${esc(signed(P.led.unrealized))}</span>
+      ${pts.length > 2 ? `<span class="spkspark">${spkSpark(pts, good ? "var(--pos)" : "var(--neg)")}</span>` : ""}</button>`;
+  }
+
   /* ================= Marktbrief: the daily article for investors, to read or to listen to ================= */
   const mbItems = () => (mb.data && Array.isArray(mb.data.items) ? mb.data.items.filter((x) => x && x.date && x.title) : []);
   const mbLatest = () => mbItems()[0] || null;
@@ -5450,6 +5776,7 @@ function buildRecords(imp, existing, learned, today) {
     const head = `${backBar()}<div data-noi18n class="view repview"><h1 class="vtitle">${L("Reports", "Berichte")}</h1>
       <div class="seg five" role="group" aria-label="${L("Period", "Zeitraum")}">${REP_KINDS.map((k) => `<button type="button" data-action="rep-kind" data-arg="${k}" aria-pressed="${k === kind}">${esc(repKindName(k))}</button>`).join("")}</div>`;
     if (!first) return `${head}<div class="empty"><strong>${L("No reports yet", "Noch keine Berichte")}</strong><span>${L("As soon as you record transactions, PFM writes a report for every week, month, quarter, half-year and year.", "Sobald du Buchungen erfasst, schreibt PFM für jede Woche, jeden Monat, jedes Quartal, Halbjahr und Jahr einen Bericht.")}</span></div></div>`;
+    const spkCard2 = !(state.settings.hide && state.settings.hide.spk) && spkOn() ? spkPerfCard("reports") : "";
     const curK = repKeyOf(kind, t), done = repLatestDone(kind), keys = [];
     for (let k = done, j = 0; k && j < 60; k = repShift(kind, k, -1), j++) { if (repRange(kind, k).to < first) break; keys.push(k); }
     const shown = state.repMore ? keys : keys.slice(0, 12);
@@ -5467,6 +5794,7 @@ function buildRecords(imp, existing, learned, today) {
     const rows = shown.slice(1).map((k) => { const s = quick(k); return `<button class="row" data-action="rep-open" data-arg="${kind}:${k}"><span class="badge repbadge" aria-hidden="true">${esc(repLabel(kind, k, "tick"))}</span><span class="main"><span class="t1">${esc(repLabel(kind, k, "long"))}</span><span class="t2">${L("In", "Ein")} ${money(s.inc)} · ${L("out", "aus")} ${money(s.out)}</span></span><span class="val ${s.net >= 0 ? "pos" : "neg"}">${signed(s.net)}</span><span class="chev" aria-hidden="true">›</span></button>`; }).join("");
     return `${head}
       ${feat || `<p class="hint">${L("The first report is ready when the first period is over.", "Der erste Bericht ist fertig, sobald der erste Zeitraum vorbei ist.")}</p>`}
+      ${spkCard2}
       <section class="sec">${run}${rows}${keys.length > shown.length ? `<div class="btnrow" style="margin-top:12px"><button class="btn" data-action="rep-more">${L(`Show all ${keys.length}`, `Alle ${keys.length} zeigen`)}</button></div>` : ""}</section>
       <p class="hint">${L("A report is finished as soon as its period is over – new ones are marked “New”. Every report comes short or detailed and can be saved as a PDF.", "Ein Bericht ist fertig, sobald sein Zeitraum vorbei ist – neue sind mit „Neu“ markiert. Jeden Bericht gibt es kurz oder ausführlich, auch als PDF.")}</p>
     </div>`;
@@ -5594,10 +5922,13 @@ function buildRecords(imp, existing, learned, today) {
   function repPdfBytes(r, long, themeName) {
     const T = PDF_THEMES[themeName === "dark" ? "dark" : "light"], dark = T.name === "dark";
     const D = pdfDoc(), M = 52, CW = D.W - 2 * M, TOP = 92, BOT = D.H - 68;
-    const c = r.cur, p = r.hasPrev ? r.prev : null, ly = r.hasLy ? r.ly : null, A = repAlerts(r), SUM = repSummary(r), md = r.md;
+    const c = r.cur, p = r.hasPrev ? r.prev : null, ly = r.hasLy ? r.ly : null, A = r.spk ? r.alerts : repAlerts(r), SUM = r.spk ? r.summary : repSummary(r), md = r.md;
+    const docName = r.spk ? L("Play account analysis", "Spielkonto-Auswertung") : L("Personal financial report", "Persönlicher Finanzbericht");
+    const prepared = r.spk ? L("Prepared by PFM from the AI play account (checks and your own entries). Play money experiment – not investment or tax advice.", "Erstellt von PFM aus den Daten des KI-Spielkontos (Checks und deine Einträge). Spielgeld-Experiment – keine Anlage- oder Steuerberatung.")
+      : L("Prepared by PFM from the recorded transactions. For personal use only – not investment or tax advice.", "Erstellt von PFM auf Basis der erfassten Buchungen. Nur für den persönlichen Gebrauch – keine Anlage- oder Steuerberatung.");
     const created = dateFmt.format(new Date()), range = `${dayMonFmt.format(isoDate(r.R.from))} – ${dateFmt.format(isoDate(r.R.to))}`;
     const pc = repPrevCol(r.kind), lyc = L("Prev. year", "Vorjahr"), up = (s) => (T.upper ? String(s).toUpperCase() : String(s));
-    const order = r.outRows.filter((x) => x.cur > 0).map((x) => x.cat);
+    const order = (r.outRows || []).filter((x) => x.cur > 0).map((x) => x.cat);
     const catCol = (cat) => (T.palette ? (order.indexOf(cat) >= 0 ? T.palette[order.indexOf(cat) % T.palette.length] : T.faint) : colorOf(cat));
     const barCol = (cat) => (dark ? colorOf(cat) : T.acc);
     const tx = (x, y, s, font, size, color, o) => D.text(x, y, s, { font, size, color, ...(o || {}) });
@@ -5890,6 +6221,168 @@ function buildRecords(imp, existing, learned, today) {
       for (const t of notes) para(t, { size: 7, lh: 9.8, color: T.muted, after: 2 });
     };
 
+    /* ---------- Play account analysis (r.spk) ---------- */
+    function spkPages() {
+      const P = r, pp = (x) => (x == null ? "–" : `${x > 0.0005 ? "+" : x < -0.0005 ? "−" : "±"}${sN2.format(Math.abs(Math.round(x * 1000) / 10))} %`), tone = (v) => (v >= 0 ? T.pos : T.neg);
+      const n = P.trades.length, w = P.wins.length, dIso = (x) => dayMonFmt.format(isoDate(x));
+      /* key figures */
+      const figs = () => {
+        ensure(96);
+        const y0 = y, w4 = CW / 4;
+        D.line([[M, y0], [M + CW, y0]], { color: dark ? T.line : T.acc, lw: dark ? 0.6 : 1, cap: 0 });
+        const cols = [
+          [L("Profit / loss", "Gewinn / Verlust"), signed(P.pl), tone(P.pl), P.all ? L(`since ${dIso(P.first)}`, `seit ${dIso(P.first)}`) : L(`start ${money(P.sv)}`, `Start ${money(P.sv)}`)],
+          [L("Return", "Rendite"), pp(P.pct), tone(P.pl), `${L("depot", "Depot")} ${money(P.ev)}`],
+          [L("Realised", "Realisiert"), signed(P.realized), tone(P.realized), n ? L(`${n} sale${n === 1 ? "" : "s"}`, `${n} ${n === 1 ? "Verkauf" : "Verkäufe"}`) : L("no sale", "kein Verkauf")],
+          P.all ? [L("Open", "Offen"), signed(P.led.unrealized), tone(P.led.unrealized), L(`${P.led.open.length} positions`, `${P.led.open.length} Positionen`)] : [L("Hit rate", "Trefferquote"), n ? `${Math.round(w / n * 100)} %` : "–", T.ink, n ? L(`${w} of ${n} in profit`, `${w} von ${n} im Plus`) : L("no sale", "kein Verkauf")]];
+        cols.forEach(([lab, val, col, sub], i) => {
+          const x = M + i * w4 + (i ? 12 : 0), ww = w4 - (i ? 12 : 0) - 4;
+          if (i) D.line([[M + i * w4, y0 + 12], [M + i * w4, y0 + 74]], { color: T.hair, lw: 0.6, cap: 0 });
+          kick(x, y0 + 19, lab);
+          const fnt = dark ? "c" : "sr"; let size = dark ? 21 : 19; while (size > 11 && pdfW(val, size, fnt) > ww) size -= 0.5;
+          tx(x, y0 + 45, val, fnt, size, col);
+          tx(x, y0 + 62, pdfFit(sub, ww, 7.4, T.fB), T.fB, 7.4, T.muted);
+        });
+        y = y0 + 84; hair(M, y, M + CW); y += 20;
+      };
+      /* charts */
+      const tX = (pts, x, pw) => { const x0 = pts[0].x, x1 = pts[pts.length - 1].x; return (v) => x + (x1 > x0 ? (v - x0) / (x1 - x0) : 0.5) * pw; };
+      const dateTicks = (pts, X, yy, h) => { const a = pts[0], b = pts[pts.length - 1]; tx(X(a.x), yy + h - 2, dIso(a.date), T.fB, 6.4, T.muted); if (b.date !== a.date) tx(X(b.x), yy + h - 2, dIso(b.date), T.fB, 6.4, T.muted, { align: "right" }); };
+      const valueChart = (x, yy, ww, h) => {
+        const pts = P.pts, L0 = 52, B0 = 16, T0 = 8, pw = ww - L0 - 4, ph = h - B0 - T0; if (pts.length < 2) return;
+        const sc = spkScaleV(pts.map((q) => q.value).concat(pts.map((q) => q.cap))), Y = (v) => yy + T0 + ph - (v - sc.lo) / (sc.hi - sc.lo) * ph, X = tX(pts, x + L0, pw);
+        grid(x, yy, ww, ph, sc, L0, Y);
+        const base = yy + T0 + ph;
+        D.poly([[X(pts[0].x), base], ...pts.map((q) => [X(q.x), Y(q.value)]), [X(pts[pts.length - 1].x), base]], { fill: pdfMix(T.acc, T.bg, dark ? 0.86 : 0.9) });
+        const cap = []; pts.forEach((q, i) => { if (i) cap.push([X(q.x), Y(pts[i - 1].cap)]); cap.push([X(q.x), Y(q.cap)]); });
+        D.line(cap, { color: T.muted, lw: 0.9, dash: [2.4, 2] });
+        D.line(pts.map((q) => [X(q.x), Y(q.value)]), { color: T.acc, lw: 1.5 });
+        const lp = pts[pts.length - 1]; D.circle(X(lp.x), Y(lp.value), 2.5, { fill: T.acc });
+        dateTicks(pts, X, yy, h);
+      };
+      const plChart = (x, yy, ww, h) => {
+        const pts = P.pts, L0 = 52, B0 = 16, T0 = 8, pw = ww - L0 - 4, ph = h - B0 - T0; if (pts.length < 2) return;
+        const sc = repScale(pts.map((q) => q.pl)), Y = (v) => yy + T0 + ph - (v - sc.lo) / (sc.hi - sc.lo) * ph, X = tX(pts, x + L0, pw), y0 = Y(0);
+        grid(x, yy, ww, ph, sc, L0, Y);
+        const up = pdfMix(T.pos, T.bg, dark ? 0.72 : 0.8), dn = pdfMix(T.neg, T.bg, dark ? 0.72 : 0.8);
+        /* one filled shape per stretch above or below zero – no seams between segments */
+        let run = [[X(pts[0].x), y0], [X(pts[0].x), Y(pts[0].pl)]], sign = pts[0].pl >= 0;
+        for (let i = 1; i < pts.length; i++) {
+          const a = pts[i - 1], q = pts[i], ax = X(a.x), bx = X(q.x);
+          if ((q.pl >= 0) !== sign) { const k = a.pl / (a.pl - q.pl), cx = ax + (bx - ax) * k; run.push([cx, y0]); D.poly(run, { fill: sign ? up : dn }); run = [[cx, y0]]; sign = !sign; }
+          run.push([bx, Y(q.pl)]);
+        }
+        run.push([X(pts[pts.length - 1].x), y0]); D.poly(run, { fill: sign ? up : dn });
+        D.line(pts.map((q) => [X(q.x), Y(q.pl)]), { color: T.ink, lw: 1.2 });
+        const lp = pts[pts.length - 1]; D.circle(X(lp.x), Y(lp.pl), 2.5, { fill: tone(lp.pl) });
+        dateTicks(pts, X, yy, h);
+      };
+      const barsChart = (x, yy, ww, h) => {
+        const bars = P.bars, L0 = 46, B0 = 16, T0 = 6, pw = ww - L0 - 2, ph = h - B0 - T0, nn = Math.max(1, bars.length);
+        const sc = repScale(bars.map((b) => b.pl)), Y = (v) => yy + T0 + ph - (v - sc.lo) / (sc.hi - sc.lo) * ph, slot = pw / nn, bw = Math.max(3, Math.min(22, slot * 0.56)), stride = Math.ceil(nn / 7);
+        bars.forEach((b, i) => { if (b.cur) D.rect(x + L0 + slot * i + 1, yy + T0 - 4, slot - 2, ph + 8, { fill: T.panel }); });
+        grid(x, yy, ww, ph, sc, L0, Y);
+        bars.forEach((b, i) => { const cx = x + L0 + slot * (i + 0.5); vbar(cx - bw / 2, bw, Y(0), Y(b.pl), tone(b.pl)); if ((nn - 1 - i) % stride === 0) tx(cx, yy + h - 2, b.label, b.cur ? T.fBB : T.fB, 6.4, b.cur ? T.ink : T.muted, { align: "center" }); });
+      };
+      const potChart = (x, yy, ww, h) => {
+        const list = P.buckets.slice(0, 6), rowH = Math.min(22, (h - 6) / Math.max(1, list.length)), lab = 58, valW = 52, pw = ww - lab - valW - 6, mid = x + lab + pw / 2;
+        const mx = Math.max(1, ...list.map((b) => Math.abs(b.real + b.open)));
+        D.line([[mid, yy], [mid, yy + rowH * list.length]], { color: T.line, lw: 0.6, cap: 0 });
+        list.forEach((b, i) => {
+          const v = b.real + b.open, yv = yy + i * rowH, len = (Math.abs(v) / mx) * (pw / 2 - 2);
+          tx(x, yv + rowH / 2 + 3, pdfFit(b.name, lab - 6, 8, T.fB), T.fB, 8, T.ink);
+          D.rect(v >= 0 ? mid : mid - len, yv + rowH / 2 - 4, Math.max(0.8, len), 8, { fill: tone(v) });
+          tx(x + ww, yv + rowH / 2 + 3, signed(v), T.fBB, 8, tone(v), { align: "right" });
+        });
+      };
+      const chartObj = (t, draw, legend) => ({ t, draw, legend: legend || [] });
+      const valObj = chartObj(L("Depot value and money paid in", "Depotwert und eingezahltes Geld"), valueChart, [[L("Depot value", "Depotwert"), T.acc, "line"], [P.all ? L("Paid in", "Eingezahlt") : L("Start value + deposits", "Startwert + Einzahlungen"), T.muted, "dash"]]);
+      const plObj = chartObj(L("Profit and loss over time", "Gewinn und Verlust über die Zeit"), plChart, [[L("Profit", "Gewinn"), T.pos, "bar"], [L("Loss", "Verlust"), T.neg, "bar"]]);
+      const barObj = P.bars.filter((b) => b.pl).length > 1 ? chartObj(P.kind === "week" ? L("Week by week", "Woche für Woche") : L("Month by month", "Monat für Monat"), barsChart, [[L("Change without deposits", "Veränderung ohne Einzahlungen"), T.muted, "bar"]]) : null;
+      const potObj = P.buckets.length ? chartObj(L("By pot", "Nach Topf"), potChart, [[P.all ? L("realised + open", "realisiert + offen") : L("realised", "realisiert"), T.muted, "bar"]]) : null;
+      /* tables */
+      const tradeTable = (list) => {
+        const cols = [{ t: L("Sold", "Verkauft"), w: 54 }, { t: L("What", "Was"), w: 0 }, { t: L("Pot", "Topf"), w: 50 }, { t: L("Days", "Tage"), w: 30, r: 1 }, { t: L("Invested", "Einsatz"), w: 58, r: 1 }, { t: L("Back", "Zurück"), w: 58, r: 1 }, { t: L("Profit/loss", "G/V"), w: 56, r: 1 }, { t: "%", w: 44, r: 1 }];
+        cols[1].w = CW - cols.reduce((a, x) => a + x.w, 0);
+        table(cols, list.map((t) => [{ t: dIso(t.sellDate), color: T.muted }, `${t.name}${t.partial ? L(" (part)", " (Teil)") : ""}${t.ko ? L(" · KO", " · KO") : ""}`, { t: t.bucket, color: T.muted }, { t: t.days != null ? String(t.days) : "–", color: T.soft }, { t: money(t.basis), color: T.soft }, { t: money(t.proceeds), color: T.soft }, { t: signed(t.pl), b: 1, color: tone(t.pl) }, { t: pp(t.pct), color: tone(t.pl) }]));
+      };
+      const openTable = (list) => {
+        const cols = [{ t: L("Position", "Position"), w: 0 }, { t: L("Pot", "Topf"), w: 54 }, { t: L("Since", "Seit"), w: 46 }, { t: L("Invested", "Einsatz"), w: 62, r: 1 }, { t: L("Value", "Wert"), w: 62, r: 1 }, { t: L("Profit/loss", "G/V"), w: 58, r: 1 }, { t: "%", w: 44, r: 1 }];
+        cols[0].w = CW - cols.slice(1).reduce((a, x) => a + x.w, 0);
+        table(cols, list.map((t) => [t.name, { t: t.bucket, color: T.muted }, { t: dIso(t.since), color: T.muted }, { t: money(t.basis), color: T.soft }, { t: money(t.value), color: T.soft }, { t: signed(t.pl), b: 1, color: tone(t.pl) }, { t: pp(t.pct), color: tone(t.pl) }]));
+      };
+      const spkFine = () => {
+        ensure(long ? 92 : 70); y += 6; hair(M, y, M + CW); y += 14;
+        kick(M, y, L("Notes", "Erläuterungen")); y += 6;
+        [L("Profit/loss = depot value minus the money paid in; deposits never count as profit.", "Gewinn/Verlust = Depotwert minus eingezahltes Geld; Einzahlungen zählen nie als Gewinn."),
+          L("Realised = sale proceeds after fees minus the share of the cost including buying fees (average cost). Open = current value minus the cost of positions still held.", "Realisiert = Verkaufserlös nach Gebühren minus anteiliger Einstand inklusive Kaufgebühren (Durchschnittskosten). Offen = aktueller Wert minus Einstand der gehaltenen Positionen."),
+          L("Depot values come from the checks (trading days 7:30 and 18:12) and your own entries; prices of leveraged products are partly estimated.", "Die Depotwerte stammen aus den Checks (werktags 7:30 und 18:12) und deinen Einträgen; Kurse von Hebelprodukten sind teils geschätzt."),
+          prepared].forEach((t) => para(t, { size: 7, lh: 9.8, color: T.muted, after: 2 }));
+      };
+      const sortedTrades = P.trades.slice(), openSorted = P.all ? P.led.open.slice().sort((a, b) => b.pl - a.pl) : [];
+      /* --- page flow --- */
+      if (long) sec(L("Overview", "Überblick"), 300);
+      figs();
+      h2(L("Summary", "Zusammenfassung"), 60);
+      para(SUM.join(" "), dark ? { size: 9.8, lh: 14.6, color: T.soft, after: 12 } : { font: "sr", size: 10.8, lh: 15.8, color: T.ink, after: 12 });
+      h2(L("Assessment", "Einschätzung"), 90);
+      alertsBlock(long ? 5 : 3, long ? 4 : 3);
+      if (!long) {
+        if (P.pts.length > 1) twoCharts(valObj, plObj, 132);
+        if (barObj || potObj) twoCharts(barObj, potObj, 128);
+        if (sortedTrades.length) { h2(L("Closed trades", "Abgeschlossene Trades"), 70, `${L("realised", "realisiert")} ${signed(P.realized)}`); tradeTable(sortedTrades.slice(0, 6)); if (sortedTrades.length > 6) para(L(`+ ${sortedTrades.length - 6} more in the detailed report.`, `+ ${sortedTrades.length - 6} weitere im ausführlichen Bericht.`), { size: 7.6, color: T.muted }); }
+        if (openSorted.length) { h2(L("Open positions", "Offene Positionen"), 60, `${L("open", "offen")} ${signed(P.led.unrealized)}`); openTable(openSorted.slice(0, 5)); }
+        spkFine();
+        return;
+      }
+      if (P.pts.length > 1) {
+        sec(L("Development", "Entwicklung"), 240);
+        h2(valObj.t, 200); { const y0 = y; valueChart(M, y0, CW, 190); legend(M, y0 + 206, valObj.legend); y = y0 + 222; }
+        h2(plObj.t, 180); { const y0 = y; plChart(M, y0, CW, 160); legend(M, y0 + 176, plObj.legend); y = y0 + 192; }
+        h2(L("Every check", "Jeder Check"), 80);
+        const rows = []; let prevV = null;
+        for (const q of P.pts) { rows.push([{ t: q.now ? L("now", "jetzt") : `${dIso(q.date)}${q.id && q.id.endsWith("abend") ? L(" evening", " abends") : ""}`, color: T.muted }, { t: money(q.value), b: 1 }, { t: money(q.cap), color: T.soft }, { t: signed(q.pl), color: tone(q.pl) }, prevV == null ? { t: "–", color: T.faint } : { t: signed(q.value - prevV), color: q.value - prevV >= 0 ? T.pos : T.neg }]); prevV = q.value; }
+        const cols = [{ t: L("Check", "Check"), w: 0 }, { t: L("Depot value", "Depotwert"), w: 84, r: 1 }, { t: P.all ? L("Paid in", "Eingezahlt") : L("Baseline", "Basis"), w: 84, r: 1 }, { t: L("Profit/loss", "G/V"), w: 76, r: 1 }, { t: L("Change", "Veränderung"), w: 76, r: 1 }];
+        cols[0].w = CW - cols.slice(1).reduce((a, x) => a + x.w, 0);
+        table(cols, rows.slice(-45));
+        if (rows.length > 45) para(L(`Only the last 45 of ${rows.length} checks are shown.`, `Gezeigt werden die letzten 45 von ${rows.length} Checks.`), { size: 7.6, color: T.muted });
+      }
+      sec(L("Trades", "Trades"), 160);
+      if (n) {
+        const avgW = w ? Math.round(P.wins.reduce((a, x) => a + x.pl, 0) / w) : 0, lN = P.losses.length, avgL = lN ? Math.round(P.losses.reduce((a, x) => a + x.pl, 0) / lN) : 0;
+        const sumW = P.wins.reduce((a, x) => a + x.pl, 0), sumL = -P.losses.reduce((a, x) => a + x.pl, 0), days = P.trades.filter((t) => t.days != null);
+        para(L(`${w} of ${n} closed trades in profit (hit rate ${Math.round(w / n * 100)} %). Average win ${signed(avgW)}, average loss ${signed(avgL)}${sumL > 0 ? `; every euro lost came back as ${sN2.format(Math.round(sumW / sumL * 100) / 100)} € won` : ""}.${days.length ? ` Average holding time ${Math.round(days.reduce((a, t) => a + t.days, 0) / days.length)} days.` : ""}`,
+          `${w} von ${n} abgeschlossenen Trades im Plus (Trefferquote ${Math.round(w / n * 100)} %). Ø Gewinn ${signed(avgW)}, Ø Verlust ${signed(avgL)}${sumL > 0 ? `; pro verlorenem Euro kamen ${sN2.format(Math.round(sumW / sumL * 100) / 100)} € Gewinn zurück` : ""}.${days.length ? ` Ø Haltedauer ${Math.round(days.reduce((a, t) => a + t.days, 0) / days.length)} Tage.` : ""}`), dark ? { size: 9.4, lh: 14, color: T.soft, after: 10 } : { font: "sr", size: 10.2, lh: 15, color: T.ink, after: 10 });
+        h2(L("Closed trades", "Abgeschlossene Trades"), 70, `${L("realised", "realisiert")} ${signed(P.realized)}`); tradeTable(sortedTrades);
+      } else para(L("No sale in this period.", "In diesem Zeitraum wurde nichts verkauft."), { size: 10, color: T.ink });
+      if (openSorted.length) { h2(L("Open positions", "Offene Positionen"), 60, `${L("open", "offen")} ${signed(P.led.unrealized)}`); openTable(openSorted); }
+      if (barObj || potObj) {
+        sec(L("Pots and periods", "Töpfe und Zeiträume"), 220);
+        twoCharts(barObj, potObj, 140);
+        if (P.buckets.length) {
+          h2(L("By pot", "Nach Topf"), 70);
+          const cols = [{ t: L("Pot", "Topf"), w: 0 }, { t: L("Realised", "Realisiert"), w: 76, r: 1 }];
+          if (P.all) cols.push({ t: L("Open", "Offen"), w: 76, r: 1 });
+          cols.push({ t: L("Total", "Gesamt"), w: 76, r: 1 }, { t: L("Sales", "Verkäufe"), w: 52, r: 1 }, { t: L("Hit rate", "Treffer"), w: 52, r: 1 });
+          cols[0].w = CW - cols.slice(1).reduce((a, x) => a + x.w, 0);
+          table(cols, P.buckets.map((b) => { const tr = P.trades.filter((t) => t.bucket === b.name), ww = tr.filter((t) => t.pl > 0).length, row = [b.name, { t: signed(b.real), color: tone(b.real) }]; if (P.all) row.push({ t: signed(b.open), color: tone(b.open) }); row.push({ t: signed(b.real + b.open), b: 1, color: tone(b.real + b.open) }, { t: String(b.n), color: T.soft }, { t: tr.length ? `${Math.round(ww / tr.length * 100)} %` : "–", color: T.soft }); return row; }));
+        }
+        if (P.bars.length) {
+          h2(P.kind === "week" ? L("Week by week", "Woche für Woche") : L("Month by month", "Monat für Monat"), 70);
+          const cols = [{ t: P.kind === "week" ? L("Week", "Woche") : L("Month", "Monat"), w: 0 }, { t: L("Profit/loss", "G/V"), w: 84, r: 1 }, { t: L("Deposits", "Einzahlungen"), w: 84, r: 1 }, { t: L("Depot at the end", "Depot am Ende"), w: 96, r: 1 }];
+          cols[0].w = CW - cols.slice(1).reduce((a, x) => a + x.w, 0);
+          table(cols, P.bars.slice().reverse().map((b) => [{ t: b.long || b.label, b: b.cur ? 1 : 0 }, { t: signed(b.pl), b: 1, color: tone(b.pl) }, { t: b.dep ? money(b.dep) : "–", color: T.soft }, { t: money(b.ev), color: T.soft }]));
+        }
+      }
+      if (P.cap.length) {
+        sec(L("Money paid in", "Einzahlungen"), 90);
+        const cols = [{ t: L("Date", "Datum"), w: 80 }, { t: L("Note", "Notiz"), w: 0 }, { t: L("Amount", "Betrag"), w: 90, r: 1 }];
+        cols[1].w = CW - 170;
+        table(cols, P.cap.map((x) => [{ t: dateFmt.format(isoDate(x.date)), color: T.muted }, `${x.note || ""}${x.local ? L(" (waiting for the check)", " (wartet auf den Check)") : ""}`, { t: money(x.cents), b: 1 }]).concat([{ cells: [L("Total", "Summe"), "", money(P.cap.reduce((a, x) => a + x.cents, 0))], bold: true }]));
+      }
+      spkFine();
+    }
+
     /* ---------- Pages ---------- */
     if (long) { D.page(); coverIdx = 0; }
     newPage();
@@ -5900,7 +6393,8 @@ function buildRecords(imp, existing, learned, today) {
       tx(M, y + 54, `${range} · ${L("created", "erstellt am")} ${created}`, T.fB, 8.4, T.muted);
       y += 78;
     }
-    if (!c.n && !c.list.length) {
+    if (r.spk) spkPages();
+    else if (!c.n && !c.list.length) {
       if (long) sec(L("Overview", "Überblick"), 60);
       para(L("No transactions were recorded in this period.", "In diesem Zeitraum wurden keine Buchungen erfasst."), { size: 11, color: T.ink });
     } else {
@@ -6070,7 +6564,7 @@ function buildRecords(imp, existing, learned, today) {
       let size = dark ? 62 : 52; while (size > 26 && pdfW(main, size, f) > CW) size -= 2;
       tx(M, cy + size * 0.78, main, f, size, T.ink, { track: dark ? 0.4 : 0 });
       cy += size * 0.78 + 30;
-      tx(M, cy, L("Personal financial report", "Persönlicher Finanzbericht"), dark ? "cs" : "si", dark ? 15 : 16, T.soft); cy += 24;
+      tx(M, cy, docName, dark ? "cs" : "si", dark ? 15 : 16, T.soft); cy += 24;
       tx(M, cy, `${L("Period", "Zeitraum")}  ${range}`, T.fB, 9, T.muted); cy += 14;
       tx(M, cy, `${L("Created on", "Erstellt am")}  ${created}${r.running ? ` · ${L("interim report up to", "Zwischenstand bis")} ${dateFmt.format(isoDate(r.upto))}` : ""}`, T.fB, 9, T.muted);
       cy = 540;
@@ -6086,7 +6580,7 @@ function buildRecords(imp, existing, learned, today) {
       }
       hair(M, cy, M + CW, T.hair, 0.5);
       hair(M, D.H - 72, M + CW);
-      tx(M, D.H - 58, L("Prepared by PFM from the recorded transactions. For personal use only – not investment or tax advice.", "Erstellt von PFM auf Basis der erfassten Buchungen. Nur für den persönlichen Gebrauch – keine Anlage- oder Steuerberatung."), T.fB, 7.4, T.faint);
+      tx(M, D.H - 58, prepared, T.fB, 7.4, T.faint);
     }
     /* ---------- Footer on every page except the cover ---------- */
     const n = D.pages.length;
@@ -6094,7 +6588,7 @@ function buildRecords(imp, existing, learned, today) {
       if (i === coverIdx) return;
       D.use(i);
       hair(M, D.H - 48, M + CW);
-      tx(M, D.H - 35, `${L("Confidential", "Vertraulich")} · ${L("Personal financial report", "Persönlicher Finanzbericht")} · ${L("created", "erstellt am")} ${created}`, T.fB, 6.8, T.faint);
+      tx(M, D.H - 35, `${L("Confidential", "Vertraulich")} · ${docName} · ${L("created", "erstellt am")} ${created}`, T.fB, 6.8, T.faint);
       tx(M + CW, D.H - 35, L(`Page ${i + 1} of ${n}`, `Seite ${i + 1} von ${n}`), T.fB, 6.8, T.muted, { align: "right" });
     });
     return D.bytes(`${r.title} ${r.label}`);
@@ -6121,7 +6615,7 @@ function buildRecords(imp, existing, learned, today) {
     pdfShare(bytes, name);
   }
   VIEW_LABEL.reports = L("Reports", "Berichte"); VIEW_LABEL.report = L("Report", "Bericht"); VIEW_LABEL.hub = L("Overview", "Übersicht"); VIEW_LABEL.manage = L("More", "Mehr");
-  const VIEWS = { reports: viewReports, report: viewReport, spielkonto: viewSpielkonto, marktbrief: viewMarktbrief, help: viewHelp, theory: viewTheory, hub: viewHub, cashflow: viewHome, cat: viewCat, budgets: viewBudgets, list: viewList, project: viewProject, data: viewData, import: viewImport, fixed: viewFixed, calc: viewHome, balance: viewBalance, trash: viewTrash, categories: viewCategories, search: viewSearch, tax: viewTax, plan: viewPlan, manage: viewManage, sync: viewSync };
+  const VIEWS = { reports: viewReports, report: viewReport, spielkonto: viewSpielkonto, marktbrief: viewMarktbrief, spkrep: viewSpkRep, help: viewHelp, theory: viewTheory, hub: viewHub, cashflow: viewHome, cat: viewCat, budgets: viewBudgets, list: viewList, project: viewProject, data: viewData, import: viewImport, fixed: viewFixed, calc: viewHome, balance: viewBalance, trash: viewTrash, categories: viewCategories, search: viewSearch, tax: viewTax, plan: viewPlan, manage: viewManage, sync: viewSync };
 
   function render() {
     const top = state.stack[state.stack.length - 1], root = $("view");
@@ -6282,6 +6776,9 @@ function buildRecords(imp, existing, learned, today) {
       case "spk-sold": spk.man = { mode: "sell", key: arg }; spk.mt = {}; render(); { const i = document.querySelector("form.spkman [name=price]"); if (i) i.focus(); } break;
       case "spk-mcancel": spk.man = null; spk.mt = {}; render(); break;
       case "mb-open": go("marktbrief", arg); break;
+      case "spr-pdf": spkPdf(arg); break;
+      case "spr-open": { const top = state.stack[state.stack.length - 1]; if (top.v === "spkrep") { top.p = arg; render(); window.scrollTo(0, 0); } else go("spkrep", arg); break; }
+      case "spr-kind": { const top = state.stack[state.stack.length - 1]; top.p = arg === "all" ? "all" : `${arg}:${repKeyOf(arg, todayISO())}`; render(); window.scrollTo(0, 0); break; }
       case "pod-play": podPlay(arg); break;
       case "spk-exec": spk.openForm = arg; spk.typed = {}; spk.armed = null; render(); { const i = document.querySelector("form.spkexec input"); if (i) i.focus(); } break;
       case "spk-cancel": spk.openForm = null; spk.typed = {}; render(); break;
