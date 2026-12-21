@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Personal Finance Management</title>
+<title>PFM – Personal Finance Manager</title>
 <meta name="theme-color" content="#070B0B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@ img { max-width: 100%; }
 </style>
 <script>
 window.PFM_STANDALONE = true;
-window.PFM_VERSION = "1.17.0";
+window.PFM_VERSION = "1.18.0";
 try { document.documentElement.lang = localStorage.getItem("pfm.lang") === "de" ? "de" : "en"; } catch (e) { /* stays en */ }
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
@@ -1163,6 +1163,51 @@ button:focus-visible, input:focus-visible, select:focus-visible, label:focus-wit
   .heroval { font-size: 40px; } .heroval .dec { font-size: 22px; }
   .vtitle { font-size: 27px; }
 }
+
+/* ===== 1.18: brand claim, accent as eye-catcher (60-30-10), calm top edge ===== */
+.splash-claim { margin-top: 12px; font-family: var(--f-display); font-weight: 650; font-size: clamp(15px, 4.4vw, 20px); letter-spacing: -0.005em; color: var(--accent); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand .claim { font-family: var(--f-display); font-weight: 650; font-size: 14px; color: var(--accent); letter-spacing: -0.005em; }
+/* Top edge: no haze, more air under the status bar, and a solid strip so scrolled content never runs into the clock */
+.app { background: var(--bg); }
+.app { padding-top: 26px; }
+.hubmode .app { padding-top: 28px; }
+html::before { content: ""; position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); pointer-events: none; }
+.story .st-bar { top: env(safe-area-inset-top, 0px); }
+/* Accent = amber for the one main action on a screen; teal stays for everything else you can tap */
+.addbig { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 28px rgba(242, 170, 48, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.fab { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(242, 170, 48, 0.32); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgba(242, 170, 48, 0.2); }
+.hsave { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.mbbig, .podbtn.big { background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgba(242, 170, 48, 0.28); }
+.fx-missing .fxact, .fx-pending .fxact { background: var(--accent); color: var(--accent-ink); }
+@media (hover: hover) and (pointer: fine) { .btn.primary:hover, .addbig:hover { background: #F7B84A; } }
+/* 30 %: the main colour's dark and light shades carry the big surfaces and their labels */
+.accounts, .monthcard, .fxcard { background: linear-gradient(150deg, rgba(14, 68, 64, 0.85), rgba(16, 20, 20, 1) 72%); border-color: rgba(36, 178, 167, 0.22); }
+.accounts { border: 1px solid rgba(36, 178, 167, 0.22); border-radius: 22px; padding: 18px 14px 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 28px rgba(0, 0, 0, 0.32); }
+.accounts .label, .monthcard .label, .fxcard .label { color: var(--light); }
+.acc { background: rgba(7, 11, 11, 0.45); border-color: rgba(144, 208, 202, 0.12); }
+.fxcard.warn { border-color: rgba(242, 170, 48, 0.4); }
+
+/* 1.18: report calendar – tap a day */
+button.cal-d { border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.cal-d:active { transform: scale(0.92) !important; transition-duration: 0.08s !important; }
+.cal-d.sel { box-shadow: inset 0 0 0 2px var(--ink) !important; }
+.cal-panel { height: 0; overflow: hidden; transition: height 0.36s var(--ease); }
+.cal-panel.open { margin-top: 4px; }
+.calp { border-radius: 16px; background: var(--surface); border: 1px solid rgba(144, 208, 202, 0.14); padding: 12px 12px 6px; display: flex; flex-direction: column; gap: 10px; }
+.calp-h { display: grid; grid-template-columns: minmax(0, 1fr) auto 32px; gap: 10px; align-items: center; }
+.calp-h span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.calp-h b { font-weight: 650; } .calp-h small { color: var(--muted); font-size: 13px; }
+.calp-sum { font-size: 18px; color: var(--neg); }
+.calp-x { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--raised); color: var(--soft); font-size: 18px; line-height: 1; }
+.calp-bar { display: flex; gap: 3px; height: 8px; border-radius: 999px; overflow: hidden; }
+.calp-bar i { display: block; min-width: 4px; }
+.calp-cats { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--soft); }
+.calp-cats span { display: inline-flex; align-items: center; gap: 6px; } .calp-cats i { width: 8px; height: 8px; border-radius: 3px; } .calp-cats b { font-weight: 600; color: var(--ink); }
+.calp-list .row { padding-inline: 2px; } .calp-list .row:last-child { border-bottom: 0; }
+.calp .hint { margin: 0 0 8px; }
+@media (prefers-reduced-motion: reduce) { .cal-panel { transition: none; } }
 </style>
 
 <div class="app" id="app"><main class="view" id="view"></main></div>
@@ -1484,7 +1529,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, label:focus-wit
   <img src="splash.jpg" alt="">
   <div class="splash-top">
     <span class="splash-wm" aria-label="PFM">P<b>F</b>M</span>
-    <span class="splash-name">Personal Finance Management</span>
+    <span class="splash-name">Personal Finance Manager</span>
+    <span class="splash-claim">Plan For More</span>
   </div>
   <div class="splash-bottom" id="splashBottom">
     <p class="quote" id="splashQuote"><span>Beware of little expenses;</span><span>a small leak will sink a great ship.</span><small>Benjamin Franklin</small></p>
@@ -3702,7 +3748,7 @@ function buildRecords(imp, existing, learned, today) {
     const pd = state.settings.plan.items.length ? planData() : null, txs = taxCalc(String(y));
     return `
       <header class="hubhead">
-        <div class="brand"><h1 class="wordmark">P<b>F</b>M</h1><span class="label">Personal Finance Management</span></div>
+        <div class="brand"><h1 class="wordmark">P<b>F</b>M</h1><span class="label">Personal Finance Manager</span><span class="claim" data-noi18n>Plan For More</span></div>
         <div class="hubright">${STANDALONE ? `<button class="sync" data-mode="${syncMode}" data-action="nav" data-arg="sync" aria-label="Sync status: ${esc(syncText)}">${esc(syncText)}</button>` : `<span class="sync" data-mode="${syncMode}">${esc(syncText)}</span>`}</div>
       </header>
       <button class="addbig" data-action="add"><span aria-hidden="true">+</span>Add transaction</button>
@@ -6223,11 +6269,12 @@ function buildRecords(imp, existing, learned, today) {
         const mx = Math.max(1, ...seen), lead = (isoDate(r.R.from).getDay() + 6) % 7, wd = Array.from({ length: 7 }, (_, k) => new Intl.DateTimeFormat(LOC, { weekday: "narrow" }).format(isoDate(addDays("2026-01-05", k))));
         const cells = Array.from({ length: kind === "month" ? lead : 0 }, () => `<i class="cal-x"></i>`).concat(days.map((v, i) => {
           const fut = i >= r.elapsed, lv = v > 0 ? Math.max(0.14, Math.sqrt(v / mx)) : 0, dn = Number(addDays(r.R.from, i).slice(8));
-          return `<span class="cal-d${fut ? " fut" : v <= 0 ? " zero" : ""}${i === mxI && v > 0 ? " top" : ""}" style="--lv:${lv.toFixed(2)}" title="${esc(dayFmt.format(isoDate(addDays(r.R.from, i))))}: ${money(Math.max(0, v))}"><small>${dn}</small>${!fut && v > 0 ? `<b>${Math.round(v / 100)}</b>` : ""}</span>`;
+          const di = addDays(r.R.from, i), cls = `cal-d${fut ? " fut" : v <= 0 ? " zero" : ""}${i === mxI && v > 0 ? " top" : ""}`, inner = `<small>${dn}</small>${!fut && v > 0 ? `<b>${Math.round(v / 100)}</b>` : ""}`;
+          return fut ? `<span class="${cls}" style="--lv:0">${inner}</span>` : `<button type="button" class="${cls}" style="--lv:${lv.toFixed(2)}" data-action="cal-day" data-arg="${di}" aria-label="${esc(dayFmt.format(isoDate(di)))}: ${money(Math.max(0, v))}">${inner}</button>`;
         }));
         S.push(stScene("sc-cal", "", `<span class="st-kick rv">${L("Day by day", "Tag für Tag")}</span><h2 class="st-h rv d1">${kind === "month" ? L("Your month in days.", "Dein Monat in Tagen.") : L("Your week.", "Deine Woche.")}</h2>
-          <div class="cal rv d2${kind === "week" ? " wk" : ""}"><div class="cal-h">${wd.map((x) => `<span>${esc(x)}</span>`).join("")}</div><div class="cal-g">${cells.join("")}</div></div>
-          <p class="st-p rv d2">${L(`${zero} ${zero === 1 ? "day" : "days"} without spending`, `${zero} ${zero === 1 ? "Tag" : "Tage"} ohne Ausgaben`)}${mxI >= 0 && seen[mxI] > 0 ? L(` · most expensive: ${dayFmt.format(isoDate(addDays(r.R.from, mxI)))} with ${money(seen[mxI])}`, ` · teuerster Tag: ${dayFmt.format(isoDate(addDays(r.R.from, mxI)))} mit ${money(seen[mxI])}`) : ""}. ${L("Amounts in whole euros.", "Beträge in ganzen Euro.")}</p>`));
+          <div class="cal rv d2${kind === "week" ? " wk" : ""}"><div class="cal-h">${wd.map((x) => `<span>${esc(x)}</span>`).join("")}</div><div class="cal-g">${cells.join("")}</div><div class="cal-panel" data-noi18n aria-live="polite"></div></div>
+          <p class="st-p rv d2">${L(`${zero} ${zero === 1 ? "day" : "days"} without spending`, `${zero} ${zero === 1 ? "Tag" : "Tage"} ohne Ausgaben`)}${mxI >= 0 && seen[mxI] > 0 ? L(` · most expensive: ${dayFmt.format(isoDate(addDays(r.R.from, mxI)))} with ${money(seen[mxI])}`, ` · teuerster Tag: ${dayFmt.format(isoDate(addDays(r.R.from, mxI)))} mit ${money(seen[mxI])}`) : ""}. ${L("Amounts in whole euros – tap a day to see what you spent on.", "Beträge in ganzen Euro – tippe auf einen Tag, um zu sehen, wofür.")}</p>`));
       } else {
         const sum = new Array(7).fill(0), cnt = new Array(7).fill(0);
         seen.forEach((v, i) => { const k = (isoDate(addDays(r.R.from, i)).getDay() + 6) % 7; sum[k] += Math.max(0, v); cnt[k]++; });
@@ -7168,6 +7215,28 @@ function buildRecords(imp, existing, learned, today) {
   VIEW_LABEL.reports = L("Reports", "Berichte"); VIEW_LABEL.report = L("Report", "Bericht"); VIEW_LABEL.hub = L("Overview", "Übersicht"); VIEW_LABEL.manage = L("More", "Mehr");
   const VIEWS = { reports: viewReports, report: viewReport, spielkonto: viewSpielkonto, marktbrief: viewMarktbrief, spkrep: viewSpkRep, help: viewHelp, theory: viewTheory, hub: viewHub, cashflow: viewHome, cat: viewCat, budgets: viewBudgets, list: viewList, project: viewProject, data: viewData, import: viewImport, fixed: viewFixed, calc: viewHome, balance: viewBalance, trash: viewTrash, categories: viewCategories, search: viewSearch, tax: viewTax, plan: viewPlan, manage: viewManage, sync: viewSync };
 
+  /* 1.18: tap a day in the report calendar – a small panel opens under the calendar with what the money went on */
+  function calDay(cell, d) {
+    const cal = cell && cell.closest(".cal"); if (!cal) return;
+    const panel = cal.querySelector(".cal-panel"), cur = cal.querySelector(".cal-d.sel");
+    if (cur) cur.classList.remove("sel");
+    if (!d || (cur === cell && panel.classList.contains("open"))) { panel.classList.remove("open"); panel.style.height = "0px"; return; }
+    cell.classList.add("sel"); haptic("select");
+    const list = state.entries.filter((e) => e.date === d && !e.virtualAsset && (e.type === "aus" || isRefund(e))).sort((x, y) => (y.type === "aus" ? y.cents : -y.cents) - (x.type === "aus" ? x.cents : -x.cents));
+    const inc = state.entries.filter((e) => e.date === d && e.type === "ein" && !isRefund(e));
+    const sum = list.reduce((a, e) => a + (e.type === "aus" ? e.cents : -e.cents), 0);
+    const byCat = {}; for (const e of list) if (e.type === "aus") byCat[e.cat] = (byCat[e.cat] || 0) + e.cents;
+    const cats = Object.entries(byCat).sort((x, y) => y[1] - x[1]);
+    const wd = new Intl.DateTimeFormat(LOC, { weekday: "long", day: "numeric", month: "long" }).format(isoDate(d));
+    panel.innerHTML = `<div class="calp">
+      <div class="calp-h"><span><b>${esc(wd)}</b><small>${list.length ? `${list.length} ${list.length === 1 ? L("expense", "Ausgabe") : L("expenses", "Ausgaben")}` : L("No spending", "Keine Ausgaben")}${inc.length ? ` · ${L("income", "Einnahmen")} +${money(inc.reduce((a, e) => a + e.cents, 0))}` : ""}</small></span><b class="calp-sum tn">${sum > 0 ? "−" : ""}${money(Math.abs(sum))}</b><button type="button" class="calp-x" data-action="cal-close" aria-label="${L("Close", "Schließen")}">×</button></div>
+      ${cats.length > 1 ? `<div class="calp-bar" aria-hidden="true">${cats.map(([c, v]) => `<i style="flex:${v} 1 0;background:${colorOf(c)}"></i>`).join("")}</div><div class="calp-cats">${cats.map(([c, v]) => `<span><i style="background:${colorOf(c)}"></i>${esc(TR(c))} <b class="tn">${money(v)}</b></span>`).join("")}</div>` : ""}
+      ${list.length ? `<div class="calp-list">${list.map((e) => { const back = isRefund(e); return `<button type="button" class="row nochev" data-action="entry" data-arg="${esc(e.id)}">${badge(e.cat)}<span class="main"><span class="t1">${esc(e.note || TR(e.cat))}${e.recurring ? `<span class="tag">${L("Fixed", "Fix")}</span>` : ""}</span><span class="t2">${esc(TR(e.cat))}${back ? L(" (money back)", " (Erstattung)") : ""} · ${esc(e.account)}</span></span><span class="val ${back ? "pos" : "neg"}">${back ? "+" : "−"}${money(e.cents)}</span></button>`; }).join("")}</div>` : `<p class="hint">${L("Nothing spent – a day that counts for your savings.", "Nichts ausgegeben – ein Tag, der für deine Sparquote zählt.")}</p>`}
+    </div>`;
+    panel.classList.add("open");
+    panel.style.height = `${panel.firstElementChild.scrollHeight}px`;
+    setTimeout(() => { if (panel.classList.contains("open")) { panel.style.height = "auto"; const r = panel.getBoundingClientRect(); if (r.bottom > innerHeight - 90) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 110, r.top - 120), behavior: REDUCED.matches ? "auto" : "smooth" }); } }, 380);
+  }
   /* ---------- 1.17: haptics, press states, reveal on scroll ---------- */
   const HAPTIC_KEY = "pfm.haptics";
   let hapOn = (() => { try { return localStorage.getItem(HAPTIC_KEY) !== "0"; } catch { return true; } })(), hapLast = 0;
@@ -7312,6 +7381,8 @@ function buildRecords(imp, existing, learned, today) {
       }
       case "nav": if (arg === "calc") { state.basis = "calc"; go("cashflow"); break; } if (arg === "cashflow") state.basis = "paid"; if (arg === "import" && state.imp && (state.imp.done || state.imp.error)) state.imp = null; go(arg); break;
       case "cat": go("cat", arg); break;
+      case "cal-day": calDay(a, arg); break;
+      case "cal-close": { const cal = a.closest(".cal"); if (cal) calDay(cal.querySelector(".cal-d.sel"), null); break; }
       case "haptics": hapOn = !hapOn; try { localStorage.setItem(HAPTIC_KEY, hapOn ? "1" : "0"); } catch { /* ignore */ } if (hapOn) haptic("success"); render(); break;
       case "mb-font": { const v = Math.max(0, Math.min(2, mbFs() + Number(arg))); try { localStorage.setItem(MB_FS, String(v)); } catch { /* ignore */ } const art = document.querySelector(".mbview"); if (art) { art.classList.remove("fs0", "fs1", "fs2"); art.classList.add(`fs${v}`); } break; }
       case "mb-tx": state.mbTx = !state.mbTx; render(); break;
