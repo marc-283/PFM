@@ -20,7 +20,7 @@ img { max-width: 100%; }
 </style>
 <script>
 window.PFM_STANDALONE = true;
-window.PFM_VERSION = "1.18.0";
+window.PFM_VERSION = "1.19.0";
 try { document.documentElement.lang = localStorage.getItem("pfm.lang") === "de" ? "de" : "en"; } catch (e) { /* stays en */ }
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
@@ -35,8 +35,8 @@ if ("serviceWorker" in navigator) addEventListener("load", () => navigator.servi
   --main-ink: #03201D;
   --light: #90D0CA;
   --dark: #0E4440;
-  --accent: #F2AA30;
-  --accent-ink: #2B1A00;
+  --accent: #FF9F00;
+  --accent-ink: #2B1400;
   --bg: #070B0B;
   --surface: #101414;
   --raised: #1A201F;
@@ -48,7 +48,7 @@ if ("serviceWorker" in navigator) addEventListener("load", () => navigator.servi
   --faint: #566160;
   --pos: #30D158;
   --neg: #FF4F45;
-  --warn: #F2AA30;
+  --warn: #FF9F00;
   --f-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
   --f-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -1016,7 +1016,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, label:focus-wit
 }
 /* 1.17: fixed-cost check */
 .fxcard { border: 1px solid var(--hair); border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0) 46%), var(--surface); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 10px 28px rgba(0, 0, 0, 0.32); padding: 4px 12px 6px; display: flex; flex-direction: column; }
-.fxcard.warn { border-color: rgba(242, 170, 48, 0.35); }
+.fxcard.warn { border-color: rgba(255, 159, 0, 0.35); }
 .fxhead { all: unset; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: baseline; padding: 12px 4px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 14px; transition: transform 0.28s var(--spring); }
 .fxhead:active { transform: scale(0.985); }
 .fxhead .tile-s { grid-column: 1 / -1; }
@@ -1037,7 +1037,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, label:focus-wit
 .fxpill.ok { color: var(--main-hi); background: rgba(36, 178, 167, 0.14); }
 .fxpill.due { color: var(--muted); background: rgba(144, 208, 202, 0.08); }
 .fxpill.attn { color: var(--light); background: rgba(144, 208, 202, 0.14); }
-.fxpill.miss { color: var(--accent); background: rgba(242, 170, 48, 0.15); }
+.fxpill.miss { color: var(--accent); background: rgba(255, 159, 0, 0.15); }
 .fxact { border: 0; border-radius: 999px; background: var(--main); color: var(--main-ink); font: inherit; font-size: 13px; font-weight: 650; padding: 6px 12px; min-height: 32px; white-space: nowrap; }
 .fx-unlinked .fxact { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .recongap { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); }
@@ -1175,19 +1175,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, label:focus-wit
 html::before { content: ""; position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); pointer-events: none; }
 .story .st-bar { top: env(safe-area-inset-top, 0px); }
 /* Accent = amber for the one main action on a screen; teal stays for everything else you can tap */
-.addbig { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 28px rgba(242, 170, 48, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
-.fab { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(242, 170, 48, 0.32); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgba(242, 170, 48, 0.2); }
+.addbig { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 28px rgba(255, 159, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.fab { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(255, 159, 0, 0.32); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgba(255, 159, 0, 0.2); }
 .hsave { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.mbbig, .podbtn.big { background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgba(242, 170, 48, 0.28); }
+.mbbig, .podbtn.big { background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgba(255, 159, 0, 0.28); }
 .fx-missing .fxact, .fx-pending .fxact { background: var(--accent); color: var(--accent-ink); }
-@media (hover: hover) and (pointer: fine) { .btn.primary:hover, .addbig:hover { background: #F7B84A; } }
+@media (hover: hover) and (pointer: fine) { .btn.primary:hover, .addbig:hover { background: #FFB233; } }
 /* 30 %: the main colour's dark and light shades carry the big surfaces and their labels */
 .accounts, .monthcard, .fxcard { background: linear-gradient(150deg, rgba(14, 68, 64, 0.85), rgba(16, 20, 20, 1) 72%); border-color: rgba(36, 178, 167, 0.22); }
 .accounts { border: 1px solid rgba(36, 178, 167, 0.22); border-radius: 22px; padding: 18px 14px 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 28px rgba(0, 0, 0, 0.32); }
 .accounts .label, .monthcard .label, .fxcard .label { color: var(--light); }
 .acc { background: rgba(7, 11, 11, 0.45); border-color: rgba(144, 208, 202, 0.12); }
-.fxcard.warn { border-color: rgba(242, 170, 48, 0.4); }
+.fxcard.warn { border-color: rgba(255, 159, 0, 0.4); }
 
 /* 1.18: report calendar – tap a day */
 button.cal-d { border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -1208,6 +1208,25 @@ button.cal-d:active { transform: scale(0.92) !important; transition-duration: 0.
 .calp-list .row { padding-inline: 2px; } .calp-list .row:last-child { border-bottom: 0; }
 .calp .hint { margin: 0 0 8px; }
 @media (prefers-reduced-motion: reduce) { .cal-panel { transition: none; } }
+
+/* ===== 1.19: saturated amber, and the colour system on every screen (not only the overview) ===== */
+/* every card carries a hint of the main colour; labels in cards use the light shade */
+.card, .tile, .mtile, .kpi, .st-nav, .choice, .mbm, .calp { background: linear-gradient(155deg, rgba(14, 68, 64, 0.42), rgba(16, 20, 20, 0) 62%), var(--surface); border-color: rgba(144, 208, 202, 0.1); }
+.card .label, .tile .label, .kpi .label, .mtile .label { color: var(--light); }
+/* the summary at the top of each screen (cash flows, balance sheet, fixed costs, tax, plan, sync, play account) is a hero card like the overview's */
+.view > .hero, .view > .spkhero { background: linear-gradient(150deg, rgba(14, 68, 64, 0.9), rgba(16, 20, 20, 1) 74%); border: 1px solid rgba(36, 178, 167, 0.24); border-radius: 22px; padding: 18px 16px 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 28px rgba(0, 0, 0, 0.32); }
+.view > .hero > .label, .view > .spkhero .label { color: var(--light); }
+.view > .hero:has(+ .chartblock) { border-bottom: 0; border-radius: 22px 22px 0 0; padding-bottom: 4px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); background: linear-gradient(165deg, rgba(14, 68, 64, 0.9), rgba(16, 20, 20, 1) 92%); }
+.view > .hero + .chartblock { margin-top: -26px; background: var(--surface); border: 1px solid rgba(36, 178, 167, 0.24); border-top: 0; border-radius: 0 0 22px 22px; padding: 6px 12px 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32); }
+.view > .hero + .chartblock .chart { min-width: 0; }
+/* section titles get a small amber tick so the accent shows up on every screen, sparingly */
+.view > .sec > .sechead .sectitle::before, .view > section > .sechead .sectitle::before { content: ""; display: inline-block; width: 4px; height: 0.82em; border-radius: 2px; background: var(--accent); margin-right: 9px; vertical-align: -0.06em; }
+.story .sectitle::before { display: none !important; }
+.tabbar button.on { color: var(--main-hi); }
+.tabbar button.on svg { filter: drop-shadow(0 0 8px rgba(36, 178, 167, 0.45)); }
+.brand .claim, .splash-claim { color: var(--accent); }
+
+@media (max-width: 360px) { .seg button, .seg.three button, .seg.balmode button { font-size: 12.5px; padding: 10px 2px; letter-spacing: -0.01em; overflow-wrap: normal; word-break: keep-all; } }
 </style>
 
 <div class="app" id="app"><main class="view" id="view"></main></div>
@@ -1915,7 +1934,7 @@ function buildRecords(imp, existing, learned, today) {
   const COLORS = {
     "Housing": "#8E8BFF", "Groceries": "#FFD6A5", "Restaurants & Cafés": "#FF8A3D", "Transport": "#3FA9FF", "Travel": "#2EE6D6",
     "Subscriptions": "#C77DFF", "Leisure": "#FF5FA8", "Shopping": "#F5C04A", "Health": "#7FD1FF", "Education": "#E8B4FF",
-    "Insurance": "#A3ADB8", "Gifts & Family": "#FFB4A2", "Other": "#D4D4D8", "Transfer": "#9AA3AD", [UNCAT]: "#F2AA30"
+    "Insurance": "#A3ADB8", "Gifts & Family": "#FFB4A2", "Other": "#D4D4D8", "Transfer": "#9AA3AD", [UNCAT]: "#FF9F00"
   };
   const BASE_CATS = { aus: CATS.aus.slice(), ein: CATS.ein.slice() };
   const CUSTOM_COLORS = ["#7CF2C9", "#F7A3FF", "#FFD18C", "#9AD0FF", "#D9FF7A", "#FF9AA2", "#B8B3FF", "#FFC2E2"];
@@ -5291,7 +5310,7 @@ function buildRecords(imp, existing, learned, today) {
       if (P.all && P.led.open.length) { const top = P.led.open.slice().sort((a, b) => b.pl - a.pl); const a = top[0], z = top[top.length - 1]; C2.push([{ h: L("Open positions", "Offene Positionen"), d: L(`Best now: ${a.name} ${signed(a.pl)}${top.length > 1 ? `, weakest: ${z.name} ${signed(z.pl)}` : ""}.`, `Am besten gerade: ${a.name} ${signed(a.pl)}${top.length > 1 ? `, am schwächsten: ${z.name} ${signed(z.pl)}` : ""}.`) }, "info"]); }
       const quick = P.trades.filter((x) => x.days != null && x.days <= 7);
       if (quick.length >= 2) C2.push([{ h: L("Short trades", "Kurze Trades"), d: L(`${quick.length} trades closed within a week: ${signed(quick.reduce((a, x) => a + x.pl, 0))}.`, `${quick.length} Trades innerhalb einer Woche geschlossen: ${signed(quick.reduce((a, x) => a + x.pl, 0))}.`) }, "info"]);
-      if (C2.length) S.push(stScene("sc-notes", stBgTint("stg-notes", "#F2AA30"), `<span class="st-kick rv">${L("Worth knowing", "Gut zu wissen")}</span><h2 class="st-h rv d1">${L("What stands out.", "Was auffällt.")}</h2><div class="st-cards">${C2.map(([it, tone], i) => stCard(it, tone, i)).join("")}</div>`));
+      if (C2.length) S.push(stScene("sc-notes", stBgTint("stg-notes", "#FF9F00"), `<span class="st-kick rv">${L("Worth knowing", "Gut zu wissen")}</span><h2 class="st-h rv d1">${L("What stands out.", "Was auffällt.")}</h2><div class="st-cards">${C2.map(([it, tone], i) => stCard(it, tone, i)).join("")}</div>`));
     }
     {
       const th = pdfTheme(), paper = (t2) => `<span class="st-paper ${t2}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
@@ -6514,7 +6533,7 @@ function buildRecords(imp, existing, learned, today) {
     light: { name: "light", bg: "#FBF9F4", panel: "#F3EFE6", ink: "#15171C", soft: "#3A3E46", muted: "#736E64", faint: "#A59F93", line: "#D9D2C4", hair: "#E8E2D6", acc: "#13294B", gold: "#9A7A42",
       pos: "#2B6A4A", neg: "#9F3129", prevBar: "#D2C9B8", inc: "#13294B", out: "#B5A88E", net: "#9A7A42", fT: "sr", fTB: "ss", fTI: "si", fB: "r", fBB: "s", fK: "s", kTrack: 1.15, upper: false,
       palette: ["#13294B", "#3E5B80", "#7B92AD", "#9A7A42", "#C6B083", "#5D6D63", "#8C877C", "#BBB4A6", "#2E4757", "#A8B7C5"] },
-    dark: { name: "dark", bg: "#0A0F0F", panel: "#141A1A", ink: "#F1F6F5", soft: "#C0CCCB", muted: "#8E9C9A", faint: "#5A6564", line: "#263030", hair: "#1A2121", acc: "#24B2A7", gold: "#F2AA30",
+    dark: { name: "dark", bg: "#0A0F0F", panel: "#141A1A", ink: "#F1F6F5", soft: "#C0CCCB", muted: "#8E9C9A", faint: "#5A6564", line: "#263030", hair: "#1A2121", acc: "#24B2A7", gold: "#FF9F00",
       pos: "#30D158", neg: "#FF4F45", prevBar: "#344040", inc: "#30D158", out: "#FF4F45", net: "#24B2A7", fT: "c", fTB: "c", fTI: "cs", fB: "r", fBB: "s", fK: "cs", kTrack: 1, upper: true, palette: null }
   };
   function repPdfBytes(r, long, themeName) {
