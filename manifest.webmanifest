@@ -10,25 +10,25 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icons/pfm-180-v1211.png",
+      "src": "icons/pfm-180-v1212.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/pfm-192-v1211.png",
+      "src": "icons/pfm-192-v1212.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/pfm-512-v1211.png",
+      "src": "icons/pfm-512-v1212.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/pfm-512-maskable-v1211.png",
+      "src": "icons/pfm-512-maskable-v1212.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
