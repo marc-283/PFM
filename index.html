@@ -16,9 +16,9 @@
 })();
 </script>
 <meta name="apple-mobile-web-app-title" content="PFM">
-<link rel="manifest" href="manifest.webmanifest?v=1191">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/pfm-180-v1191.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/pfm-192-v1191.png">
+<link rel="manifest" href="manifest.webmanifest?v=121">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/pfm-180-v121.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/pfm-192-v121.png">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 html, body { margin: 0; }
@@ -27,7 +27,7 @@ img { max-width: 100%; }
 </style>
 <script>
 window.PFM_STANDALONE = true;
-window.PFM_VERSION = "1.20.0";
+window.PFM_VERSION = "1.21.0";
 try { document.documentElement.lang = localStorage.getItem("pfm.lang") === "de" ? "de" : "en"; } catch (e) { /* stays en */ }
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
@@ -714,7 +714,7 @@ tfoot td { font-weight: 700; border-top: 2px solid var(--line); border-bottom: 0
   .quote { font-size: 5.2vh; max-width: 30em; }
   .quote span + span { margin-top: 3px; }
 }
-.splash-go { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.75); font-weight: 600; animation: fadeup 0.9s 1.1s ease-out both; }
+.splash-go { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; animation: fadeup 0.9s 1.1s ease-out both; }
 @keyframes fadeup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .motto { display: flex; flex-direction: column; gap: 3px; padding-top: 4px; font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; font-size: 13px; line-height: 1.3; color: var(--muted); }
 .motto span + span { color: var(--main); }
@@ -1241,25 +1241,38 @@ button.cal-d:active { transform: scale(0.92) !important; transition-duration: 0.
 
 /* 1.20: light design (More → Design). Same golden-ratio colours with swapped roles: light teal tints the surfaces, dark teal carries the text; amber stays the eye-catcher. */
 html[data-theme="light"] {
-  --main: #17978D; --main-hi: #0B7D74; --main-ink: #03201D; --light: #1D756E; --dark: #CFEAE7;
+  --main: #0B6F66; --main-hi: #08655D; --main-ink: #FFFFFF; --light: #0B6F66; --dark: #0E4440;
   --accent: #FF9F00; --accent-ink: #2B1400;
   --bg: #F2F6F5; --surface: #FFFFFF; --raised: #E9F0EE; --line: #D6E1DF; --hair: rgba(14, 68, 64, 0.1);
   --ink: #0E1C1B; --soft: #2E4442; --muted: #5A6E6B; --faint: #93A3A0;
   --pos: #128A3E; --neg: #D6372D; --warn: #B96800;
   --bg-rgb: 242, 246, 245; --surface-rgb: 255, 255, 255; --raised-rgb: 255, 255, 255; --ink-rgb: 14, 28, 27;
-  --fg-rgb: 14, 40, 38; --tint-rgb: 14, 68, 64; --deep-rgb: 36, 178, 167; --deep-k: 0.3;
+  --fg-rgb: 14, 40, 38; --tint-rgb: 11, 80, 74; --deep-rgb: 11, 111, 102; --deep-k: 0.16;
   --sh-rgb: 16, 42, 40; --sh-k: 0.28; --scrim-rgb: 8, 22, 21; --scrim-a: 0.34;
   --pos-rgb: 18, 138, 62; --neg-rgb: 214, 55, 45; --accent-tx: #C26A00;
   --read: #1B2A29; --sep: #E2EAE8; --st-trk: #E2EBE9; --st-prev: #C6D4D1; --st-bar: #E5EDEB; --st-cardline: #DCE6E4; --st-cardtext: #3A504D;
   color-scheme: light;
 }
 .themecard { display: flex; flex-direction: column; gap: 8px; }
+.tabbar button { letter-spacing: 0; padding-left: 2px; padding-right: 2px; } @media (max-width: 400px) { .tabbar button { font-size: 10.5px; } } @media (max-width: 360px) { .tabbar button { font-size: 9.5px; letter-spacing: -0.01em; } } /* 1.21: tab names fit on small iPhones */
 details.more { font-weight: 400; }
 #spreadWrap:has(#spreadStartWrap[hidden]) { grid-template-columns: 1fr; }
 .themecard .seg { margin-top: 4px; }
 .splash .splash-claim { color: var(--accent); }
 html[data-theme="light"] .seg, html[data-theme="light"] .miniseg { background: var(--raised); }
 html[data-theme="light"] .seg button[aria-pressed="true"], html[data-theme="light"] .miniseg button[aria-pressed="true"], html[data-theme="light"] .pills button[aria-pressed="true"] { background: #FFFFFF; color: var(--ink); }
+/* 1.21: light design with a dark, rich teal – the big summary cards are dark teal like the app icon, everything else stays light */
+html[data-theme="light"] .accounts, html[data-theme="light"] .monthcard, html[data-theme="light"] .view > .hero, html[data-theme="light"] .view > .spkhero, html[data-theme="light"] .view > .hero + .chartblock {
+  --ink: #F2F8F7; --soft: #D2E6E3; --muted: #A3C7C2; --faint: #74A09A; --line: rgba(255, 255, 255, 0.16); --hair: rgba(255, 255, 255, 0.1);
+  --main: #2BC4B8; --main-hi: #5ADBD0; --main-ink: #03201D; --light: #A6E6DD; --accent-tx: #FFB233; --warn: #FFB233;
+  --pos: #4BE07A; --neg: #FF7A70; --surface: #0E4E48; --raised: #145A53; --bg: #0B3F3B;
+  --fg-rgb: 255, 255, 255; --tint-rgb: 166, 230, 221; --sh-rgb: 0, 0, 0; --sh-k: 0.6; --pos-rgb: 75, 224, 122; --neg-rgb: 255, 122, 112; --surface-rgb: 14, 78, 72; --bg-rgb: 11, 63, 59;
+  color: var(--ink); color-scheme: dark;
+  background: linear-gradient(150deg, #137A70 0%, #0D5650 48%, #0A3D39 100%); border-color: rgba(8, 72, 66, 0.9);
+  box-shadow: 0 12px 30px rgba(10, 61, 57, 0.28);
+}
+html[data-theme="light"] .view > .hero:has(+ .chartblock) { background: linear-gradient(165deg, #137A70 0%, #0F5F58 100%); box-shadow: none; }
+html[data-theme="light"] .view > .hero + .chartblock { background: linear-gradient(180deg, #0F5F58 0%, #0A3D39 100%); box-shadow: 0 12px 30px rgba(10, 61, 57, 0.28); }
 /* The start screen is a photo: it keeps the dark colours in both designs */
 html[data-theme="light"] .splash { --main: #24B2A7; --main-hi: #2BC4B8; --light: #90D0CA; --ink: #EDF5F4; --soft: #C0CCCB; --muted: #8E9C9A; --faint: #566160; --bg: #070B0B; --surface: #101414; --raised: #1A201F; --line: #252D2C; --accent-tx: #FF9F00; --fg-rgb: 255, 255, 255; --tint-rgb: 144, 208, 202; --sh-rgb: 0, 0, 0; --sh-k: 1; color-scheme: dark; color: var(--ink); }
 /* Switched to light while PFM runs: iOS keeps the white status bar text until the next start, so the strip behind it stays dark. */
@@ -1270,7 +1283,7 @@ html[data-theme="light"][data-sb="translucent"]::before { background: #0E4440; }
 <div class="under" id="under" aria-hidden="true" hidden></div>
 <nav class="tabbar" id="tabbar" aria-label="Main">
   <button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span data-de="Übersicht">Overview</span></button>
-  <button type="button" data-tab="flows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 20V4.5M3.8 8.2 7.5 4.5l3.7 3.7M16.5 4v15.5M12.8 15.8l3.7 3.7 3.7-3.7"/></svg><span data-de="Buchungen">Cash flows</span></button>
+  <button type="button" data-tab="flows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 20V4.5M3.8 8.2 7.5 4.5l3.7 3.7M16.5 4v15.5M12.8 15.8l3.7 3.7 3.7-3.7"/></svg><span data-de="Buchungen">Transactions</span></button>
   <button type="button" data-tab="balance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v16.5M8 20.5h8M4.5 7h15M4.5 7 2 13.2a2.6 2.6 0 0 0 5 0zM19.5 7 17 13.2a2.6 2.6 0 0 0 5 0z"/></svg><span data-de="Bilanz">Balance</span></button>
   <button type="button" data-tab="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5.5 15.5l4.2-4.4 3.3 3 5.5-6.6M15 7.5h3.5V11"/></svg><span data-de="Berichte">Reports</span><i class="ndot" hidden></i></button>
   <button type="button" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/></svg><span data-de="Mehr">More</span></button>
@@ -1345,6 +1358,8 @@ html[data-theme="light"][data-sb="translucent"]::before { background: #0E4440; }
       <label class="label" for="limitAmount">Limit per month</label>
       <div class="amount"><span>€</span><input id="limitAmount" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
     </div>
+    <label class="check" data-noi18n><input type="checkbox" id="limitRoll"><span id="limitRollTxt">Carry the rest into next month</span></label>
+    <p class="hint" id="limitRollHint" data-noi18n></p>
     <div class="err" id="limitErr" role="alert"></div>
     <div class="btnrow">
       <button type="submit" class="btn primary" id="limitSave" style="flex:1">Save limit</button>
@@ -1549,6 +1564,15 @@ html[data-theme="light"][data-sb="translucent"]::before { background: #0E4440; }
     <div class="btnrow"><button type="submit" class="btn primary" id="bulkSave" style="flex:1">Apply</button></div>
   </form>
 </div>
+<div class="sheet" id="onbSheet" role="dialog" aria-modal="true" aria-labelledby="onbTitle" data-noi18n hidden>
+  <form id="onbForm" novalidate onsubmit="return false">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="sheethead"><h2 id="onbTitle">Setup</h2><span class="headbtns"><button type="button" class="more" id="onbSkipAll">Skip</button></span></div>
+    <div id="onbBody" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div class="err" id="onbErr" role="alert"></div>
+    <div class="btnrow"><button type="button" class="btn primary" id="onbNext" style="flex:1">Next</button><button type="button" class="btn" id="onbLater">Later</button></div>
+  </form>
+</div>
 <div class="sheet" id="formSheet" role="dialog" aria-modal="true" aria-labelledby="fsTitle" hidden>
   <form id="fsForm" novalidate>
     <div class="grip" aria-hidden="true"></div>
@@ -1588,7 +1612,7 @@ html[data-theme="light"][data-sb="translucent"]::before { background: #0E4440; }
   </div>
   <div class="splash-bottom" id="splashBottom">
     <p class="quote" id="splashQuote"><span>Beware of little expenses;</span><span>a small leak will sink a great ship.</span><small>Benjamin Franklin</small></p>
-    <span class="splash-go" id="splashGo">Tap or swipe up</span>
+    <span class="splash-go" id="splashGo" data-noi18n>Tap or swipe up</span>
   </div>
 </div>
 
@@ -2057,6 +2081,8 @@ function buildRecords(imp, existing, learned, today) {
 
   /* ================= Storage ================= */
   const SMOD_KEY = "pfm.smod.v1", TOMBS_KEY = "pfm.tombs.v1";
+  let defSettingsCache = null;
+  function defSettings() { return defSettingsCache || (defSettingsCache = normSettings({})); }
   function localStore() {
     const readJSON = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; } catch { return fb; } };
     /* Writes all keys or none: on any failure the earlier keys get their old value back and a "quota_exceeded" error is thrown */
@@ -2093,8 +2119,14 @@ function buildRecords(imp, existing, learned, today) {
       async bulkPut(list, prog) { const st = stamp(list), ids = new Set(st.map((e) => e.id)); commitEntries(data.filter((x) => !ids.has(x.id)).concat(st)); prog && prog(list.length); },
       async bulkRemove(ids) { const s = new Set(ids); commitEntries(data.filter((x) => !s.has(x.id)), buried(ids)); },
       async saveSettings(s) {
-        const now = Date.now(), prev = settings || {}, nextSmod = { ...smod };
-        for (const k of new Set([...Object.keys(prev), ...Object.keys(s || {})])) if (JSON.stringify(prev[k]) !== JSON.stringify((s || {})[k])) nextSmod[k] = now;
+        const now = Date.now(), prev = settings || {}, nextSmod = { ...smod }, def = defSettings();
+        for (const k of new Set([...Object.keys(prev), ...Object.keys(s || {})])) {
+          const nv = JSON.stringify((s || {})[k]);
+          if (JSON.stringify(prev[k]) === nv) continue;
+          /* 1.21: a part that was never stored and still has its standard value is no change – so a fresh device never overwrites the other device's settings through sync */
+          if (!(k in prev) && !smod[k] && nv === JSON.stringify(def[k])) continue;
+          nextSmod[k] = now;
+        }
         writeAll([[LOCAL_SETTINGS, s], [SMOD_KEY, nextSmod]]);
         settings = s; smod = nextSmod; onSettings(s); onChange();
       },
@@ -2256,9 +2288,11 @@ function buildRecords(imp, existing, learned, today) {
     for (const e of Rm.entries || []) map.set(e.id, e);
     for (const e of L.entries) { const r = map.get(e.id); if (!r || modOf(e) >= modOf(r)) map.set(e.id, e); }
     for (const [id, t] of Object.entries(tombs)) { const e = map.get(id); if (e && modOf(e) <= t) map.delete(id); }
-    const settings = {}, smod = {}, ls = L.settings || {}, rs = Rm.settings || {}, lm = L.smod || {}, rm = Rm.smod || {};
+    const settings = {}, smod = {}, ls = L.settings || {}, rs = Rm.settings || {}, lm = L.smod || {}, rm = Rm.smod || {}, def = defSettings();
     for (const k of new Set([...Object.keys(ls), ...Object.keys(rs)])) {
-      const useR = !(k in ls) || (k in rs && (rm[k] || 0) > (lm[k] || 0));
+      /* 1.21: a part this device never changed that still has its standard value never beats the other device's value */
+      const untouched = !lm[k] && JSON.stringify(ls[k]) === JSON.stringify(def[k]);
+      const useR = !(k in ls) || (k in rs && ((rm[k] || 0) > (lm[k] || 0) || untouched));
       const v = useR ? rs[k] : ls[k]; if (v !== undefined) settings[k] = v;
       smod[k] = Math.max(lm[k] || 0, rm[k] || 0);
     }
@@ -2351,7 +2385,7 @@ function buildRecords(imp, existing, learned, today) {
       if (j.private === false) throw { code: "public" };
       saveSyncCfg(cfg);
       const ok = await syncNow(true);
-      if (ok) { state.syncErr = ""; state.syncForm = null; toast(`Connected – ${DEVICE} syncs now`); render(); }
+      if (ok) { onbMark(); state.syncErr = ""; state.syncForm = null; toast(`Connected – ${DEVICE} syncs now`); render(); }
       else { const c = syncCfg(); if (c && c.errorCode === "pass") { saveSyncCfg(null); err(syncErrText({ code: "pass" })); render(); } else render(); }
     } catch (e) { err(syncErrText(e)); }
     finally { if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = "Connect & sync"; } showSyncLabel(); }
@@ -2439,7 +2473,9 @@ function buildRecords(imp, existing, learned, today) {
     const planItems = Array.isArray(pl.items) ? pl.items.filter((i) => i && typeof i.id === "string" && typeof i.name === "string" && Number.isInteger(i.cents) && i.cents > 0).map((i) => ({ ...i, every: [1, 3, 6, 12].includes(i.every) ? i.every : 1 })) : [];
     return { limits: lim, projects, rules: obj(s.rules), catMap: obj(s.catMap), recurring, balance: { items }, customCats: { aus: names(cc.aus), ein: names(cc.ein) }, cats: catsOk ? { aus: names(s.cats.aus), ein: names(s.cats.ein) } : null, renames,
       tax: { study: ["master", "first", "none"].includes(tx.study) ? tx.study : "", years, studies: Array.isArray(tx.studies) ? tx.studies.filter((x) => x && typeof x.id === "string" && (x.kind === "first" || x.kind === "second")) : [] }, plan: { ...pl, items: planItems },
-      hide: { tax: !!obj(s.hide).tax, plan: !!obj(s.hide).plan, spk: !!obj(s.hide).spk },
+      hide: { tax: !!obj(s.hide).tax, plan: !!obj(s.hide).plan, spk: !!obj(s.hide).spk, mb: !!obj(s.hide).mb },
+      limitRollover: (() => { const o = {}; for (const [k, v] of Object.entries(obj(s.limitRollover))) if (v === true) o[normCat(k, "aus")] = true; return o; })(),
+      subsDismissed: Array.isArray(s.subsDismissed) ? [...new Set(s.subsDismissed.filter((x) => typeof x === "string" && x).map((x) => x.slice(0, 60)))] : [],
       spielkonto: { url: typeof obj(s.spielkonto).url === "string" && /^https:\/\/claude\.ai\//.test(obj(s.spielkonto).url) ? obj(s.spielkonto).url : "" } };
   }
   async function patchSettings(patch) {
@@ -3017,17 +3053,19 @@ function buildRecords(imp, existing, learned, today) {
       <span class="val">${val || ""}</span><span class="chev" aria-hidden="true">›</span></button>`;
   }
   function budgetRow(cat, info) {
-    const spent = spentInPeriod(cat), lim = Math.round((limits()[cat] || 0) * info.months), st = bstatus(spent, lim, info);
+    const carry = isMonthPeriod() ? carryIn(cat, ymSel()) : 0;
+    const spent = spentInPeriod(cat), lim = Math.round((limits()[cat] || 0) * info.months) + carry, st = bstatus(spent, lim, info);
     return `<button class="row" data-action="limit" data-arg="${esc(cat)}">
       ${badge(cat)}
       <span class="main">
         <span class="split"><span class="t1">${esc(cat)}</span><span class="val">${money(spent)}${lim ? `<span style="color:var(--muted);font-weight:400"> / ${axisMoney(lim)}</span>` : ""}</span></span>
         ${lim ? barHTML(st, info.isCur) : ""}
         <span class="status ${st.cls}">${esc(lim ? st.text : "No limit · tap to set one")}</span>
+        ${carry ? `<span class="t2" data-noi18n>${esc(L(`+ ${money(carry)} from ${monthName.format(ymDate(shiftMonth(ymSel(), -1)))}`, `+ ${money(carry)} aus ${monthName.format(ymDate(shiftMonth(ymSel(), -1)))}`))}</span>` : ""}
       </span>
       <span></span><span class="chev" aria-hidden="true">›</span></button>`;
   }
-  const VIEW_LABEL = { hub: "Menu", cashflow: "Cash flows", cat: "Category", budgets: "Budgets", list: "Transactions", project: "Project", data: "Data & backup", import: "Import", fixed: "Fixed costs", calc: "Cash flows", balance: "Balance sheet", trash: "Recently deleted", categories: "Categories", search: "Search", tax: "Tax return", plan: "Independence plan", manage: "Settings", sync: "Sync", help: "Help", theory: "Theory & tips", spielkonto: "KI-Spielkonto", marktbrief: "Marktbrief", spkrep: "Auswertung" };
+  const VIEW_LABEL = { hub: "Menu", cashflow: "Transactions", cat: "Category", budgets: "Budgets", list: "Transactions", project: "Project", data: "Data & backup", import: "Import", fixed: "Fixed costs", calc: "Cash flows", balance: "Balance sheet", trash: "Recently deleted", categories: "Categories", search: "Search", tax: "Tax return", plan: "Independence plan", manage: "Settings", sync: "Sync", help: "Help", theory: "Theory & tips", spielkonto: "KI-Spielkonto", marktbrief: "Marktbrief", spkrep: "Auswertung" };
   const backBar = () => { const prev = state.stack[state.stack.length - 2]; if (!prev) return ""; /* a tab's start screen has no back button */ return `<button class="backbtn" data-action="back"><span aria-hidden="true">‹</span>${esc(prev ? VIEW_LABEL[prev.v] || "Back" : "Menu")}</button>`; };
   let renderIds = [], scopeIds = [];
   function selToolbar(startLabel) {
@@ -3102,8 +3140,8 @@ function buildRecords(imp, existing, learned, today) {
   function cfHead() {
     const b = state.basis === "calc" ? "calc" : "paid";
     return `<div class="vhead" data-noi18n>
-        <h1 class="vtitle">${L("Cash flows", "Einnahmen &amp; Ausgaben")}</h1>
-        <div class="vhead-r"><div class="miniseg" role="group" aria-label="${esc(L("Count by", "Zählen nach"))}"><button type="button" data-action="basis" data-arg="paid" aria-pressed="${b === "paid"}">${L("Paid", "Gezahlt")}</button><button type="button" data-action="basis" data-arg="calc" aria-pressed="${b === "calc"}">${L("Calculated", "Kalkuliert")}</button></div>
+        <h1 class="vtitle">${L("Transactions", "Buchungen")}</h1>
+        <div class="vhead-r" style="margin-left:0;flex-basis:100%"><div class="miniseg" role="group" aria-label="${esc(L("Count by", "Zählen nach"))}"><button type="button" data-action="basis" data-arg="paid" aria-pressed="${b === "paid"}">${L("Paid", "Gezahlt")}</button><button type="button" data-action="basis" data-arg="calc" aria-pressed="${b === "calc"}">${L("Calculated", "Kalkuliert")}</button></div>
         <button type="button" class="infobtn" data-action="basis-info" aria-pressed="${!!state.basisInfo}" aria-label="${esc(L("What do Paid and Calculated mean?", "Was heißt Gezahlt und Kalkuliert?"))}">i</button></div>
       </div>
       ${state.basisInfo ? `<p class="hint basis-hint" data-noi18n>${esc(L("Paid: when the money left or arrived (Auszahlung). Calculated: what each month really cost – yearly payments spread over their months (Aufwand).", "Gezahlt: wann das Geld abging oder ankam (Auszahlung). Kalkuliert: was jeder Monat wirklich gekostet hat – Jahreszahlungen auf ihre Monate verteilt (Aufwand)."))}</p>` : ""}
@@ -3139,7 +3177,7 @@ function buildRecords(imp, existing, learned, today) {
   }
 
   function viewBudgets() {
-    const info = periodInfo(), total = Math.round(sumLimits() * info.months);
+    const info = periodInfo(), total = Math.round(sumLimits() * info.months) + (isMonthPeriod() ? Object.keys(limits()).filter((c) => CATS.aus.includes(c)).reduce((a, c) => a + carryIn(c, ymSel()), 0) : 0);
     const spentLim = Object.keys(limits()).filter((c) => CATS.aus.includes(c)).reduce((s, c) => s + spentInPeriod(c), 0);
     const st = bstatus(spentLim, total, info);
     const extra = Object.keys(spentByCat(periodEntries())).filter((c) => !CATS.aus.includes(c) && c !== UNCAT);
@@ -3286,12 +3324,6 @@ function buildRecords(imp, existing, learned, today) {
         <div class="btnrow"><button class="btn" data-action="nav" data-arg="categories">Manage categories</button></div>
         <p>Re-check transactions that are uncategorized or in “Other income” against the current rules and what PFM has learned from you.</p>
         <div class="btnrow"><button class="btn" data-action="resort">Re-sort now</button></div>
-      </section>
-      <section class="card">
-        <label class="field"><span class="label">When PFM opens</span><select class="psel" id="openModeSel">
-          ${[["splash", L("Start screen, then Overview", "Startbild, dann Übersicht")], ["menu", L("Overview", "Übersicht")], ["add", L("New transaction right away", "Sofort neue Buchung")]].map(([k, t]) => `<option value="${k}"${openMode() === k ? " selected" : ""}>${esc(t)}</option>`).join("")}
-        </select></label>
-        <p>Saved on this device. You can always tap the start screen to skip it.</p>
       </section>
       <section class="card">
         <span class="label">Sample data</span>
@@ -3570,6 +3602,47 @@ function buildRecords(imp, existing, learned, today) {
     try { await store.put(next); haptic("success"); toast(L(`Linked to ${r.name}`, `${r.name} zugeordnet`)); }
     catch (err) { toast(writeError(err)); }
   }
+  /* 1.21: a payment in each of the last 3 full months with (almost) the same amount and no fixed cost yet → suggest one */
+  function subsFound() {
+    const cm = curMonth(), ms = [shiftMonth(cm, -3), shiftMonth(cm, -2), shiftMonth(cm, -1)], from = `${ms[0]}-01`, to = monthEnd(ms[2]);
+    const dis = new Set(state.settings.subsDismissed || []), rules = state.settings.recurring.filter((r) => r.type === "aus");
+    const ruleHit = (brand) => rules.some((r) => repGroupKey({ note: r.name }) === brand || fold(r.name).includes(brand) || (fold(r.name).length >= 3 && brand.includes(fold(r.name))));
+    const list = state.entries.filter((e) => e.type === "aus" && e.date >= from && e.date <= to && !e.virtualAsset);
+    const by = new Map();
+    for (const e of list) { const b = repGroupKey(e); if (!b) continue; if (!by.has(b)) by.set(b, []); by.get(b).push(e); }
+    const names = repGroups(list), out = [];
+    for (const [brand, es] of by) {
+      if (dis.has(brand) || es.some((e) => e.recurring) || ruleHit(brand)) continue;
+      const per = ms.map((m) => es.filter((e) => e.date.startsWith(m)).length);
+      if (per.some((n) => n < 1 || n > 2)) continue; /* a subscription is billed once a month */
+      const amts = es.map((e) => e.cents).sort((a, b) => a - b), med = amts[Math.floor(amts.length / 2)];
+      if (!med || amts.some((c) => Math.abs(c - med) > med * 0.1)) continue;
+      const last = es.slice().sort((a, b) => a.date.localeCompare(b.date)).pop(), g = names.get(`aus|${brand}`);
+      out.push({ brand, name: g ? g.name : brand, cents: med, cat: last.cat, account: last.account, last: last.date });
+    }
+    return out.sort((a, b) => b.cents - a.cents);
+  }
+  function subCard() {
+    const s0 = subsFound()[0]; if (!s0) return "";
+    return `<section class="card" data-noi18n><p>${L(`Looks like a subscription: <b>${esc(s0.name)}</b>, about ${money(s0.cents)} a month – add it as a fixed cost?`, `Sieht wie ein Abo aus: <b>${esc(s0.name)}</b>, ca. ${money(s0.cents)} im Monat – als Fixkosten anlegen?`)}</p>
+      <div class="btnrow"><button class="btn" data-action="sub-add" data-arg="${esc(s0.brand)}">${L("Add", "Anlegen")}</button><button class="btn" data-action="sub-no" data-arg="${esc(s0.brand)}">${L("Don't ask", "Nicht fragen")}</button></div></section>`;
+  }
+  function subsSection() {
+    const list = subsFound(); if (!list.length) return "";
+    return `<section class="sec" data-noi18n><div class="sechead"><h2 class="sectitle">${L("Looks like subscriptions", "Sieht nach Abos aus")}</h2></div>
+      <p class="hint" style="margin:0 0 6px">${esc(L("Paid in each of the last 3 months with almost the same amount, but not a fixed cost yet.", "In jedem der letzten 3 Monate mit fast gleichem Betrag bezahlt, aber noch keine Fixkosten."))}</p>
+      ${list.map((x) => `<div class="fixrow">${badge(x.cat)}<span class="main"><span class="t1"><span class="nm">${esc(x.name)}</span></span><span class="t2">${esc(L(`last on ${dayFmt.format(isoDate(x.last))}`, `zuletzt ${dayFmt.format(isoDate(x.last))}`))}</span></span><span class="fxr"><b class="tn">${money(x.cents)}</b><span style="display:flex;gap:6px"><button class="fxact" data-action="sub-add" data-arg="${esc(x.brand)}">${L("Add", "Anlegen")}</button><button class="fxact" data-action="sub-no" data-arg="${esc(x.brand)}">${L("Don't ask", "Nicht fragen")}</button></span></span></div>`).join("")}</section>`;
+  }
+  async function subAdd(brand) {
+    const x = subsFound().find((y) => y.brand === brand); if (!x) return;
+    openRec(null, { type: "aus", cat: x.cat, cents: x.cents, name: x.name, account: x.account, date: addMonthsISO(x.last, 1) });
+    $("recTitle").textContent = "New fixed cost";
+    recModeTouched = true; setRecMode("import"); /* the bank booking keeps coming – PFM books nothing twice */
+  }
+  async function subNo(brand) {
+    try { await patchSettings({ subsDismissed: [...new Set([...(state.settings.subsDismissed || []), brand])] }); toast(L("Won't ask again", "Wird nicht mehr vorgeschlagen")); }
+    catch (err) { toast(writeError(err)); }
+  }
   /* ---------- Fixed costs view ---------- */
   function planRows() {
     const has = state.settings.recurring.length > 0;
@@ -3598,6 +3671,7 @@ function buildRecords(imp, existing, learned, today) {
       <section class="card"><p>Set up what you pay regularly. <b>Books itself</b>: PFM adds the payment on its due date – for cash. <b>Comes via import</b>: only planned – when the bank's booking arrives with your DKB or PayPal CSV, PFM links it and spreads it. Rule of thumb: DKB and PayPal only via import, cash by hand. Yearly payments count with their monthly share – €480 car insurance shows as €40 per month.</p>
         <div class="btnrow"><button class="btn primary" data-action="rec-new">+ Add fixed cost</button></div></section>
       ${fixedMonthSection()}
+      ${subsSection()}
       ${next30.length ? `<section class="sec"><div class="sechead"><h2 class="sectitle">Next 30 days</h2></div>${next30.map((u) => `<div class="row nochev">${badge(u.r.cat)}<span class="main"><span class="t1">${esc(u.r.name)}<span class="tag plan">Planned</span></span><span class="t2">${esc(dayFmt.format(isoDate(u.d)))} · ${esc(u.r.account || "")}</span></span><span class="val ${u.r.type === "ein" ? "pos" : u.r.type === "tr" ? "" : "neg"}">${u.r.type === "ein" ? "+" : u.r.type === "tr" ? "⇄ " : "−"}${money(u.r.cents)}</span></div>`).join("")}</section>` : ""}
       ${out.length ? `<section class="sec"><div class="sechead"><h2 class="sectitle">Spending</h2><span class="hint">${money(Math.round(fx))} / month</span></div>${out.map(row).join("")}</section>` : ""}
       ${inc.length ? `<section class="sec"><div class="sechead"><h2 class="sectitle">Income</h2><span class="hint">${money(Math.round(fi))} / month</span></div>${inc.map(row).join("")}</section>` : ""}
@@ -3823,21 +3897,72 @@ function buildRecords(imp, existing, learned, today) {
         <div class="hubright">${STANDALONE ? `<button class="sync" data-mode="${syncMode}" data-action="nav" data-arg="sync" aria-label="Sync status: ${esc(syncText)}">${esc(syncText)}</button>` : `<span class="sync" data-mode="${syncMode}">${esc(syncText)}</span>`}</div>
       </header>
       <button class="addbig" data-action="add"><span aria-hidden="true">+</span>Add transaction</button>
-      <section class="accounts" aria-label="Accounts">
+      ${!known.length ? `<section class="accounts" aria-label="Accounts" data-noi18n><span class="label">${L("Account balance", "Kontostand")}</span>
+        <button class="more" data-action="bal-new" data-arg="asset">${L("Enter your account balances to see your net worth ›", "Kontostände eintragen, um dein Vermögen zu sehen ›")}</button></section>` : `<section class="accounts" aria-label="Accounts">
         <span class="label">${hasInv ? "Accounts &amp; investments" : "Account balance"}</span>
         ${known.length ? `<div class="acc-total">${heroHTML(total)}</div>` : `<p class="acc-empty">${esc(L("Enter your account balances to see your net worth", "Trag deine Kontostände ein, um dein Vermögen zu sehen"))}</p>`}
         ${hasInv && known.length ? `<div class="acc-sub">Liquid ${money(liquid)} · <span class="inv-t">Invested ${money(invested)}</span></div>` : ""}
         <div class="acc-split">${accs.map((x) => `<button class="acc" data-action="${x.action}" data-arg="${esc(x.arg)}"><span class="label${x.inv ? " inv" : ""}">${esc(x.a)}</span>${x.v != null ? `<b>${money(x.v)}</b>` : `<span class="set">Set balance</span>`}</button>`).join("")}${hasInv ? "" : `<button class="acc" data-action="choose" data-arg="depot"><span class="label inv">Investments</span><span class="set">+ Add</span></button>`}</div>
         ${known.length ? `<div class="ytd"><span class="label">Plus since 1 Jan</span><b class="${plus >= 0 ? "pos" : "neg"}">${signed(plus)}</b></div>` : ""}
-      </section>
-      ${STANDALONE && state.entries.length && (lastBackupDays() == null || lastBackupDays() > 14) ? `<button class="notice" data-action="export-json">Last backup: ${esc(lastBackupText())} · Save a backup now ›</button>` : ""}
+      </section>`}
+      ${backupNotice()}
       ${monthCard(mt, last6)}
       ${fixedCard()}
+      ${subCard()}
       ${(() => { const hd = state.settings.hide || {}, t = [hd.plan ? "" : `<button class="mtile" data-action="nav" data-arg="plan"><span class="tile-t" data-de="Unab­hängig­keit">Independence</span>${pd ? `<span class="tile-v">${Math.round(pd.cov * 100)} %</span><span class="tile-s">paid by yourself</span>` : `<span class="tile-s">What you'd need to earn to pay everything yourself</span>`}</button>`, hd.tax ? "" : `<button class="mtile" data-action="nav" data-arg="tax"><span class="tile-t" data-de="Steuer­erklärung">Tax return</span>${txs.hasEmp ? `<span class="tile-v ${txs.refund >= 0 ? "pos" : "neg"}">${signed(txs.refund)}</span><span class="tile-s">estimated ${txs.refund >= 0 ? "refund" : "to pay"} ${y}${txs.R.stale ? ` (${RULES_LATEST} rules)` : ""}</span>` : txs.deductible ? `<span class="tile-v">${money(txs.deductible)}</span><span class="tile-s">deductible in ${y}</span>` : `<span class="tile-s">Collect deductible costs for ${y}</span>`}</button>`].filter(Boolean);
         return t.length ? `<div class="minitiles${t.length === 1 ? " one" : ""}">${t.join("")}</div>` : ""; })()}
       ${spkTile()}
       ${mbTile()}
       ${recentHTML()}`;
+  }
+  /* 1.21: fixed income still due this month and not booked yet (same matching as the fixed-cost check, read only) */
+  function fixedIncomeOpen(ym) {
+    const from = `${ym}-01`, to = monthEnd(ym), used = new Set(); let sum = 0;
+    for (const r of state.settings.recurring) {
+      if (r.type !== "ein") continue;
+      for (const d of occurrences(r, addDays(from, -1), to)) {
+        const linked = state.entries.find((e) => e.recurring === r.id && !used.has(e.id) && Math.abs(dayDiff(e.date, d)) <= 12);
+        if (linked) { used.add(linked.id); continue; }
+        const like = fixedLike(r, d, used); if (like) { used.add(like.id); continue; }
+        sum += r.cents;
+      }
+    }
+    return sum;
+  }
+  /* Free to spend this month (paid basis): income + fixed income still due − spending so far − fixed costs still open.
+     Booked fixed-cost transfers (e.g. a savings plan) count as money going out, so the number doesn't jump when they are booked. */
+  function freeToSpend() {
+    const cm = curMonth(), to = monthEnd(cm), list = state.entries.filter((e) => e.date.startsWith(cm)), mt = totals(list);
+    const rules = new Set(state.settings.recurring.filter((r) => r.type === "tr").map((r) => r.id));
+    const trOut = list.filter((e) => e.type === "tr" && e.recurring && rules.has(e.recurring)).reduce((a, e) => a + e.cents, 0);
+    const E = mt.i + fixedIncomeOpen(cm), A = mt.o + trOut, F = fxSum(fixedStatus(cm), ["due", "pending", "missing"]);
+    const free = E - A - F, days = dayDiff(todayISO(), to) + 1;
+    return { E, A, F, free, days, perDay: free > 0 ? Math.round(free / days) : 0, to };
+  }
+  /* Budgets: carry the rest of last month into this month (display only – reports keep the normal limit) */
+  const rollOn = (cat) => !!(state.settings.limitRollover || {})[cat];
+  function carryIn(cat, ym) {
+    const lim = limits()[cat] || 0; if (!lim || !rollOn(cat)) return 0;
+    const prev = shiftMonth(ym, -1), first = firstDataDate();
+    if (!first || first > monthEnd(prev)) return 0; /* no data in the month before – nothing to carry */
+    return Math.max(0, lim - spentInMonth(prev, cat));
+  }
+  function monthInfo(ym) { const from = `${ym}-01`, days = daysIn(ym), t = todayISO(), isCur = ym === curMonth(); return { isCur, frac: isCur ? (dayDiff(from, t) + 1) / days : 1, months: 1, days }; }
+  function budgetCounts(ym) {
+    const cats = Object.keys(limits()).filter((c) => CATS.aus.includes(c)); if (!cats.length) return null;
+    const info = monthInfo(ym), n = { ok: 0, warn: 0, over: 0 };
+    for (const c of cats) { const st = bstatus(spentInMonth(ym, c), (limits()[c] || 0) + carryIn(c, ym), info); n[st.cls === "over" ? "over" : st.cls === "warn" ? "warn" : "ok"]++; }
+    return n;
+  }
+  /* 1.21: backup hint – after 14 days or once 30 transactions changed since the last backup; a fresh sync (< 3 days) is the backup */
+  function backupNotice() {
+    if (!STANDALONE || !state.entries.length) return "";
+    const c = syncCfg(); if (c && c.last && Date.now() - Date.parse(c.last) < 3 * 864e5) return "";
+    let since = ""; try { since = localStorage.getItem(BACKUP_KEY) || ""; } catch { since = ""; }
+    const t0 = since ? Date.parse(since) : 0, n = state.entries.filter((e) => modOf(e) > t0).length;
+    if (n >= 30) return `<button class="notice" data-action="export-json" data-noi18n>${since ? L(`${n} transactions since the last backup · Save now ›`, `${n} Buchungen seit dem letzten Backup · Jetzt sichern ›`) : L(`${n} transactions without a backup yet · Save now ›`, `${n} Buchungen noch ohne Backup · Jetzt sichern ›`)}</button>`;
+    if (lastBackupDays() == null || lastBackupDays() > 14) return `<button class="notice" data-action="export-json">Last backup: ${esc(lastBackupText())} · Save a backup now ›</button>`;
+    return "";
   }
   /* This month at a glance – tapping it opens the Cash flows tab; a new report gets its own small line */
   function monthCard(mt, last6) {
@@ -3850,6 +3975,13 @@ function buildRecords(imp, existing, learned, today) {
           <span class="mc-big">${heroHTML(mt.o)}</span>
           <span class="tile-s">${esc(L("Income", "Einnahmen"))} <span class="pos">${money(mt.i)}</span> · ${esc(L("Balance", "Saldo"))} <span class="${bal >= 0 ? "pos" : "neg"}">${signed(bal)}</span></span></span>
         ${spark(last6, "var(--ink)")}<span class="chev" aria-hidden="true">›</span></button>
+      ${(() => { const f = freeToSpend(); if (!f.E) return "";
+        const txt = f.free >= 0 ? L(`<b>${money(f.free)}</b> left · about ${money(f.perDay)} a day until ${esc(dayMonFmt.format(isoDate(f.to)))}`, `Noch <b>${money(f.free)}</b> frei · ca. ${money(f.perDay)} pro Tag bis ${esc(dayMonFmt.format(isoDate(f.to)))}`)
+          : `<span class="neg">${L(`${money(-f.free)} over your income`, `${money(-f.free)} über deinen Einnahmen`)}</span>`;
+        return `<div class="mc-rep mc-free" style="flex-wrap:wrap"><span class="mc-rept" style="white-space:normal">${txt}</span><button type="button" class="infobtn" data-action="free-info" aria-pressed="${!!state.freeInfo}" aria-label="${esc(L("How is this calculated?", "Wie wird das berechnet?"))}">i</button>${state.freeInfo ? `<span class="hint" style="flex-basis:100%;margin:0">${esc(L("This month's income minus spending so far minus fixed costs still open. Payments found but not linked yet don't count twice.", "Einnahmen dieses Monats minus bisherige Ausgaben minus noch offene Fixkosten. Gefundene, aber nicht zugeordnete Zahlungen zählen nicht doppelt."))}</span>` : ""}</div>`; })()}
+      ${(() => { const b = budgetCounts(curMonth()); if (!b) return "";
+        const parts = [b.ok ? L(`${b.ok} on track`, `${b.ok} im Plan`) : "", b.warn ? `<span class="warnt">${L(`${b.warn} tight`, `${b.warn} knapp`)}</span>` : "", b.over ? `<span class="neg">${L(`${b.over} over`, `${b.over} überschritten`)}</span>` : ""].filter(Boolean);
+        return `<button class="mc-rep" data-action="nav" data-arg="budgets"><span class="mc-rept">${L("Budgets", "Budgets")}: ${parts.join(" · ")}</span><span class="chev" aria-hidden="true">›</span></button>`; })()}
       ${n0 ? `<button class="mc-rep" data-action="rep-jump" data-arg="${n0.k}:${esc(n0.key)}"><span class="repnew">${L("New", "Neu")}</span><span class="mc-rept">${esc(repTitle(n0.k))} ${esc(repLabel(n0.k, n0.key, n0.k === "week" ? "short" : "long"))}${news.length > 1 ? esc(L(` + ${news.length - 1} more`, ` + ${news.length - 1} weitere`)) : ""}</span><span class="chev" aria-hidden="true">›</span></button>` : ""}
     </div>`;
   }
@@ -4382,48 +4514,56 @@ function buildRecords(imp, existing, learned, today) {
 
   /* ---------- Settings & tools (gear) ---------- */
   function viewManage() {
-    const lim = Object.keys(limits()).filter((c) => CATS.aus.includes(c)).length, unc = uncategorized().length;
+    const lim = Object.keys(limits()).filter((c) => CATS.aus.includes(c)).length, unc = uncategorized().length, hd = state.settings.hide || {};
     const projects = state.settings.projects.map((p) => {
       const t = projTotals(p);
-      return navRow("project", p.id, { text: p.name, badge: `<span class="badge" style="color:${uiCol(p.color)};background:${uiCol(p.color)}24" aria-hidden="true">${esc(p.name.slice(0, 2))}</span>` }, `${projRange(p)}${p.isDefault ? " · default" : ""}`, money(t.o));
-    }).join("") + navRow("new-project", "", { text: "New project" }, "e.g. semester abroad, a trip, moving house");
+      return navRow("project", p.id, { text: p.name, badge: `<span class="badge" style="color:${uiCol(p.color)};background:${uiCol(p.color)}24" aria-hidden="true">${esc(p.name.slice(0, 2))}</span>` }, `${projRange(p)}${p.isDefault ? L(" · default", " · Standard") : ""}`, money(t.o));
+    }).join("") + navRow("new-project", "", { text: L("New project", "Neues Projekt") }, L("e.g. semester abroad, a trip, moving house", "z. B. Auslandssemester, eine Reise, ein Umzug"));
+    const tools = [];
+    if (!hd.tax) { const y = String(curYear()), tx = taxCalc(y); tools.push(navRow("nav", "tax", { text: L("Tax return", "Steuererklärung") }, tx.hasEmp ? L(`${y}: estimated ${tx.refund >= 0 ? "refund" : "back payment"} ${money(Math.abs(tx.refund))}`, `${y}: geschätzte ${tx.refund >= 0 ? "Erstattung" : "Nachzahlung"} ${money(Math.abs(tx.refund))}`) : L(`Collect deductible costs for ${y}`, `Absetzbare Kosten für ${y} sammeln`))); }
+    if (!hd.plan) tools.push(navRow("nav", "plan", { text: L("Independence plan", "Unabhängigkeitsplan") }, L("What you'd need to earn to pay for everything yourself", "Was du verdienen müsstest, um alles selbst zu zahlen")));
+    if (!hd.spk) tools.push(navRow("nav", "spielkonto", { text: L("AI play account", "KI-Spielkonto") }, spkOn() ? L("Shown in PFM – data comes via sync", "In PFM – Daten kommen über den Sync") : state.settings.spielkonto.url ? L("Linked – opens in Claude", "Verknüpft – öffnet in Claude") : L("Add the link to your play account page", "Link zur Spielkonto-Seite eintragen")));
+    if (!hd.mb && spkOn()) { const it = mbLatest(); tools.push(navRow("mb-open", it ? it.date : "", { text: L("Market brief", "Marktbrief") }, it ? `${mbDay(it.date)} · ${it.title}` : L("Every trading day: what happened for investors – to read or listen to", "Jeden Börsentag: was für Anleger passiert ist – zum Lesen oder Anhören"))); }
+    const t = themePref(), sbOld = document.documentElement.getAttribute("data-sb") === (document.documentElement.getAttribute("data-theme") === "light" ? "translucent" : "default");
+    const sync = (() => { const c = syncCfg(); return !c ? L("Off – set up with a GitHub token", "Aus – mit einem GitHub-Token einrichten") : c.error ? c.error : c.last ? L(`On · last synced ${new Date(c.last).toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" })}`, `An · zuletzt ${new Date(c.last).toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" })}`) : L("On", "An"); })();
     return `
       ${backBar()}
       <h1 class="vtitle">${L("More", "Mehr")}</h1>
-      ${themeCard()}
-      <section class="card" data-noi18n><div class="split" style="align-items:center"><span><b class="hapt">${L("Haptic feedback", "Haptisches Feedback")}</b><br><span class="hint">${L("A light tick on buttons, switches and when you scrub a chart (iPhone with iOS 18 or the app).", "Ein leichtes Tippen bei Buttons, Schaltern und beim Wischen über Diagramme (iPhone mit iOS 18 oder in der App).")}</span></span><button type="button" class="ptog" data-action="haptics" aria-pressed="${hapOn}" aria-label="${L("Haptic feedback", "Haptisches Feedback")}">${hapOn ? "✓" : ""}</button></div></section>
-      <section class="sec"><div class="sechead"><h2 class="sectitle">Your data</h2></div>
-        ${navRow("export-json", "", { text: "Save backup" }, STANDALONE ? `Last backup: ${lastBackupText()}` : "All transactions and settings in one file")}
-        ${navRow("nav", "data", { text: "Data & backup" }, "Load a backup, export CSV, undo imports, start screen")}
-        ${STANDALONE ? navRow("nav", "sync", { text: "Sync iPhone & iPad" }, (() => { const c = syncCfg(); return !c ? "Off – set up with a GitHub token" : c.error ? c.error : c.last ? `On · last synced ${new Date(c.last).toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" })}` : "On"; })()) : ""}
-        ${state.entries.length ? navRow("nav", "import", { text: "Import CSV" }, "DKB, PayPal or Expenses app – PFM offers a backup afterwards") : `<button type="button" class="textlink" data-action="nav" data-arg="import">Import CSV</button>`}
+      <section class="sec" data-noi18n><div class="sechead"><h2 class="sectitle">${L("Your data", "Deine Daten")}</h2></div>
+        ${navRow("export-json", "", { text: L("Save backup", "Backup sichern") }, STANDALONE ? L(`Last backup: ${lastBackupText()}`, `Letztes Backup: ${({ never: "noch nie", today: "heute", yesterday: "gestern" })[lastBackupText()] || lastBackupText().replace(/(\d+) days ago/, "vor $1 Tagen")}`) : L("All transactions and settings in one file", "Alle Buchungen und Einstellungen in einer Datei"))}
+        ${navRow("nav", "data", { text: L("Data & backup", "Daten & Backup") }, L("Load a backup, export CSV, undo imports", "Backup laden, CSV exportieren, Importe rückgängig"))}
+        ${STANDALONE ? navRow("nav", "sync", { text: L("Sync iPhone & iPad", "iPhone & iPad synchronisieren") }, sync) : ""}
+        ${navRow("nav", "import", { text: L("Import CSV", "CSV importieren") }, L("DKB, PayPal or Expenses app – PFM offers a backup afterwards", "DKB, PayPal oder Ausgaben-App – PFM bietet danach ein Backup an"))}
+        ${unc ? navRow("review", "", { text: L(`${unc} to review`, `${unc} zu prüfen`), badge: badge(UNCAT) }, L("Transactions without a category", "Buchungen ohne Kategorie")) : ""}
+        ${state.trash.length ? navRow("nav", "trash", { text: L(`Recently deleted (${state.trash.length})`, `Zuletzt gelöscht (${state.trash.length})`) }, L("Restore what you deleted in the last 30 days", "Wiederherstellen, was du in den letzten 30 Tagen gelöscht hast")) : ""}
       </section>
-      ${(() => { const hd = state.settings.hide || {}, y = String(curYear()), rows = [];
-        if (!hd.tax) { const tx = taxCalc(y); rows.push(navRow("nav", "tax", { text: L("Tax return", "Steuererklärung") }, tx.hasEmp ? L(`${y}: estimated ${tx.refund >= 0 ? "refund" : "back payment"} ${money(Math.abs(tx.refund))}`, `${y}: geschätzte ${tx.refund >= 0 ? "Erstattung" : "Nachzahlung"} ${money(Math.abs(tx.refund))}`) : L(`Collect deductible costs for ${y}`, `Absetzbare Kosten für ${y} sammeln`))); }
-        if (!hd.plan) rows.push(navRow("nav", "plan", { text: L("Independence plan", "Unabhängigkeitsplan") }, L("What you'd need to earn to pay for everything yourself", "Was du verdienen müsstest, um alles selbst zu zahlen")));
-        if (!hd.mb && spkOn()) { const it = mbLatest(); rows.push(navRow("mb-open", it ? it.date : "", { text: L("Market brief", "Marktbrief") }, it ? `${mbDay(it.date)} · ${it.title}` : L("Every trading day: what happened for investors – to read or listen to", "Jeden Börsentag: was für Anleger passiert ist – zum Lesen oder Anhören"))); }
-        if (!hd.spk) rows.push(navRow("nav", "spielkonto", { text: L("AI play account", "KI-Spielkonto") }, spkOn() ? L("Shown in PFM – data comes via sync", "In PFM – Daten kommen über den Sync") : state.settings.spielkonto.url ? L("Linked – opens in Claude", "Verknüpft – öffnet in Claude") : L("Add the link to your play account page", "Link zur Spielkonto-Seite eintragen")));
-        return rows.length ? `<section class="sec" data-noi18n><div class="sechead"><h2 class="sectitle">${L("Tools", "Werkzeuge")}</h2></div>${rows.join("")}</section>` : ""; })()}
       <section class="sec"><div class="sechead"><h2 class="sectitle">Planning</h2></div>
         ${planRows()}
         ${navRow("nav", "budgets", { text: "Budgets" }, lim ? `${lim} monthly ${lim === 1 ? "limit" : "limits"}` : "Set monthly limits per category")}
-      </section>
-      <section class="sec"><div class="sechead"><h2 class="sectitle">Projects</h2></div>${projects}</section>
-      <section class="sec"><div class="sechead"><h2 class="sectitle">Organise</h2></div>
-        ${unc ? navRow("review", "", { text: `${unc} to review`, badge: badge(UNCAT) }, "Transactions without a category") : ""}
+        ${projects}
         ${navRow("nav", "categories", { text: "Categories" }, "Add, rename and sort")}
-        ${state.trash.length ? navRow("nav", "trash", { text: `Recently deleted (${state.trash.length})` }, "Restore what you deleted in the last 30 days") : ""}
       </section>
-      <section class="sec" data-noi18n><div class="sechead"><h2 class="sectitle">${L("Areas in the app", "Bereiche in der App")}</h2></div>
-        <div class="areas">${[["tax", L("Tax return", "Steuererklärung")], ["plan", L("Independence plan", "Unabhängigkeitsplan")], ["spk", L("AI play account", "KI-Spielkonto")], ["mb", L("Market brief", "Marktbrief")]].map(([k, t]) => `<label class="check"><input type="checkbox" data-area="${k}"${(state.settings.hide || {})[k] ? "" : " checked"}><span>${esc(t)}</span></label>`).join("")}
-        <p class="hint">${esc(L("Switched-off areas disappear from Overview and More. Their data stays and comes back when you switch them on again.", "Abgewählte Bereiche verschwinden aus Übersicht und Mehr. Die Daten bleiben erhalten und sind wieder da, sobald du sie einschaltest."))}</p></div>
+      ${tools.length ? `<section class="sec" data-noi18n><div class="sechead"><h2 class="sectitle">${L("Tools", "Werkzeuge")}</h2></div>${tools.join("")}</section>` : ""}
+      <section class="sec" data-noi18n><div class="sechead"><h2 class="sectitle">${L("Settings", "Einstellungen")}</h2></div>
+        <div class="areas">
+          <div class="field"><span class="label">${L("Design", "Design")}</span>
+            <div class="seg three" role="group" aria-label="${L("Design", "Design")}">${[["dark", L("Dark", "Dunkel")], ["light", L("Light", "Hell")], ["auto", "Auto"]].map(([k, n]) => `<button type="button" data-action="theme" data-arg="${k}" aria-pressed="${t === k}">${n}</button>`).join("")}</div>
+            <span class="hint">${L("Auto follows your iPhone (Settings → Display & Brightness).", "Auto folgt deinem iPhone (Einstellungen → Anzeige & Helligkeit).")}${sbOld && STANDALONE ? L(" The status bar at the top adapts the next time you open PFM.", " Die Statusleiste oben passt sich beim nächsten Öffnen von PFM an.") : ""}</span></div>
+          <button type="button" class="row nobadge" data-action="haptics" role="switch" aria-checked="${hapOn}"><span class="main"><span class="t1">${L("Haptic feedback", "Haptisches Feedback")}</span><span class="t2">${L("A light tick on buttons and charts", "Leichtes Tippen bei Buttons und Diagrammen")}</span></span><span class="val"></span><span class="ptog" aria-pressed="${hapOn}" aria-hidden="true" style="display:grid;place-items:center">${hapOn ? "✓" : ""}</span></button>
+          <label class="field"><span class="label">${L("When PFM opens", "Beim Öffnen")}</span><select class="psel" id="openModeSel">
+            ${[["splash", L("Start screen, then Overview", "Startbild, dann Übersicht")], ["menu", L("Overview", "Übersicht")], ["add", L("New transaction right away", "Sofort neue Buchung")]].map(([k, n]) => `<option value="${k}"${openMode() === k ? " selected" : ""}>${esc(n)}</option>`).join("")}
+          </select><span class="hint">${L("Saved on this device. You can always tap the start screen to skip it.", "Gilt für dieses Gerät. Das Startbild lässt sich immer antippen und überspringen.")}</span></label>
+          <div><span class="label">${L("Areas in the app", "Bereiche in der App")}</span>
+            <div class="areas" style="margin-top:8px">${[["tax", L("Tax return", "Steuererklärung")], ["plan", L("Independence plan", "Unabhängigkeitsplan")], ["spk", L("AI play account", "KI-Spielkonto")], ["mb", L("Market brief", "Marktbrief")]].map(([k, n]) => `<label class="check"><input type="checkbox" data-area="${k}"${hd[k] ? "" : " checked"}><span>${esc(n)}</span></label>`).join("")}
+            <p class="hint">${esc(L("Switched-off areas disappear from Overview and More. Their data stays and comes back when you switch them on again.", "Abgewählte Bereiche verschwinden aus Übersicht und Mehr. Die Daten bleiben erhalten und sind wieder da, sobald du sie einschaltest."))}</p></div></div>
+          <div class="field"><span class="label">${L("Language", "Sprache")}</span>
+            <div class="seg langseg" role="group" aria-label="Language"><button type="button" data-action="lang" data-arg="de" aria-pressed="${LANG === "de"}">Deutsch</button><button type="button" data-action="lang" data-arg="en" aria-pressed="${LANG === "en"}">English</button></div></div>
+        </div>
       </section>
-      <section class="sec"><div class="sechead"><h2 class="sectitle">Help</h2></div>
-        ${navRow("nav", "help", { text: "How-to guides" }, "Fixed costs, transfers, import, sync …")}
-        ${navRow("nav", "theory", { text: "Theory & tips" }, "Market value, HGB and tax law, depreciation rules, useful lives")}
-      </section>
-      <section class="sec"><div class="sechead"><h2 class="sectitle">Language</h2></div>
-        <div class="seg langseg" role="group" aria-label="Language" data-noi18n><button type="button" data-action="lang" data-arg="de" aria-pressed="${LANG === "de"}">Deutsch</button><button type="button" data-action="lang" data-arg="en" aria-pressed="${LANG === "en"}">English</button></div>
+      <section class="sec" data-noi18n><div class="sechead"><h2 class="sectitle">${L("Help", "Hilfe")}</h2></div>
+        ${navRow("nav", "help", { text: L("How-to guides", "Anleitungen") }, L("Fixed costs, transfers, import, sync …", "Fixkosten, Umbuchungen, Import, Sync …"))}
+        ${navRow("nav", "theory", { text: L("Theory & tips", "Theorie & Tipps") }, L("Market value, HGB and tax law, depreciation rules, useful lives", "Marktwert, HGB und Steuerrecht, Abschreibungsregeln, Nutzungsdauern"))}
+        ${navRow("onb-restart", "", { text: L("Run the setup again", "Einrichtung erneut starten") }, L("Accounts, fixed costs, keeping your data safe", "Konten, feste Kosten, Daten sichern"))}
       </section>
       <footer class="motto"><span>Beware of little expenses;</span><span>a small leak will sink a great ship.</span><small>Benjamin Franklin</small></footer>`;
   }
@@ -7310,6 +7450,95 @@ function buildRecords(imp, existing, learned, today) {
     panel.style.height = `${panel.firstElementChild.scrollHeight}px`;
     setTimeout(() => { if (panel.classList.contains("open")) { panel.style.height = "auto"; const r = panel.getBoundingClientRect(); if (r.bottom > innerHeight - 90) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 110, r.top - 120), behavior: REDUCED.matches ? "auto" : "smooth" }); } }, 380);
   }
+  /* ---------- 1.21: first setup – only on a fresh device (no transactions, no balance sheet, no sync, not done before) ---------- */
+  const ONB_KEY = "pfm.onboarded";
+  const onbDone = () => { try { return localStorage.getItem(ONB_KEY) === "1"; } catch { return true; } };
+  function onbMark() { try { localStorage.setItem(ONB_KEY, "1"); } catch { /* ignore */ } }
+  const ONB_FIXED = [["rent", "Rent", "Miete", "Housing", 1], ["phone", "Phone", "Handy", "Subscriptions", 1], ["power", "Electricity", "Strom", "Housing", 1], ["internet", "Internet", "Internet", "Housing", 1],
+    ["insurance", "Insurance", "Versicherung", "Insurance", 1], ["streaming", "Streaming", "Streaming", "Subscriptions", 1], ["gym", "Gym", "Fitnessstudio", "Leisure", 1], ["semester", "Semester fee", "Semesterbeitrag", "Education", 6]];
+  let onb = null, onbChecked = false;
+  const onbFresh = () => !state.entries.length && !state.trash.length && !state.settings.balance.items.length && !syncCfg() && !onbDone();
+  function maybeOnboard() {
+    if (onbChecked || !STANDALONE || !loaded.entries || !loaded.settings || !splashDone) return;
+    if (sheetOpen()) return; /* try again on the next render */
+    onbChecked = true;
+    if (onbFresh()) onbOpen(1);
+  }
+  function onbFinish(quiet) {
+    onb = null; onbMark(); closeSheets(); render();
+    if (!quiet) toast(L("All set – add your first transaction with +", "Fertig – deine erste Buchung trägst du mit + ein"));
+  }
+  function onbFxHTML() {
+    return ONB_FIXED.filter(([k]) => onb.picks[k] && onb.picks[k].on).map(([k, en, de, , every]) => { const v = onb.picks[k];
+      return `<div class="two"><div class="field"><label class="label" for="onbAmt-${k}">${esc(L(en, de))}</label><div class="amount"><span>€</span><input id="onbAmt-${k}" data-onb-amt="${k}" inputmode="decimal" autocomplete="off" placeholder="0${DEC}00" value="${esc(v.amt || "")}"></div></div>
+        <div class="field"><label class="label" for="onbDay-${k}">${every === 6 ? L("Day · every 6 months", "Tag · alle 6 Monate") : L("Day of the month", "Tag im Monat")}</label><input id="onbDay-${k}" data-onb-day="${k}" inputmode="numeric" autocomplete="off" placeholder="1" value="${esc(v.day || "")}"></div></div>`; }).join("");
+  }
+  function onbOpen(step) {
+    if (!onb) onb = { picks: {} };
+    onb.step = step;
+    const sh = $("onbSheet"), n = `<span class="hint">${L(`Step ${step} of 3`, `Schritt ${step} von 3`)}</span>`;
+    $("onbErr").textContent = "";
+    $("onbSkipAll").textContent = L("Skip", "Überspringen");
+    $("onbLater").textContent = step === 3 ? L("Later", "Später") : L("Later", "Später");
+    $("onbNext").textContent = step === 3 ? L("Done", "Fertig") : L("Next", "Weiter");
+    if (step === 1) {
+      $("onbTitle").textContent = L("Your accounts", "Deine Konten");
+      $("onbBody").innerHTML = `${n}<p class="hint" style="margin:0">${esc(L("What's on your accounts today? PFM carries on from these balances. Leave empty what you don't use.", "Was ist heute auf deinen Konten? PFM rechnet ab diesen Ständen weiter. Lass leer, was du nicht nutzt."))}</p>
+        ${HUB_ACCOUNTS.map((a) => `<div class="field"><label class="label" for="onbAcc-${a}">${esc(TR(a))}</label><div class="amount"><span>€</span><input id="onbAcc-${a}" data-onb-acc="${a}" inputmode="decimal" autocomplete="off" placeholder="0${DEC}00"></div></div>`).join("")}
+        <button type="button" class="more" data-action="onb-sync" style="align-self:flex-start;text-align:left">${L("Already using PFM on another device? Connect sync ›", "PFM schon auf einem anderen Gerät? Sync verbinden ›")}</button>
+        <button type="button" class="more" data-action="onb-backup" style="align-self:flex-start;text-align:left">${L("Have a backup file? Load it ›", "Backup-Datei vorhanden? Laden ›")}</button>`;
+    } else if (step === 2) {
+      $("onbTitle").textContent = L("Your fixed costs", "Deine festen Kosten");
+      $("onbBody").innerHTML = `${n}<p class="hint" style="margin:0">${esc(L("Tap what you pay regularly, then enter the amount and the day. PFM keeps an eye on it every month.", "Tippe an, was du regelmäßig zahlst, und trag Betrag und Tag ein. PFM behält es dann jeden Monat im Blick."))}</p>
+        <div class="chips">${ONB_FIXED.map(([k, en, de]) => `<label class="chip"><input type="checkbox" data-onb="${k}"${onb.picks[k] && onb.picks[k].on ? " checked" : ""}><span>${esc(L(en, de))}</span></label>`).join("")}</div>
+        <div id="onbFx" style="display:flex;flex-direction:column;gap:12px">${onbFxHTML()}</div>`;
+    } else {
+      $("onbTitle").textContent = L("How your data stays safe", "So sind deine Daten sicher");
+      $("onbBody").innerHTML = `${n}<p style="margin:0">${esc(L("Your data is stored only on this device, inside PFM. Nothing is sent anywhere.", "Deine Daten liegen nur auf diesem Gerät, in PFM. Nichts wird irgendwohin gesendet."))}</p>
+        <p style="margin:0">${esc(L("Careful: if you delete the PFM icon from your Home Screen, its data is gone too. So save a backup now and then – or sync with your iPad.", "Achtung: Löschst du das PFM-Symbol vom Home-Bildschirm, sind auch die Daten weg. Sichere deshalb ab und zu ein Backup – oder synchronisiere mit deinem iPad."))}</p>
+        <div class="btnrow"><button type="button" class="btn" data-action="export-json">${L("Save backup", "Backup sichern")}</button><button type="button" class="btn" data-action="onb-sync">${L("Set up sync", "Sync einrichten")}</button></div>`;
+    }
+    sh.hidden = true; void sh.offsetWidth; showSheet("onbSheet"); sh.scrollTop = 0;
+  }
+  async function onbSave() {
+    const err = (t) => { $("onbErr").textContent = t; };
+    if (onb.step === 1) {
+      const add = [], t = todayISO(), now = new Date().toISOString();
+      for (const a of HUB_ACCOUNTS) {
+        const raw = ($(`onbAcc-${a}`).value || "").trim(); if (!raw) continue;
+        const v = parseNum(raw); if (v == null) { err(L(`Enter the balance for ${TR(a)} as a number, e.g. 850${DEC}00.`, `Gib den Stand für ${TR(a)} als Zahl ein, z. B. 850${DEC}00.`)); return; }
+        add.push({ id: "a" + Date.now().toString(36) + add.length, name: a, side: "asset", group: "Cash & accounts", kind: "account", account: a, snaps: { [t]: Math.round(v * 100) }, snapsAt: { [t]: now } });
+      }
+      if (add.length) { try { await patchSettings({ balance: { items: state.settings.balance.items.concat(add) } }); } catch (e) { err(writeError(e)); return; } }
+      onbOpen(2); return;
+    }
+    if (onb.step === 2) {
+      const rules = [], t = todayISO();
+      for (const [k, en, de, cat, every] of ONB_FIXED) {
+        const v = onb.picks[k]; if (!v || !v.on) continue;
+        const cents = parseAmount(v.amt || ""); if (!cents) { err(L(`Enter the amount for ${en}, e.g. 450${DEC}00.`, `Gib den Betrag für ${de} ein, z. B. 450${DEC}00.`)); return; }
+        const day = Math.max(1, Math.min(31, parseInt(v.day, 10) || 1)), at = (ym) => `${ym}-${pad(Math.min(day, daysIn(ym)))}`;
+        let ym = curMonth(); if (at(ym) < t) ym = shiftMonth(ym, 1);
+        const acc = "DKB";
+        rules.push({ id: "f" + Date.now().toString(36) + rules.length, type: "aus", cents, name: L(en, de), cat, account: acc, project: "", every, start: at(ym), end: "", spread: true, mode: IMPORTED_ACCOUNTS.includes(acc) ? "import" : "auto", lastBooked: "" });
+      }
+      if (rules.length) { try { await patchSettings({ recurring: state.settings.recurring.concat(rules) }); } catch (e) { err(writeError(e)); return; } }
+      onbOpen(3); return;
+    }
+    onbFinish();
+  }
+  $("onbNext").addEventListener("click", () => { onbSave(); });
+  $("onbLater").addEventListener("click", () => { if (onb.step < 3) onbOpen(onb.step + 1); else onbFinish(); });
+  $("onbSkipAll").addEventListener("click", () => onbFinish(true));
+  $("onbBody").addEventListener("change", (ev) => {
+    const k = ev.target.dataset && ev.target.dataset.onb; if (!k || !onb) return;
+    onb.picks[k] = { ...(onb.picks[k] || {}), on: ev.target.checked };
+    $("onbFx").innerHTML = onbFxHTML();
+  });
+  $("onbBody").addEventListener("input", (ev) => {
+    const d = ev.target.dataset || {}, k = d.onbAmt || d.onbDay; if (!k || !onb) return;
+    onb.picks[k] = { ...(onb.picks[k] || {}), [d.onbAmt ? "amt" : "day"]: ev.target.value };
+  });
   /* ---------- 1.20: design – dark, light or like the iPhone ---------- */
   const THEME_KEY = "pfm.theme";
   const themePref = () => { try { const t = localStorage.getItem(THEME_KEY); return t === "light" || t === "auto" ? t : "dark"; } catch { return "dark"; } };
@@ -7387,6 +7616,28 @@ function buildRecords(imp, existing, learned, today) {
     }
     requestAnimationFrame(() => requestAnimationFrame(() => now.forEach((el) => el.classList.add("in"))));
   }
+  /* 1.21: a page title never breaks inside a word – a long single word gets a slightly smaller size instead */
+  function titleBroken(h) {
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let node;
+    while ((node = tw.nextNode())) {
+      const t = node.textContent, re = /\S+/g; let m;
+      while ((m = re.exec(t))) {
+        const r = document.createRange(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+        const tops = [...r.getClientRects()].filter((x) => x.width > 0.5).map((x) => Math.round(x.top));
+        if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 2) return true;
+      }
+    }
+    return false;
+  }
+  function fitTitles() {
+    document.querySelectorAll("#view .vtitle").forEach((h) => {
+      h.style.fontSize = "";
+      let fs = parseFloat(getComputedStyle(h).fontSize) || 30, k = 0;
+      while (k++ < 24 && fs > 17 && titleBroken(h)) { fs -= 1; h.style.fontSize = `${fs}px`; }
+    });
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(fitTitles));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fitTitles));
   function render() {
     const top = state.stack[state.stack.length - 1], root = $("view");
     const chipRow = root.querySelector(".chiprow"), keepScroll = chipRow ? chipRow.scrollLeft : 0;
@@ -7405,6 +7656,8 @@ function buildRecords(imp, existing, learned, today) {
     chartAnim = false;
     storyAttach(root);
     revealAttach(root, fresh);
+    requestAnimationFrame(fitTitles);
+    maybeOnboard();
     if (pod.item) podTxMark();
     if (state.full) renderFull();
     $("addBtn").hidden = !["cashflow", "list", "cat", "project", "budgets"].includes(top.v) || !!state.sel;
@@ -7475,6 +7728,12 @@ function buildRecords(imp, existing, learned, today) {
       case "cat": go("cat", arg); break;
       case "cal-day": calDay(a, arg); break;
       case "cal-close": { const cal = a.closest(".cal"); if (cal) calDay(cal.querySelector(".cal-d.sel"), null); break; }
+      case "free-info": state.freeInfo = !state.freeInfo; render(); break;
+      case "sub-add": subAdd(arg); break;
+      case "sub-no": subNo(arg); break;
+      case "onb-restart": onb = null; onbOpen(1); break;
+      case "onb-sync": onbFinish(true); go("sync"); break;
+      case "onb-backup": onbFinish(true); go("data"); break;
       case "theme": try { localStorage.setItem(THEME_KEY, arg === "light" || arg === "auto" ? arg : "dark"); } catch { /* ignore */ } applyTheme(); haptic("select"); render(); break;
       case "haptics": hapOn = !hapOn; try { localStorage.setItem(HAPTIC_KEY, hapOn ? "1" : "0"); } catch { /* ignore */ } if (hapOn) haptic("success"); render(); break;
       case "mb-font": { const v = Math.max(0, Math.min(2, mbFs() + Number(arg))); try { localStorage.setItem(MB_FS, String(v)); } catch { /* ignore */ } const art = document.querySelector(".mbview"); if (art) { art.classList.remove("fs0", "fs1", "fs2"); art.classList.add(`fs${v}`); } break; }
@@ -7725,7 +7984,8 @@ function buildRecords(imp, existing, learned, today) {
   function closeSheets() {
     SHEETS.forEach((id) => { const el = $(id); if (el) { el.style.transform = ""; el.style.transition = ""; el.style.animation = ""; el.classList.remove("dragging"); } });
     $("backdrop").style.opacity = ""; $("backdrop").style.transition = "";
-    ["entrySheet", "limitSheet", "projectSheet", "recSheet", "balSheet", "bulkSheet", "objSheet", "chooseSheet", "planSheet", "formSheet"].forEach((id) => { $(id).hidden = true; });
+    if (onb && !$("onbSheet").hidden) { onb = null; onbMark(); } /* closing the setup by ✕, swipe or tap beside it = skip */
+    ["entrySheet", "limitSheet", "projectSheet", "recSheet", "balSheet", "bulkSheet", "objSheet", "chooseSheet", "planSheet", "formSheet", "onbSheet"].forEach((id) => { $(id).hidden = true; });
     $("backdrop").hidden = true; state.editingId = null; state.limitCat = null; state.projectId = null;
     $("guard").hidden = true; guardFor = null;
   }
@@ -7989,6 +8249,9 @@ function buildRecords(imp, existing, learned, today) {
     $("limitHint").textContent = `${monthFmt.format(ymDate(base))}: ${money(spentInMonth(base, cat))} spent so far. Average of the last 3 months: ${money(avg3(cat))}.`;
     $("limitAmount").value = lim ? toInput(lim) : "";
     $("limitRemove").hidden = !lim;
+    $("limitRoll").checked = rollOn(cat);
+    $("limitRollTxt").textContent = L("Carry the rest into next month", "Rest in den nächsten Monat übertragen");
+    $("limitRollHint").textContent = L("What you don't spend of this limit is added to the next month – only to the month right after. Reports keep the normal limit.", "Was du von diesem Limit nicht ausgibst, kommt zum nächsten Monat dazu – nur zum direkt folgenden. Berichte rechnen mit dem normalen Limit.");
     $("limitErr").textContent = "";
     showSheet("limitSheet");
     setTimeout(() => $("limitAmount").focus(), 60);
@@ -7999,13 +8262,15 @@ function buildRecords(imp, existing, learned, today) {
     if (!c) { $("limitErr").textContent = "Enter an amount, e.g. 250."; return; }
     const cat = state.limitCat;
     $("limitSave").disabled = true;
-    try { await patchSettings({ limits: { ...limits(), [cat]: c } }); closeSheets(); toast(`Limit for ${cat}: ${money(c)}`); }
+    const roll = { ...(state.settings.limitRollover || {}) }; if ($("limitRoll").checked) roll[cat] = true; else delete roll[cat];
+    try { await patchSettings({ limits: { ...limits(), [cat]: c }, limitRollover: roll }); closeSheets(); toast(`Limit for ${cat}: ${money(c)}`); }
     catch (err) { $("limitErr").textContent = writeError(err); }
     finally { $("limitSave").disabled = false; }
   });
   $("limitRemove").addEventListener("click", async () => {
     const next = { ...limits() }; delete next[state.limitCat];
-    try { await patchSettings({ limits: next }); closeSheets(); toast("Limit removed"); }
+    const roll = { ...(state.settings.limitRollover || {}) }; delete roll[state.limitCat];
+    try { await patchSettings({ limits: next, limitRollover: roll }); closeSheets(); toast("Limit removed"); }
     catch (err) { $("limitErr").textContent = writeError(err); }
   });
 
@@ -8225,8 +8490,10 @@ function buildRecords(imp, existing, learned, today) {
         balance: { items: byId(st.balance.items, s.balance.items) },
         cats: s.cats || st.cats,
         renames: { ...st.renames, ...s.renames },
-        customCats: { aus: uniq(st.customCats.aus.concat(s.customCats.aus)), ein: uniq(st.customCats.ein.concat(s.customCats.ein)) }
+        customCats: { aus: uniq(st.customCats.aus.concat(s.customCats.aus)), ein: uniq(st.customCats.ein.concat(s.customCats.ein)) },
+        limitRollover: { ...st.limitRollover, ...s.limitRollover }, subsDismissed: uniq(st.subsDismissed.concat(s.subsDismissed))
       });
+      onbMark();
       toast(`${list.length} transactions loaded`);
     } catch (err) { toast(err && err.code === "quota_exceeded" ? writeError(err) : "That file isn't a valid backup"); }
   }
@@ -9201,7 +9468,7 @@ function buildRecords(imp, existing, learned, today) {
   });
 
   /* ================= Gestures ================= */
-  const SHEETS = ["entrySheet", "limitSheet", "projectSheet", "recSheet", "balSheet", "bulkSheet", "objSheet", "chooseSheet", "planSheet", "formSheet"];
+  const SHEETS = ["entrySheet", "limitSheet", "projectSheet", "recSheet", "balSheet", "bulkSheet", "objSheet", "chooseSheet", "planSheet", "formSheet", "onbSheet"];
   const easeOut = "cubic-bezier(.2,.7,.3,1)";
   const vel = (g) => { const n = g.samples.length; if (n < 2) return 0; const a = g.samples[Math.max(0, n - 5)], b = g.samples[n - 1]; return (b.p - a.p) / Math.max(1, b.t - a.t); };
   const sample = (g, p) => { g.samples.push({ p, t: performance.now() }); if (g.samples.length > 8) g.samples.shift(); };
@@ -9244,7 +9511,7 @@ function buildRecords(imp, existing, learned, today) {
     const sp = $("splash"), H = window.innerHeight;
     sp.classList.remove("dragging"); sp.style.transition = `transform .32s ${easeOut}`;
     if (show) { splashPaint(0); splashDone = false; setTimeout(() => { sp.style.transition = ""; sp.style.transform = ""; }, 330); }
-    else { splashPaint(-H); splashDone = true; setTimeout(() => { sp.hidden = true; sp.style.transition = ""; sp.style.transform = ""; sp.classList.remove("static"); }, 330); }
+    else { splashPaint(-H); splashDone = true; setTimeout(() => { sp.hidden = true; sp.style.transition = ""; sp.style.transform = ""; sp.classList.remove("static"); maybeOnboard(); }, 330); }
   }
 
   /* 3. Drag a sheet down by its top edge (or anywhere while it is scrolled to the top) to close it */
@@ -9347,7 +9614,7 @@ function buildRecords(imp, existing, learned, today) {
     const sp = $("splash");
     sp.style.transition = ""; sp.style.transform = ""; sp.style.opacity = "";
     sp.classList.add("gone");
-    setTimeout(() => { if (!splashDone) return; sp.hidden = true; sp.classList.remove("static"); }, 650);
+    setTimeout(() => { if (!splashDone) return; sp.hidden = true; sp.classList.remove("static"); maybeOnboard(); }, 650);
   }
 
   /* Deep links from a Home Screen shortcut: #add opens a new transaction, #cashflow / #calc / #balance open that page */
