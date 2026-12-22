@@ -27,7 +27,7 @@ img { max-width: 100%; }
 </style>
 <script>
 window.PFM_STANDALONE = true;
-window.PFM_VERSION = "1.21.2";
+window.PFM_VERSION = "1.21.3";
 try { document.documentElement.lang = localStorage.getItem("pfm.lang") === "de" ? "de" : "en"; } catch (e) { /* stays en */ }
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
@@ -4584,6 +4584,11 @@ function buildRecords(imp, existing, learned, today) {
         <p>1. Tap <b>Copy setup code</b>. 2. On the other device open PFM → More → Sync, paste the code (Apple's Universal Clipboard moves it over) and enter your sync password. Do this before you enter anything there.</p>
         <div class="btnrow"><button class="btn" data-action="sync-copy">Copy setup code</button></div>
         <p class="hint">The code contains your GitHub token – only paste it into PFM. The sync password is not in it.</p></section>
+      <section class="card" data-noi18n><h2>${L("Sync password", "Sync-Passwort")}</h2>
+        <p>${L("It is stored on this device. Every new device needs it once – together with the setup code.", "Es ist auf diesem Gerät gespeichert. Jedes neue Gerät braucht es einmal – zusammen mit dem Einrichtungscode.")}</p>
+        ${state.showPass && c.pass ? `<p style="font-family:ui-monospace,Menlo,monospace;font-size:19px;font-weight:600;color:var(--ink);word-break:break-all;-webkit-user-select:all;user-select:all;margin:4px 0">${esc(c.pass)}</p>` : ""}
+        <div class="btnrow"><button class="btn" data-action="sync-showpass">${state.showPass ? L("Hide", "Verbergen") : L("Show password", "Passwort anzeigen")}</button><button class="btn" data-action="sync-copypass">${L("Copy password", "Passwort kopieren")}</button></div>
+        <p class="hint">${L("Tip: save it in the Passwords app so you always have it.", "Tipp: Speichere es in der Passwörter-App, dann hast du es immer.")}</p></section>
       <section class="card"><h2>How it works</h2>
         <p>Every change is sent to the file <b>${SYNC_FILE}</b> in your private repository a few seconds later, and PFM fetches the other device's changes when it opens or comes back online. Without internet everything keeps working and syncs later. The file is encrypted with your sync password on the device – GitHub only stores unreadable data. Each sync is a commit, so the repository also keeps older versions.</p>
         <p>If both devices change the same transaction, the newer change wins.</p></section>
@@ -7539,6 +7544,7 @@ function buildRecords(imp, existing, learned, today) {
     const d = ev.target.dataset || {}, k = d.onbAmt || d.onbDay; if (!k || !onb) return;
     onb.picks[k] = { ...(onb.picks[k] || {}), [d.onbAmt ? "amt" : "day"]: ev.target.value };
   });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && state.showPass) { state.showPass = false; render(); } }); /* the password never stays visible in the app switcher */
   /* ---------- 1.20: design – dark, light or like the iPhone ---------- */
   const THEME_KEY = "pfm.theme";
   const themePref = () => { try { const t = localStorage.getItem(THEME_KEY); return t === "light" || t === "auto" ? t : "dark"; } catch { return "dark"; } };
@@ -7717,6 +7723,9 @@ function buildRecords(imp, existing, learned, today) {
       case "sync-now": syncNow(true).then((ok) => { if (ok) toast("Synced"); render(); }); render(); break;
       case "sync-copy": { const c = syncCfg(); if (!c) break; const code = setupCode(c);
         (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => toast("Setup code copied – paste it on your other device")).catch(() => { window.prompt(TR("Copy this setup code:"), code); }); break; }
+      case "sync-showpass": state.showPass = !state.showPass; render(); break;
+      case "sync-copypass": { const c = syncCfg(); if (!c || !c.pass) break;
+        (navigator.clipboard ? navigator.clipboard.writeText(c.pass) : Promise.reject()).then(() => toast(L("Password copied – paste it in the new PFM app", "Passwort kopiert – füge es in der neuen PFM-App ein"))).catch(() => { window.prompt(L("Copy your sync password:", "Dein Sync-Passwort kopieren:"), c.pass); }); break; }
       case "sync-off": { if (!state.syncArmed) { state.syncArmed = true; a.textContent = "Really stop? Data stays here"; a.classList.add("armed"); break; } state.syncArmed = false; saveSyncCfg(null); showSyncLabel(); toast("Sync stopped on this device"); render(); break; }
       case "basis-info": state.basisInfo = !state.basisInfo; render(); break;
       case "basis": {
