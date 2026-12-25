@@ -1,5 +1,5 @@
 /* PFM offline cache. Changes to any file give a new cache name, so the app updates itself the next time it is online. */
-const CACHE = "pfm-1.25.0-04946260";
+const CACHE = "pfm-2.0.0-8a8ac500";
 const FILES = ["./", "index.html", "splash.jpg"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== "pfm-audio").map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
